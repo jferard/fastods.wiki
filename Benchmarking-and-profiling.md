@@ -5,7 +5,7 @@ To benchmark FastODS, you'll have to install the SimpleODS jar, which is present
 mvn org.apache.maven.plugins:maven-install-plugin:2.5.2:install-file -Dfile=src/bench/resources/simpleODS-0.5.3.jar
 ```
 ## Run the benchmark
-Then run the benchark:
+Then run the benchmark:
 ```
 mvn -P bench -Dtest=Benchmark test
 ```
