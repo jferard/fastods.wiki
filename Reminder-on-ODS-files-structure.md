@@ -54,4 +54,9 @@ The [documentation](http://docs.oasis-open.org/office/v1.2/os/OpenDocument-v1.2-
 ```<office:master-styles>``` | master | A master style is a global style for the document formatting, typically a specification of the header and footer formats. |
 
 ## Style families
-See [19.476](http://docs.oasis-open.org/office/v1.2/os/OpenDocument-v1.2-os-part1.html#attribute-style_family)
+### Example: a cell
+A ```<table:table-cell>``` element has a reference on  style, stored in the ```table:style-name``` attribute (see http://docs.oasis-open.org/office/v1.2/os/OpenDocument-v1.2-os-part1.html#__RefHeading__1415590_253892949). 
+
+> The table:style-name attribute specifies a <style:style> element of type table-cell.
+
+The "type" is the value of the ```style:family``` attribute of the ```<style:style>```  element (see http://docs.oasis-open.org/office/v1.2/os/OpenDocument-v1.2-os-part1.html#attribute-style_family).
