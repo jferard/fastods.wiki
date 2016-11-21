@@ -1,12 +1,14 @@
-# ODS structure and FastODS classes and methods
+This is a very small reminder on ODS filses structure. It is focused on what is used by FastODS.
+
+# General
 > [3.1.1](http://docs.oasis-open.org/office/v1.2/os/OpenDocument-v1.2-os-part1.html#__RefHeading__1414996_253892949) : OpenDocument defines two methods of document representation:
 > * A single XML document. 
 > * A collection of files within a package [...], each of which stores a part of a complete document. 
 
-Only the latter case will be considered here.
+Only the latter case will be considered here. See [Summary of Document Representation](http://docs.oasis-open.org/office/v1.2/os/OpenDocument-v1.2-os-part1.html#__RefHeading__1415012_253892949).
 
-## Structure of files
-### content.xml
+# Structure of files
+## [content.xml](http://docs.oasis-open.org/office/v1.2/os/OpenDocument-v1.2-os-part1.html#element-office_document-content)
 ```
 <office:document-content>
 	<office:scripts>...</office:scripts>
@@ -16,7 +18,7 @@ Only the latter case will be considered here.
 </office:document-content>
 ```
 
-### styles.xml
+## [styles.xml](http://docs.oasis-open.org/office/v1.2/os/OpenDocument-v1.2-os-part1.html#element-office_document-styles)
 ```
 <office:document-styles>
 	<office:font-face-decls>...</office:font-face-decls>
@@ -26,14 +28,14 @@ Only the latter case will be considered here.
 </office:document-styles>
 ```
 
-### meta.xml
+## [meta.xml](http://docs.oasis-open.org/office/v1.2/os/OpenDocument-v1.2-os-part1.html#element-office_document-meta)
 ```
 <office:document-meta>
 	<office:meta>...</office:meta>
 </office:document-meta>
 ```
 
-### settings.xml
+## [settings.xml](http://docs.oasis-open.org/office/v1.2/os/OpenDocument-v1.2-os-part1.html#element-office_document-settings)
 ```
 <office:document-settings>
 	<office:settings>
@@ -41,7 +43,8 @@ Only the latter case will be considered here.
 	</office:settings>
 </office:document-settings>
 ```
-	
+
+# Styles
 ## Different kind of styles
 The [documentation](http://docs.oasis-open.org/office/v1.2/os/OpenDocument-v1.2-os-part1.html#__RefHeading__1415052_253892949) explains the difference between styles:
 | tag | style type | definition |
@@ -51,4 +54,4 @@ The [documentation](http://docs.oasis-open.org/office/v1.2/os/OpenDocument-v1.2-
 ```<office:master-styles>``` | master | A master style is a global style for the document formatting, typically a specification of the header and footer formats. |
 
 ## Style families
-19.476
+See [19.476](http://docs.oasis-open.org/office/v1.2/os/OpenDocument-v1.2-os-part1.html#attribute-style_family)
