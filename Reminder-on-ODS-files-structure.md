@@ -47,6 +47,7 @@ Only the latter case will be considered here. See [Summary of Document Represent
 # Styles
 ## Different kind of styles
 The [documentation](http://docs.oasis-open.org/office/v1.2/os/OpenDocument-v1.2-os-part1.html#__RefHeading__1415052_253892949) explains the difference between styles:
+
 | tag | style type | definition |
 | --- | --- | --- |
 ```<office:styles>``` | common | A common style is: 1. a named style, chosen by the user (typically, those styles are display unnder OO/LO by hitting F11) or: 2. a default-style for a style family |
