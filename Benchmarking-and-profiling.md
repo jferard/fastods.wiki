@@ -11,7 +11,30 @@ mvn -P bench -Dtest=Benchmark test
 ```
 
 ## Results of the benchmark
-On my (very slow laptop), the results for the [commit number](commit) are:
+On my (very slow laptop), the results for the [commit number](commit) are (without warmup and in ms):
+
+### Filling a 5000 rows, 20 columns spreadsheet
+name | average time | best time | worst time
+-----|--------------|-----------|-----------
+FastODS | 339 | 285 | 463
+SimpleODS | 1417 | 1146 | 1941
+JOpenDocument | 2489 | 2330 | 2685
+
+### Filling a 10000 rows, 40 columns spreadsheet
+name | average time | best time | worst time
+-----|--------------|-----------|-----------
+FastODS | 1394 | 1221 | 1585
+SimpleODS | 8588 | 6562 | 11935
+JOpenDocument | 17082 | 14085 | 20085
+
+### Filling a 15000 rows, 60 columns spreadsheet
+name | average time | best time | worst time
+-----|--------------|-----------|-----------
+FastODS | 3053 | 2645 | 3536
+SimpleODS | 21356 | 18884 | 25359
+JOpenDocument | 42963 | 25839 | 57028
+
+You can see that FastODS, unlike SimpleODS and JOpenDocument, takes roughly a linear time (depending on the number of cells) to create spreadsheets: 339 * 4 = 1356 ~ 1394 and 339 * 9 = 3051 ~ 3053.
 
 # Profiling with VisualVM
 Download and install VisualVM: https://visualvm.github.io/download.html.
