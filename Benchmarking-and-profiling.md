@@ -7,7 +7,7 @@ mvn org.apache.maven.plugins:maven-install-plugin:2.5.2:install-file -Dfile=src/
 ## Run the benchmark
 Then run the benchmark:
 ```
-mvn -P bench -Dtest=Benchmark test
+mvn -P bench test
 ```
 
 ## Results of the benchmark
