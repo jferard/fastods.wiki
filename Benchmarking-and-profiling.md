@@ -2,7 +2,7 @@
 ## SimpleODS installation
 To benchmark FastODS, you'll have to install the SimpleODS jar, which is present in the ```src/bench/resources``` folder. Assuming that you have just "git cloned" the repo and that you are in the fastods directory, just type the following line in your command-line interface:
 ```
-mvn org.apache.maven.plugins:maven-install-plugin:2.5.2:install-file -Dfile=src/bench/resources/simpleODS-0.5.3.jar
+mvn org.apache.maven.plugins:maven-install-plugin:2.5.2:install-file -Dfile=src/misc/bench/resources/simpleods-0.5.3.jar
 ```
 ## Run the benchmark
 Then run the benchmark:
@@ -53,7 +53,7 @@ Click on the clock icon (Profile startup), and set application configuration, se
 Type the command:
 ```mvn -P other -Dmaven.surefire.debug="<copy from clipboard and escape quotes>" -Dtest=ProfileFastODS#testFast test```
 
-Note : if you see a warning: "Profiled application started too soon", just wait for the command line message "Waiting for connection on port 5140". Type a CTRL+C, then click cancel in VisualVM window. 
+Note : if you see a warning: "Profiled application started too soon", just wait for the command line message "Waiting for connection on port 5140". Type a CTRL+C, then click cancel in VisualVM window.
 
 Currently, the most greedy methods are:
 * ```XMLUtil.appendEAttribute```: 30% of the time, 9.6 million calls
