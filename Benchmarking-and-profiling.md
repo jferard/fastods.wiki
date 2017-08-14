@@ -51,7 +51,7 @@ Click on the clock icon (Profile startup), and set application configuration, se
 
 ## Step3: Start the test
 Type the command:
-```mvn -P other -Dmaven.surefire.debug="<copy from clipboard and escape quotes>" -Dtest=ProfileFastODS#testFast test```
+```mvn -P profile -Dmaven.surefire.debug="<copy from clipboard and escape quotes>" -Dtest=ProfileFastODS#testFast test```
 
 Note : if you see a warning: "Profiled application started too soon", just wait for the command line message "Waiting for connection on port 5140". Type a CTRL+C, then click cancel in VisualVM window.
 
