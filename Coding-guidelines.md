@@ -4,7 +4,7 @@ Understanding these guidelines may:
 * help users to understand the codebase
 * help contributors
 
-| Principle | Personal interpretation |
+| Principle | FastODS interpretation |
 | --- | --- |
 | Single responsibility principle | As few private methods as possible: a private method is either useless or should be attached to a specific class. This class is package private, and the method become public and testable. Classes are short, excepted the facade classes. |
 | Open closed principle | Wait for 1.0.0 release .|
