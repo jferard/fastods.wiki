@@ -102,10 +102,9 @@ For a cell:
 
     cell.setStyle(style);
 
-For a row: didn't work in LO last time it was tested. Should be something like that:    
+For a row (**this does not work now**)
 
-    final TableRowStyle style = TableRowStyle.builder("row-style").defaultCellStyle(cellStyle).buildHidden();
-    row.setStyle(style);
+    row.setDefaultCellStyle(style);
 
 For a column:
 
