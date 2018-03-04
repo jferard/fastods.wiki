@@ -34,3 +34,5 @@ The canonical form of a FastODS test with mocks is:
         PowerMock.verifyAll(); // this is the signal for verify
         // assertions go here
     }
+
+If there is no assertion in the whole test class, `PowerMock.verifyAll()` is in a `tearDown` method.
