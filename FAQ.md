@@ -65,7 +65,7 @@ You just have to `build` the data style, and set it on the cell.
 
 ## Q8. Styles: what is the difference between `build` and `buildHidden` ?
 
-*This question is outdated: `buildHidden()` was replaced by `hidden().build()` if the style is not hidden by default, `build()` else.
+*This question is outdated: `buildHidden()` was replaced by `hidden().build()` if the style is not hidden by default, `build()` else.*
 
 ## Q9. Why is my style not visible when I hit F11 under LO?
 
