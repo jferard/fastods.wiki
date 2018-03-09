@@ -57,19 +57,24 @@ Then, you will pass the data styles to the factory:
 
 ## Q7. How do I use a custom data style for one cell?
 
-You just have to `buildHidden` the data style, and set it on the cell.
+You just have to `build` the data style, and set it on the cell.
 
     final DataStyle intStyle = new FloatStyleBuilder("custom-int-datastyle", this.locale).decimalPlaces(8)
-            .groupThousands(true).buildHidden();
+            .groupThousands(true).build();
     cell.setDataStyle(intStyle);
-
-This operation may be slow because the default data style was already added
 
 ## Q8. Styles: what is the difference between `build` and `buildHidden` ?
 
-This is the difference between a common style and an automatic one. I'll explain it later...
+*This question is outdated: `buildHidden()` was replaced by `hidden().build()` if the style is not hidden by default, `build()` else.
 
-## Q9. How do I create a link?
+## Q9. Why is my style not visible when I hit F11 under LO?
+
+FastODS create some styles as "visible styles" and some others as "hidden styles" by default:
+- data styles are hidden by default, but can be visible (`visible() method of the builder`)
+- cell, row, column and table styles are visible by default, but can be hidden (`hidden() method of the builder`)
+- page styles are visible and cannot be hidden.
+
+## Q10. How do I create a link?
 
 Link to a table:
 
@@ -92,21 +97,21 @@ Link to a file:
     Text.builder().par().span("<before link>").link("link text", file).span("<after link>")
             .build());
 
-## Q10. How do I set the style of a cell?
+## Q11. How do I set the style of a cell?
 
 First, create the style:
 
-    TableCellStyle style = TableCellStyle.builder("my-style").backgroundColor(SimpleColor.GRAY).fontWeightBold().build(); // build hidden for automatic style
+    TableCellStyle style = TableCellStyle.builder("my-style").backgroundColor(SimpleColor.GRAY).fontWeightBold().build(); // hidden().build() for automatic styles
 
 For a cell:    
 
     cell.setStyle(style);
 
-For a row (**this does not work now**)
+For a row:
 
     row.setDefaultCellStyle(style);
 
 For a column:
 
-    final TableColumnStyle style = TableColumnStyle.builder("col-style").defaultCellStyle(cellStyle).buildHidden();
+    final TableColumnStyle style = TableColumnStyle.builder("col-style").defaultCellStyle(cellStyle).build();
     table.setColumnStyle(0, style);
