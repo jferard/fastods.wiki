@@ -77,12 +77,9 @@ You know how to create a table:
 
         final Table table1 = document.addTable("direct-access");
 
-Get the first row (rows and columns start at 0):
+Get the first row and the first cell of the first row:
 
         TableRow row = table1.getRow(0);
-
-The first cell of the first row:
-
         TableCell cell = row.getOrCreateCell(0);
 
 And set a value.
@@ -183,7 +180,7 @@ we will create cells with a more varied content.
 ## Types
 Now, we will create cells of different types. First, a table:
 
-        final Table table = document.addTable("types");
+        Table table = document.addTable("types");
 
 We add a header:
 
@@ -267,10 +264,9 @@ Let's define two lists:
         final List<String> A = Arrays
                 .asList("Type", "Boolean", "Currency", "Date", "Float", "Percentage", "String",
                         "Void");
-        final List<Object> B = Arrays
-                .<Object>asList("Type guess example", true, new CurrencyValue(10.5f, "USD")
-                        , new GregorianCalendar(2014, 9, 17, 9, 0, 0),
-                        3.14159, new PercentageValue(0.545f), "A String", null);
+        final List<Object> B = Arrays.<Object>asList("Type guess example", true,
+                new CurrencyValue(10.5f, "USD"), new GregorianCalendar(2014, 9, 17, 9, 0, 0),
+                3.14159, new PercentageValue(0.545f), "A String", null);
 
 As you can see, some types are not guessable: is `0.545` a float or a percentage? For
 FastODS, it is a float. What Java type will map a currency value? We have to use specific
@@ -282,7 +278,7 @@ We skip a row for readability:
 
 Now, we can use `setValue` to take advantage of the type guess:
 
-        for (int r=0; r<A.size(); r++) {
+        for (int r = 0; r < A.size(); r++) {
             tableRow = table.nextRow();
             cellWalker = tableRow.getWalker();
             cellWalker.setStringValue(A.get(r));
@@ -291,4 +287,201 @@ Now, we can use `setValue` to take advantage of the type guess:
         }
 
 ## Styles
+Let's try to add some shapes and colors. First, we have to create a style for the header:
+
+        final TableCellStyle grayStyle = TableCellStyle.builder("gray")
+                .backgroundColor(SimpleColor.GRAY64).fontWeightBold().build();
+
+The functions calls are chained in a fluent style.
+
+We create a table and get the first cell:
+
+        table = document.addTable("styles");
+        tableRow = table.nextRow();
+        cellWalker = tableRow.getWalker();
+
+Now, we add a value and set the style
+
+        cellWalker.setStringValue("A1");
+        cellWalker.setStyle(grayStyle);
+
+### Common styles and automatic styles
+In LO, you'll see a new style named "gray" in the "Styles" window. That's because
+`TableCellStyle`s are visible by default. We can make a style hidden by adding a
+`hidden()` call:
+
+        final TableCellStyle hiddenGrayStyle = TableCellStyle.builder("hiddenGray")
+                .backgroundColor(SimpleColor.GRAY64).fontWeightBold().hidden().build();
+        cellWalker.next();
+        cellWalker.setStringValue("A2");
+        cellWalker.setStyle(grayStyle);
+
+The "gray2" style is not present in the Style window of LO. This distinction between
+"visible" and "hidden" styles matches the distinction between common and automatic
+styles in the OpenDocument specification (3.15.3):
+
+> Note: Common and automatic styles behave differently in OpenDocument editing consumers.
+> Common styles are presented to the user as a named set of formatting properties.
+> The formatting properties of an automatic style are presented to a user as
+> properties of the object to which the style is applied.
+
+This distinction is sometimes hard to handle. FastODS tries to make things easy:
+each style is, by default, either visible or hidden (depending on the kind of the style),
+but you can always override the default choice. For instance, `TableCellStyle`s,
+are visible by default, but `TableRowStyle`s and data styles are hidden by default.
+In most of the cases, you can simply ignore the distinction.
+
+Let's continue with a new style:
+
+        final TableCellStyle rotateStyle = TableCellStyle.builder("rotate")
+                .fontColor(SimpleColor.RED).textRotating(Angle.deg(37)).build();
+        cellWalker.next();
+        cellWalker.setStringValue("A3");
+        cellWalker.setStyle(rotateStyle);
+
+You can explore the `TableCellStyle` to create the style you need. A last example:
+
+        final TableCellStyle borderStyle = TableCellStyle.builder("border").fontName(LOFonts.DEJAVU_SANS).fontSize(SimpleLength.pt(24))
+                .borderAll(SimpleLength.mm(2), SimpleColor.BLUE, BorderAttribute.Style.OUTSET).build();
+        cellWalker.next();
+        cellWalker.setStringValue("A4");
+        cellWalker.setStyle(borderStyle);
+
+I think you get it now.
+### Rows and columns styles
+What do we see? Yes, the last cell is ugly. But it is also partially hidden because
+the height of the row was not adapted. You have to adapt it yourself. Let's try with
+another row:
+
+        final TableRowStyle tallRowStyle = TableRowStyle.builder("tall-row").rowHeight(SimpleLength.cm(3)).
+                build();
+        tableRow = table.nextRow();
+        tableRow.setStyle(tallRowStyle);
+        cellWalker = tableRow.getWalker();
+        cellWalker.setStringValue("B1");
+        cellWalker.setStyle(borderStyle);
+
+You have to set the height of the row manually. There's nothing like an Optimal
+height/width in the OpenDocument specification, and FastODS won't provide those
+features. (Maybe one day I'll write a tool to compute the width/height of a text.)
+You can also add a column style:
+
+        final TableColumnStyle wideColumn = TableColumnStyle.builder("wide-col")
+                .columnWidth(SimpleLength.cm(9)).build();
+        table.setColumnStyle(0, wideColumn);
+
 ## Data Styles
+Data styles are what we call "formats": is your date in plain text or in US format? how
+many digits have your number? are the negative numbers in red?
+
+A cell may have a style, and this style may have a data style. The OpenDocument
+specification states that data style can't be attached directly to a cell, but must be
+embedded in a cell. That's not easy to handle for FastODS, but should not be too
+complicated for you.
+As usual, we create a table and get the first cell:
+
+        table = document.addTable("data styles");
+
+We'll place a float with the standard format, and a float with a custom format side by side
+
+        tableRow = table.nextRow();
+        cellWalker = tableRow.getWalker();
+
+Standard format:
+
+        cellWalker.setFloatValue(123456.789);
+
+And now create a custom data style:
+
+        final DataStyle floatDataStyle = new FloatStyleBuilder("float-datastyle", Locale.US)
+                .decimalPlaces(8).groupThousands(true).build();
+        cellWalker.next();
+        cellWalker.setFloatValue(123456.789);
+        cellWalker.setDataStyle(floatDataStyle);
+
+We can do the same with dates:
+
+        tableRow = table.nextRow();
+        cellWalker = tableRow.getWalker();
+
+A date with the standard format:
+
+        final Calendar cal = new GregorianCalendar(2018, 1, 1, 0, 0, 0);
+        cellWalker.setDateValue(cal);
+
+And a custom format:
+
+        final DataStyle dateDataStyle = new DateStyleBuilder("date-datastyle", Locale.US)
+                .dateFormat(new DateStyleFormat(DateStyleFormat.DAY, DateStyleFormat.DOT,
+                        DateStyleFormat.MONTH, DateStyleFormat.DOT, DateStyleFormat.YEAR)).visible()
+                .build();
+        cellWalker.next();
+        cellWalker.setDateValue(cal);
+        cellWalker.setDataStyle(dateDataStyle);
+
+A last try with a time (duration):
+
+        tableRow = table.nextRow();
+        cellWalker = tableRow.getWalker();
+        cellWalker.setTimeValue(10000000);
+
+And:
+
+        final DataStyle timeDataStyle = new TimeStyleBuilder("time-datastyle", Locale.US)
+                .timeFormat(new DateStyleFormat(DateStyleFormat.text("Hour: "),
+                        DateStyleFormat.LONG_HOURS)).visible().build();
+        cellWalker.next();
+        cellWalker.setTimeValue(10000000);
+        cellWalker.setDataStyle(timeDataStyle);
+
+Obvioulsy, you can combine a style and a data style:
+
+        tableRow = table.nextRow();
+        cellWalker = tableRow.getWalker();
+        cellWalker.setTimeValue(10000000);
+        cellWalker.setStyle(rotateStyle);
+        cellWalker.setDataStyle(timeDataStyle);
+### Change the default data styles
+Setting the data style for every cell may become cumbersome. Happily, you can decide of
+the default data styles at the creation of the document.
+
+First, create a `DataStyles` object (note the "s") with a builder:
+
+        final DataStylesBuilder dsb = DataStylesBuilder.create(Locale.US);
+        dsb.floatStyleBuilder().decimalPlaces(0);
+        dsb.dateStyleBuilder().dateFormat(
+                new DateStyleFormat(DateStyleFormat.LONG_DAY, DateStyleFormat.SLASH,
+                        DateStyleFormat.LONG_MONTH, DateStyleFormat.SLASH,
+                        DateStyleFormat.LONG_YEAR));
+
+You can use the other data style builders if you want, and then build all the data style
+in one shot:
+
+        final DataStyles ds = dsb.build();
+
+Now, create the factory
+
+        final OdsFactory odsFactory = OdsFactory.create(Logger.getLogger("cells2"), Locale.US);
+
+and pass the created "data styles" to the factory:
+
+        odsFactory.dataStyles(ds);
+
+We can continue as usual:
+
+        final AnonymousOdsFileWriter writer = odsFactory.dataStyles(ds).createWriter();
+        final OdsDocument document = writer.document();
+
+And create the same cells as above:
+
+        final Table table = document.addTable("data styles");
+        final TableRow tableRow = table.nextRow();
+        final TableCellWalker cellWalker = tableRow.getWalker();
+        cellWalker.setFloatValue(123456.789);
+        final Calendar cal = new GregorianCalendar(2018, 1, 1, 0, 0, 0);
+        cellWalker.next();
+        cellWalker.setDateValue(cal);
+
+And save the file.
+
+        writer.saveAs(new File("generated_files", "c_value_type2.ods"));
