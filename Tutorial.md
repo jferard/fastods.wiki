@@ -61,7 +61,7 @@ And save the file.
 
 With a `mvn clean verify` at the root of the project, you can check the result in the
 `fastods-examples/generated-files` directory.
-# Accessing tables, rows and cells
+# Accessing Tables, Rows and Cells
 
 Now, we want to write values in other cells that the A1 cell.
 
@@ -71,7 +71,7 @@ We start with the (now) usual boilerplate code to get a document:
         final AnonymousOdsFileWriter writer = odsFactory.createWriter();
         final OdsDocument document = writer.document();
 
-## Direct access to cells
+## Direct Access to Cells
 
 You know how to create a table:
 
@@ -126,7 +126,7 @@ To be (almost) complete, there is another way to write a value to a cell:
             /* this won't happen here! */
         }
 
-## Relative access
+## Relative Access
 
 Direct access may be useful, but FastODS was designed for a relative access
 Create a new table:
@@ -165,10 +165,12 @@ And save the file.
 
         writer.saveAs(new File("generated_files", "b_accessing_example.ods"));
 
-Note: There is a slight inconsistency between `table.newtRow` (before using
+*Note 1:* There is a slight inconsistency between `table.newtRow` (before using
 the row) and `cellWalker.next` (after using the cell). Maybe I'll fix it before
 version 1.0...
-# Value, type, style and data style
+
+*Note 2:* We will see how to merge cells in the Advanced part of this tutorial.
+# Value, Type, Style and Data Style
 Four elements define the content of a cell:
 * the value
 * the type (string, float, boolean, ...)
@@ -254,7 +256,7 @@ The eighth row contains nothing
         cellWalker.next();
         cellWalker.setVoidValue();
 
-### Type guess
+### Type Guess
 FastODS can guess types, based on Java object types. It's useful when we try to auto
 import typed data, e.g. from a `ResultSet`. We can use this ability to reduce the
 boilerplate code.
@@ -305,7 +307,7 @@ Now, we add a value and set the style
         cellWalker.setStringValue("A1");
         cellWalker.setStyle(grayStyle);
 
-### Common styles and automatic styles
+### Common Styles and Automatic Styles
 In LO, you'll see a new style named "gray" in the "Styles" window. That's because
 `TableCellStyle`s are visible by default. We can make a style hidden by adding a
 `hidden()` call:
@@ -348,7 +350,7 @@ You can explore the `TableCellStyle` to create the style you need. A last exampl
         cellWalker.setStyle(borderStyle);
 
 I think you get it now.
-### Rows and columns styles
+### Rows and Columns Styles
 What do we see? Yes, the last cell is ugly. But it is also partially hidden because
 the height of the row was not adapted. You have to adapt it yourself. Let's try with
 another row:
@@ -441,7 +443,7 @@ Obvioulsy, you can combine a style and a data style:
         cellWalker.setTimeValue(10000000);
         cellWalker.setStyle(rotateStyle);
         cellWalker.setDataStyle(timeDataStyle);
-### Change the default data styles
+### Changing the Default Data Styles
 Setting the data style for every cell may become cumbersome. Happily, you can decide of
 the default data styles at the creation of the document.
 
@@ -485,3 +487,120 @@ And create the same cells as above:
 And save the file.
 
         writer.saveAs(new File("generated_files", "c_value_type2.ods"));
+# Page Format
+We know how to access to cells and how to format those cells. We still have to format
+the pages.
+Let's start with a new table:
+
+        Table table = document.addTable("format-page");
+        TableRow row = table.getRow(0);
+        TableCellWalker walker = row.getWalker();
+        walker.setStringValue("Text");
+
+We will add a footer and a header.
+## Header
+First, we build the three parts of a simple header:
+
+        final Text leftHeaderContent = Text.content("left header");
+        final Text centerHeaderContent = Text.builder().par().span("center header, page ")
+                .span(Text.TEXT_PAGE_NUMBER).build();
+        final Text rightHeaderContent = Text.content("right header");
+
+Then we build the header itself:
+
+        final Header header = PageSection.regionBuilder().region(PageSectionContent.Region.LEFT)
+                .text(leftHeaderContent).region(PageSectionContent.Region.CENTER)
+                .text(centerHeaderContent).region(PageSectionContent.Region.RIGHT)
+                .text(rightHeaderContent).allMargins(SimpleLength.cm(2))
+                .minHeight(SimpleLength.cm(5)).buildHeader();
+
+## Footer
+For the footer, let's use the one part format:
+
+        final Footer footer = PageSection.simpleBuilder().text(Text.content("footer"))
+                .buildFooter();
+
+We now insert the header and the footer in a page style:
+
+        PageStyle pageStyle = PageStyle.builder("page-style").header(header).footer(footer)
+                .build();
+
+And add the page style into the table style:
+
+        TableStyle tableStyle = TableStyle.builder("table-style").pageStyle(pageStyle)
+                .build();
+
+And set this table style:
+
+        table.setStyle(tableStyle);
+
+## Styles
+Create another table:
+
+        table = document.addTable("format-page2");
+        row = table.getRow(0);
+        walker = row.getWalker();
+        walker.setStringValue("Text");
+
+We can create a very simple header:
+
+        final Header minimalHeader = PageSection.simpleBuilder().content("minimal header").buildHeader();
+
+Or a complex footer:
+
+        final TextBuilder textBuilder = Text.builder();
+
+`par()` means a new paragraph, `span` a new portion of text:
+
+        textBuilder.par().span("complex");
+
+Both can be used in one call:
+
+        textBuilder.parContent("footer");
+
+Text can be styled:
+
+        textBuilder.par().styledSpan("date is:",
+                TextProperties.builder().fontWeightBold().buildHiddenStyle("footer1"));
+
+In one call:
+
+        textBuilder.parStyledContent(Text.TEXT_DATE,
+                TextProperties.builder().fontSize(SimpleLength.pt(25)).fontWeightBold().buildHiddenStyle("footer2")
+        );
+
+And build the text:
+
+        final Text footerContent = textBuilder.build();
+        final Footer complexFooter = PageSection.simpleBuilder().text(footerContent).buildFooter();
+
+As above:
+
+        pageStyle = PageStyle.builder("page-style2").header(minimalHeader).footer(complexFooter).build();
+        tableStyle = TableStyle.builder("table-style2").pageStyle(pageStyle)
+                .build();
+        table.setStyle(tableStyle);
+
+## LO features
+If you know what you are doing, you can play with LO settings, for instance:
+
+        table.setSettings("View1", "ZoomValue", "150");
+
+For more doc, see:
+* [Settings Service Reference](https://api.libreoffice.org/docs/idl/ref/servicecom_1_1sun_1_1star_1_1document_1_1Settings.html)
+* [ViewSettings Service Reference](https://api.libreoffice.org/docs/idl/ref/servicecom_1_1sun_1_1star_1_1view_1_1ViewSettings.html)
+* [SpreadsheetViewSettings Service Reference](https://api.libreoffice.org/docs/idl/ref/servicecom_1_1sun_1_1star_1_1sheet_1_1SpreadsheetViewSettings.html)
+# Advanced Features
+Let's start with a new page:
+
+        final Table table = document.addTable("advanced");
+        final TableRow row = table.getRow(0);
+        final TableCellWalker walker = row.getWalker();
+
+## Merging Cells
+## Links
+## Some Tools
+## A Named Writer
+And save the file.
+
+        writer.saveAs(new File("generated_files", "a_hello_world_example.ods"));
