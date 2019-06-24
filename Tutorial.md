@@ -170,19 +170,16 @@ the row) and `cellWalker.next` (after using the cell). Maybe I'll fix it before
 version 1.0...
 
 *Note 2:* We will see how to merge cells in the Advanced part of this tutorial.
-# Value, Type, Style and Data Style
-Four elements define the content of a cell:
-* the value
-* the type (string, float, boolean, ...)
+# Setting the cell value
+Three elements define the content of a cell:
+* the value and its the type (string, float, boolean, ...)
 * the style (font, background color, border, ...)
 * the format, or data style (number of digits for a float, date format for a date, ...)
 
 So far, we just created cells of type string, with neither style nor data style. Now,
 we will create cells with a more varied content.
-## Types
-Now, we will create cells of different types. First, a table:
 
-        Table table = document.addTable("types");
+        final Table table = document.addTable("types");
 
 We add a header:
 
@@ -267,8 +264,8 @@ Let's define two lists:
                 .asList("Type", "Boolean", "Currency", "Date", "Float", "Percentage", "String",
                         "Void");
         final List<Object> B = Arrays.<Object>asList("Type guess example", true,
-                new CurrencyValue(10.5f, "USD"), new GregorianCalendar(2014, 9, 17, 9, 0, 0),
-                3.14159, new PercentageValue(0.545f), "A String", null);
+                new CurrencyValue(10.5, "USD"), new GregorianCalendar(2014, 9, 17, 9, 0, 0),
+                3.14159, new PercentageValue(0.545), new TimeValue(3600), "A String", null);
 
 As you can see, some types are not guessable: is `0.545` a float or a percentage? For
 FastODS, it is a float. What Java type will map a currency value? We have to use specific
@@ -288,7 +285,116 @@ Now, we can use `setValue` to take advantage of the type guess:
             cellWalker.setCellValue(CellValue.fromObject(B.get(r)));
         }
 
-## Styles
+*Note:* We saw all the cell type available in the OpenDocument specification.
+We'll see that FastODS has another kind of String value in the Text value section.
+# Setting the Cell Data Style
+Data styles are what we call "formats": is your date in plain text or in US format? how
+many digits have your number? are the negative numbers in red?
+
+A cell may have a style, and this style may have a data style. The OpenDocument
+specification states that data style can't be attached directly to a cell, but must be
+embedded in a cell. That's not easy to handle for FastODS, but should not be too
+complicated for you.
+As usual, we create a table and get the first cell:
+
+        final Table table = document.addTable("data styles");
+
+We'll place a float with the standard format, and a float with a custom format side by side
+
+        TableRow tableRow = table.nextRow();
+        TableCellWalker cellWalker = tableRow.getWalker();
+
+Standard format:
+
+        cellWalker.setFloatValue(123456.789);
+
+And now create a custom data style:
+
+        final DataStyle floatDataStyle = new FloatStyleBuilder("float-datastyle", Locale.US)
+                .decimalPlaces(8).groupThousands(true).build();
+        cellWalker.next();
+        cellWalker.setFloatValue(123456.789);
+        cellWalker.setDataStyle(floatDataStyle);
+
+We can do the same with dates:
+
+        tableRow = table.nextRow();
+        cellWalker = tableRow.getWalker();
+
+A date with the standard format:
+
+        final Calendar cal = new GregorianCalendar(2018, 1, 1, 0, 0, 0);
+        cellWalker.setDateValue(cal);
+
+And a custom format:
+
+        final DataStyle dateDataStyle = new DateStyleBuilder("date-datastyle", Locale.US)
+                .dateFormat(new DateStyleFormat(DateStyleFormat.DAY, DateStyleFormat.DOT,
+                        DateStyleFormat.MONTH, DateStyleFormat.DOT, DateStyleFormat.YEAR)).visible()
+                .build();
+        cellWalker.next();
+        cellWalker.setDateValue(cal);
+        cellWalker.setDataStyle(dateDataStyle);
+
+A last try with a time (duration):
+
+        tableRow = table.nextRow();
+        cellWalker = tableRow.getWalker();
+        cellWalker.setTimeValue(10000000);
+
+And:
+
+        final DataStyle timeDataStyle = new TimeStyleBuilder("time-datastyle", Locale.US)
+                .timeFormat(new DateStyleFormat(DateStyleFormat.text("Hour: "),
+                        DateStyleFormat.LONG_HOURS)).visible().build();
+        cellWalker.next();
+        cellWalker.setTimeValue(10000000);
+        cellWalker.setDataStyle(timeDataStyle);
+### Changing the Default Data Styles
+Setting the data style for every cell may become cumbersome. Happily, you can decide of
+the default data styles at the creation of the document.
+
+First, create a `DataStyles` object (note the "s") with a builder:
+
+        final DataStylesBuilder dsb = DataStylesBuilder.create(Locale.US);
+        dsb.floatStyleBuilder().decimalPlaces(0);
+        dsb.dateStyleBuilder().dateFormat(
+                new DateStyleFormat(DateStyleFormat.LONG_DAY, DateStyleFormat.SLASH,
+                        DateStyleFormat.LONG_MONTH, DateStyleFormat.SLASH,
+                        DateStyleFormat.LONG_YEAR));
+
+You can use the other data style builders if you want, and then build all the data style
+in one shot:
+
+        final DataStyles ds = dsb.build();
+
+Now, create the factory
+
+        final OdsFactory odsFactory = OdsFactory.create(Logger.getLogger("cells2"), Locale.US);
+
+and pass the created "data styles" to the factory:
+
+        odsFactory.dataStyles(ds);
+
+We can continue as usual:
+
+        final AnonymousOdsFileWriter writer = odsFactory.dataStyles(ds).createWriter();
+        final OdsDocument document = writer.document();
+
+And create the same cells as above:
+
+        final Table table = document.addTable("data styles");
+        final TableRow tableRow = table.nextRow();
+        final TableCellWalker cellWalker = tableRow.getWalker();
+        cellWalker.setFloatValue(123456.789);
+        final Calendar cal = new GregorianCalendar(2018, 1, 1, 0, 0, 0);
+        cellWalker.next();
+        cellWalker.setDateValue(cal);
+
+And save the file.
+
+        writer.saveAs(new File("generated_files", "d_data_style2.ods"));
+# Setting the Cell Style
 Let's try to add some shapes and colors. First, we have to create a style for the header:
 
         final TableCellStyle grayStyle = TableCellStyle.builder("gray")
@@ -298,9 +404,9 @@ The functions calls are chained in a fluent style.
 
 We create a table and get the first cell:
 
-        table = document.addTable("styles");
-        tableRow = table.nextRow();
-        cellWalker = tableRow.getWalker();
+        final Table table = document.addTable("styles");
+        TableRow tableRow = table.nextRow();
+        TableCellWalker cellWalker = tableRow.getWalker();
 
 Now, we add a value and set the style
 
@@ -372,121 +478,146 @@ You can also add a column style:
                 .columnWidth(SimpleLength.cm(9)).build();
         table.setColumnStyle(0, wideColumn);
 
-## Data Styles
-Data styles are what we call "formats": is your date in plain text or in US format? how
-many digits have your number? are the negative numbers in red?
-
-A cell may have a style, and this style may have a data style. The OpenDocument
-specification states that data style can't be attached directly to a cell, but must be
-embedded in a cell. That's not easy to handle for FastODS, but should not be too
-complicated for you.
-As usual, we create a table and get the first cell:
-
-        table = document.addTable("data styles");
-
-We'll place a float with the standard format, and a float with a custom format side by side
-
-        tableRow = table.nextRow();
-        cellWalker = tableRow.getWalker();
-
-Standard format:
-
-        cellWalker.setFloatValue(123456.789);
-
-And now create a custom data style:
-
-        final DataStyle floatDataStyle = new FloatStyleBuilder("float-datastyle", Locale.US)
-                .decimalPlaces(8).groupThousands(true).build();
-        cellWalker.next();
-        cellWalker.setFloatValue(123456.789);
-        cellWalker.setDataStyle(floatDataStyle);
-
-We can do the same with dates:
-
-        tableRow = table.nextRow();
-        cellWalker = tableRow.getWalker();
-
-A date with the standard format:
-
-        final Calendar cal = new GregorianCalendar(2018, 1, 1, 0, 0, 0);
-        cellWalker.setDateValue(cal);
-
-And a custom format:
-
-        final DataStyle dateDataStyle = new DateStyleBuilder("date-datastyle", Locale.US)
-                .dateFormat(new DateStyleFormat(DateStyleFormat.DAY, DateStyleFormat.DOT,
-                        DateStyleFormat.MONTH, DateStyleFormat.DOT, DateStyleFormat.YEAR)).visible()
-                .build();
-        cellWalker.next();
-        cellWalker.setDateValue(cal);
-        cellWalker.setDataStyle(dateDataStyle);
-
-A last try with a time (duration):
-
-        tableRow = table.nextRow();
-        cellWalker = tableRow.getWalker();
-        cellWalker.setTimeValue(10000000);
-
-And:
+Obvioulsy, you can combine a style and a data style:
 
         final DataStyle timeDataStyle = new TimeStyleBuilder("time-datastyle", Locale.US)
                 .timeFormat(new DateStyleFormat(DateStyleFormat.text("Hour: "),
                         DateStyleFormat.LONG_HOURS)).visible().build();
-        cellWalker.next();
-        cellWalker.setTimeValue(10000000);
-        cellWalker.setDataStyle(timeDataStyle);
-
-Obvioulsy, you can combine a style and a data style:
-
         tableRow = table.nextRow();
         cellWalker = tableRow.getWalker();
         cellWalker.setTimeValue(10000000);
         cellWalker.setStyle(rotateStyle);
         cellWalker.setDataStyle(timeDataStyle);
-### Changing the Default Data Styles
-Setting the data style for every cell may become cumbersome. Happily, you can decide of
-the default data styles at the creation of the document.
+# More on Cells
+We know how to access a cell, set a value, a data style (format) and a style.
+But there is more on cells: first, we sometimes need to merge cells; second, some cells
+contains a formatted text.
 
-First, create a `DataStyles` object (note the "s") with a builder:
+        final Table table = document.addTable("more");
 
-        final DataStylesBuilder dsb = DataStylesBuilder.create(Locale.US);
-        dsb.floatStyleBuilder().decimalPlaces(0);
-        dsb.dateStyleBuilder().dateFormat(
-                new DateStyleFormat(DateStyleFormat.LONG_DAY, DateStyleFormat.SLASH,
-                        DateStyleFormat.LONG_MONTH, DateStyleFormat.SLASH,
-                        DateStyleFormat.LONG_YEAR));
+We add a header:
 
-You can use the other data style builders if you want, and then build all the data style
-in one shot:
+        TableRow row = table.nextRow();
+        TableCellWalker walker = row.getWalker();
 
-        final DataStyles ds = dsb.build();
+## Merging Cells
+Cells can be merged easily:
 
-Now, create the factory
+        walker.setStringValue("A1 (merged cells)");
+        walker.setCellMerge(2, 3);
 
-        final OdsFactory odsFactory = OdsFactory.create(Logger.getLogger("cells2"), Locale.US);
+Here, the cells A2, A3, B1, B2 and B3 are covered. You can assign value to those cells,
+but the values are not visible:
 
-and pass the created "data styles" to the factory:
+        walker.next();
+        walker.setStringValue("A2 (covered)");
+        walker.next();
+        walker.setStringValue("A3 (covered)");
+        walker.next();
+        walker.setStringValue("A4 (not covered)");
+        row = table.nextRow();
+        walker = row.getWalker();
+        walker.setStringValue("B1 (covered)");
+        walker.next();
+        walker.setStringValue("B2 (covered)");
+        walker.next();
+        walker.setStringValue("B3 (covered)");
+        walker.next();
+        walker.setStringValue("B4 (not covered)");
+        row = table.nextRow();
+        walker = row.getWalker();
+        walker.setStringValue("C1 (not covered)");
+        walker.next();
+        walker.setStringValue("C2 (not covered)");
+        walker.next();
+        walker.setStringValue("C3 (not covered)");
+        walker.next();
+        walker.setStringValue("B4 (not covered)");
 
-        odsFactory.dataStyles(ds);
+If you open the document in LO, you'll see something like this:
 
-We can continue as usual:
+   ------------------------------------------------------------------------------
+   | A1 (merged cells)                                       | A4 (not covered) |
+   |                                                         |-------------------
+   |                                                         | B4 (not covered) |
+   ------------------------------------------------------------------------------
+   | C1 (not covered)  | C2 (not covered) | C3 (not covered) | B4 (not covered) |
+   ------------------------------------------------------------------------------
 
-        final AnonymousOdsFileWriter writer = odsFactory.dataStyles(ds).createWriter();
-        final OdsDocument document = writer.document();
+If you split the A1 cell:
 
-And create the same cells as above:
+   ------------------------------------------------------------------------------
+   | A1 (merged cells) | A2 (covered)     | A3 (covered)     | A4 (not covered) |
+   ------------------------------------------------------------------------------
+   | B1 (covered)      | B2 (covered)     | B3 (covered)     | B4 (not covered) |
+   ------------------------------------------------------------------------------
+   | C1 (not covered)  | C2 (not covered) | C3 (not covered) | B4 (not covered) |
+   ------------------------------------------------------------------------------
 
-        final Table table = document.addTable("data styles");
-        final TableRow tableRow = table.nextRow();
-        final TableCellWalker cellWalker = tableRow.getWalker();
-        cellWalker.setFloatValue(123456.789);
-        final Calendar cal = new GregorianCalendar(2018, 1, 1, 0, 0, 0);
-        cellWalker.next();
-        cellWalker.setDateValue(cal);
+It's possible to merge only one cells one one row or one column with `walker
+.setRowsSpanned(m)`
+or `walker.setColumnsSpanned(n)` (see below).
 
-And save the file.
+You can also merge cells from the row with: `row.setCellMerge(cell_index, m, n)`, `row
+.setRowsSpanned(cell_index, m)` or
+`row.setColumnsSpanned(cell_index, n)`.
 
-        writer.saveAs(new File("generated_files", "c_value_type2.ods"));
+## Formatted text in a cell
+I listed the cell types in a previous section. But the String cell type is not limited
+to a plain String. It can contain formatted text. Let's learn how it works.
+
+### Multiline text
+We need some room:
+
+        walker = row.getWalker();
+        walker.setRowsSpanned(3);
+
+Let's start with something simple. First, we build a text:
+
+        Text text = Text.builder().parContent("This is a").parContent("multiline")
+                .parContent("cell").build();
+
+Second, we set the text:
+
+        walker.setText(text);
+
+We can use some styles:
+
+        final TextStyle boldStyle = TextProperties.builder().fontWeightBold()
+                .buildHiddenStyle("bold");
+        text = Text.builder().par().span("This is a ").styledSpan("bold", boldStyle)
+                .span(" example").build();
+        walker.to(2);
+        walker.setColumnsSpanned(2);
+        walker.setText(text);
+
+### Links
+Links can be absolute or relative. For instance, an absolute Link may be an absolute URL:
+
+        walker = row.getWalker();
+        walker.setText(Text.builder().par().span("Hello, ")
+                .link("FastODS", new URL("https://www.github.com/jferard/fastods")).span("!")
+                .build());
+
+A relative link:
+
+        walker.to(2);
+        walker.setText(Text.builder().par().span("Check ")
+                .link("Hello World example", new URI("../a_hello_world_example.ods")).build());
+
+Or a link to a table:
+
+        final Table table2 = document.addTable("target");
+        walker.to(4);
+        walker.setText(Text.builder().par().span("A link to ")
+                .link("target table", table2).build());
+
+### Tooltips
+Tooltips are LO dependent:
+
+        walker = row.getWalker();
+        walker.setStringValue("A Cell with a tooltip");
+        walker.setTooltip("The Tooltip");
 # Page Format
 We know how to access to cells and how to format those cells. We still have to format
 the pages.
@@ -580,6 +711,85 @@ As above:
         tableStyle = TableStyle.builder("table-style2").pageStyle(pageStyle)
                 .build();
         table.setStyle(tableStyle);
+# Advanced Features
+## A Named Writer
+You can create a named writer to write large files. This feature is experimental, because
+LO will never be able to open large files.
+
+Here's a sketch of how it works:
+* When you create a `NamedOdsFileWriter` (instead of an anonymous one), the writer is
+registered as an observer by the inner document.
+* When a new table is added, remaining rows of the previous table are flushed.
+* When a new row is created, if the buffer of rows is full, rows are flushed.
+
+That's why all styles have to be registered before the content is added.
+
+In practice, you have to give the name of the file at the writer creation:
+
+        final OdsFactory odsFactory = OdsFactory.create(Logger.getLogger("advanced"), Locale.US);
+        final NamedOdsFileWriter writer = odsFactory
+                .createWriter(new File("generated_files", "h_named_advanced.ods"));
+
+Then, get the document and the tables as usual.
+
+        final NamedOdsDocument document = writer.document();
+        final Table table = document.addTable("advanced");
+
+You have to register all the styles now:
+
+        final TableCellStyle boldCellStyle = TableCellStyle.builder("cell").fontWeightBold()
+                .fontSize(SimpleLength.pt(24)).build();
+        document.addObjectStyle(boldCellStyle);
+
+And, if necessary:
+
+    document.addPageStyle(aPageStyle);
+    document.addObjectStyle(aTableStyle);
+    document.addObjectStyle(aTableRowStyle);
+    document.addObjectStyle(aTableColumnStyle);
+    document.addObjectStyle(aTableCellStyle);
+    document.addObjectStyle(aTextStyle);
+
+An now, you can fill the Spreadsheet as usual.
+
+        final TableRow row = table.getRow(0);
+        final TableCellWalker walker = row.getWalker();
+        walker.setStringValue("A huge document");
+        walker.setStyle(boldCellStyle);
+
+When you're finished:
+
+        document.save();
+## Writing a ResultSet to the Spreadsheet
+We need a ResultSet. Let's use SQLite:
+
+        final SQLiteDataSource dataSource = new SQLiteDataSource();
+        dataSource.setUrl("jdbc:sqlite::memory:");
+        final Connection conn = dataSource.getConnection();
+        try {
+            final Statement s = conn.createStatement();
+            s.execute("CREATE TABLE document (file_type TEXT, extension TEXT)");
+            s.execute("INSERT INTO document VALUES ('Text', '.odt'), ('Spreadsheet', '.ods'), " +
+                    "('Presentation', '.odp'), ('Drawing', '.odg'), ('Chart', '.odc'), " +
+                    "('Formula', '.odf'), ('Image', '.odi'), ('Master Document', '.odm')" +
+                    ", ('Database', '.odb')");
+            final ResultSet rs = s.executeQuery("SELECT * FROM document");
+
+Now, we can write the result on a document. It will use the current row of the table:
+
+            table.addData(ResultSetDataWrapper.builder(rs).build());
+
+It's possible to add multiple ResultSets:
+
+            table.nextRow();
+             final ResultSet rs2 = s.executeQuery("SELECT * FROM document WHERE LENGTH(file_type) > 7");
+            table.addData(ResultSetDataWrapper.builder(rs2).build());
+
+FastODS uses the type guess to determine the type of objects.
+
+        } finally {
+            conn.close();
+        }
 
 ## LO features
 If you know what you are doing, you can play with LO settings, for instance:
@@ -587,20 +797,9 @@ If you know what you are doing, you can play with LO settings, for instance:
         table.setSettings("View1", "ZoomValue", "150");
 
 For more doc, see:
-* [Settings Service Reference](https://api.libreoffice.org/docs/idl/ref/servicecom_1_1sun_1_1star_1_1document_1_1Settings.html)
-* [ViewSettings Service Reference](https://api.libreoffice.org/docs/idl/ref/servicecom_1_1sun_1_1star_1_1view_1_1ViewSettings.html)
-* [SpreadsheetViewSettings Service Reference](https://api.libreoffice.org/docs/idl/ref/servicecom_1_1sun_1_1star_1_1sheet_1_1SpreadsheetViewSettings.html)
-# Advanced Features
-Let's start with a new page:
-
-        final Table table = document.addTable("advanced");
-        final TableRow row = table.getRow(0);
-        final TableCellWalker walker = row.getWalker();
-
-## Merging Cells
-## Links
-## Some Tools
-## A Named Writer
-And save the file.
-
-        writer.saveAs(new File("generated_files", "a_hello_world_example.ods"));
+* [Settings Service Reference](https://api.libreoffice
+.org/docs/idl/ref/servicecom_1_1sun_1_1star_1_1document_1_1Settings.html)
+* [ViewSettings Service Reference](https://api.libreoffice
+.org/docs/idl/ref/servicecom_1_1sun_1_1star_1_1view_1_1ViewSettings.html)
+* [SpreadsheetViewSettings Service Reference](https://api.libreoffice
+.org/docs/idl/ref/servicecom_1_1sun_1_1star_1_1sheet_1_1SpreadsheetViewSettings.html)
