@@ -120,8 +120,9 @@ malformed address:
 
 To be (almost) complete, there is another way to write a value to a cell:
 
+        final ToCellValueConverter converter = new ObjectToCellValueConverter("USD");
         try {
-            tableHelper.setCellValue(table1, "D4", CellValue.fromObject("D4"));
+            tableHelper.setCellValue(table1, "D4", converter.from("D4"));
         } catch (final ParseException e) {
             /* this won't happen here! */
         }
@@ -153,7 +154,7 @@ Now, we want nine columns for each row:
 
 Add the value to each cell
 
-                cellWalker.setStringValue(String.valueOf((char) (c + 'A')) + String.valueOf(r + 1));
+                cellWalker.setStringValue((char) (c + 'A') + String.valueOf(r + 1));
 
 And then push one cell right.
 
@@ -265,7 +266,12 @@ Let's define two lists:
                         "Void");
         final List<Object> B = Arrays.<Object>asList("Type guess example", true,
                 new CurrencyValue(10.5, "USD"), new GregorianCalendar(2014, 9, 17, 9, 0, 0),
-                3.14159, new PercentageValue(0.545), new TimeValue(3600), "A String", null);
+                3.14159, new PercentageValue(0.545), new TimeValue(false, 0, 0, 0, 0, 0, 3.6),
+                "A String", null);
+
+And a converter:
+
+        final ToCellValueConverter converter = new ObjectToCellValueConverter("USD");
 
 As you can see, some types are not guessable: is `0.545` a float or a percentage? For
 FastODS, it is a float. What Java type will map a currency value? We have to use specific
@@ -282,7 +288,7 @@ Now, we can use `setValue` to take advantage of the type guess:
             cellWalker = tableRow.getWalker();
             cellWalker.setStringValue(A.get(r));
             cellWalker.next();
-            cellWalker.setCellValue(CellValue.fromObject(B.get(r)));
+            cellWalker.setCellValue(converter.from(B.get(r)));
         }
 
 *Note:* We saw all the cell type available in the OpenDocument specification.
@@ -536,6 +542,7 @@ but the values are not visible:
 
 If you open the document in LO, you'll see something like this:
 
+```
    ------------------------------------------------------------------------------
    | A1 (merged cells)                                       | A4 (not covered) |
    |                                                         |-------------------
@@ -543,9 +550,11 @@ If you open the document in LO, you'll see something like this:
    ------------------------------------------------------------------------------
    | C1 (not covered)  | C2 (not covered) | C3 (not covered) | B4 (not covered) |
    ------------------------------------------------------------------------------
+```
 
 If you split the A1 cell:
 
+```
    ------------------------------------------------------------------------------
    | A1 (merged cells) | A2 (covered)     | A3 (covered)     | A4 (not covered) |
    ------------------------------------------------------------------------------
@@ -553,6 +562,7 @@ If you split the A1 cell:
    ------------------------------------------------------------------------------
    | C1 (not covered)  | C2 (not covered) | C3 (not covered) | B4 (not covered) |
    ------------------------------------------------------------------------------
+```
 
 It's possible to merge only one cells one one row or one column with `walker
 .setRowsSpanned(m)`
@@ -763,8 +773,8 @@ When you're finished:
 ## Writing a ResultSet to the Spreadsheet
 We need a ResultSet. Let's use SQLite:
 
-        final SQLiteDataSource dataSource = new SQLiteDataSource();
-        dataSource.setUrl("jdbc:sqlite::memory:");
+        final JdbcDataSource dataSource = new JdbcDataSource();
+        dataSource.setUrl("jdbc:h2:mem:test");
         final Connection conn = dataSource.getConnection();
         try {
             final Statement s = conn.createStatement();
@@ -782,11 +792,74 @@ Now, we can write the result on a document. It will use the current row of the t
 It's possible to add multiple ResultSets:
 
             table.nextRow();
-             final ResultSet rs2 = s.executeQuery("SELECT * FROM document WHERE LENGTH(file_type) > 7");
+            final ResultSet rs2 = s
+                    .executeQuery("SELECT * FROM document WHERE LENGTH(file_type) > 7");
             table.addData(ResultSetDataWrapper.builder(rs2).build());
 
-FastODS uses the type guess to determine the type of objects.
+Let's create another table to test data types:
 
+            s.execute("CREATE TABLE item (id CHAR(12), name TEXT, price DECIMAL, tax DECIMAL, " +
+                    "high_quality BOOLEAN, lifespan INTERVAL DAY TO HOUR, image BLOB, " +
+                    "creation_date TIMESTAMP)");
+            s.execute("INSERT INTO item VALUES ('01234789', 'toothbrush', 3, 0.6, True, '30 8', " +
+                    "RAWTOHEX('FastODS'), '2019-01-01')");
+            final ResultSet rs3 = s.executeQuery("SELECT * FROM item");
+
+FastODS uses the type guess to determine the type of objects. But the jdbc API
+does not provide a class for SQL's INTERVAL object. Hence, FastODS provides a class
+to define a cast try to an INTERVAL.
+
+            final SQLToCellValueConverter.IntervalConverter converter =
+                    new SQLToCellValueConverter.IntervalConverter() {
+                @Override
+                public TimeValue castToInterval(final Object o) {
+                    if (o instanceof Interval) {
+                        final Interval interval = (Interval) o;
+                        final boolean neg = interval.isNegative();
+                        switch (interval.getQualifier()) {
+                            case YEAR:
+                                return new TimeValue(neg, interval.getLeading(), 0, 0, 0, 0, 0);
+                            case MONTH:
+                                return new TimeValue(neg, 0, interval.getLeading(), 0, 0, 0, 0);
+                            case YEAR_TO_MONTH:
+                                return new TimeValue(neg, interval.getLeading(),
+                                        interval.getRemaining(), 0, 0, 0, 0);
+                            case DAY:
+                                return new TimeValue(neg, 0, 0, interval.getLeading(), 0, 0, 0);
+                            case HOUR:
+                                return new TimeValue(neg, 0, 0, 0, interval.getLeading(), 0, 0);
+                            case MINUTE:
+                                return new TimeValue(neg, 0, 0, 0, 0, interval.getLeading(), 0);
+                            case SECOND:
+                                return new TimeValue(neg, 0, 0, 0, 0, 0, interval.getLeading());
+                            case DAY_TO_HOUR:
+                                return new TimeValue(neg, 0, 0, interval.getLeading(),
+                                        interval.getRemaining(), 0, 0);
+                            case DAY_TO_MINUTE:
+                                return new TimeValue(neg, 0, 0, interval.getLeading(), 0,
+                                        interval.getRemaining(), 0);
+                            case DAY_TO_SECOND:
+                                return new TimeValue(neg, 0, 0, interval.getLeading(), 0, 0,
+                                        interval.getRemaining() / NANOSECONDS_PER_SECONDS);
+                            case HOUR_TO_MINUTE:
+                                return new TimeValue(neg, 0, 0, 0, interval.getLeading(),
+                                        interval.getRemaining(), 0);
+                            case HOUR_TO_SECOND:
+                                return new TimeValue(neg, 0, 0, 0, interval.getLeading(), 0,
+                                        interval.getRemaining() / NANOSECONDS_PER_SECONDS);
+                            case MINUTE_TO_SECOND:
+                                return new TimeValue(neg, 0, 0, 0, 0, interval.getLeading(),
+                                        interval.getRemaining() / NANOSECONDS_PER_SECONDS);
+                        }
+                    }
+                    return null;
+                }
+            };
+
+And skip another row, then write the result:
+
+            table.nextRow();
+            table.addData(ResultSetDataWrapper.builder(rs3).converter(converter).build());
         } finally {
             conn.close();
         }
