@@ -335,8 +335,8 @@ A date with the standard format:
 And a custom format:
 
         final DataStyle dateDataStyle = new DateStyleBuilder("date-datastyle", Locale.US)
-                .dateFormat(new DateStyleFormat(DateStyleFormat.DAY, DateStyleFormat.DOT,
-                        DateStyleFormat.MONTH, DateStyleFormat.DOT, DateStyleFormat.YEAR)).visible()
+                .dateFormat(new DateTimeStyleFormat(DateTimeStyleFormat.DAY, DateTimeStyleFormat.DOT,
+                        DateTimeStyleFormat.MONTH, DateTimeStyleFormat.DOT, DateTimeStyleFormat.YEAR)).visible()
                 .build();
         cellWalker.next();
         cellWalker.setDateValue(cal);
@@ -351,8 +351,8 @@ A last try with a time (duration):
 And:
 
         final DataStyle timeDataStyle = new TimeStyleBuilder("time-datastyle", Locale.US)
-                .timeFormat(new DateStyleFormat(DateStyleFormat.text("Hour: "),
-                        DateStyleFormat.LONG_HOURS)).visible().build();
+                .timeFormat(new DateTimeStyleFormat(DateTimeStyleFormat.text("Hour: "),
+                        DateTimeStyleFormat.LONG_HOURS)).visible().build();
         cellWalker.next();
         cellWalker.setTimeValue(10000000);
         cellWalker.setDataStyle(timeDataStyle);
@@ -365,9 +365,9 @@ First, create a `DataStyles` object (note the "s") with a builder:
         final DataStylesBuilder dsb = DataStylesBuilder.create(Locale.US);
         dsb.floatStyleBuilder().decimalPlaces(0);
         dsb.dateStyleBuilder().dateFormat(
-                new DateStyleFormat(DateStyleFormat.LONG_DAY, DateStyleFormat.SLASH,
-                        DateStyleFormat.LONG_MONTH, DateStyleFormat.SLASH,
-                        DateStyleFormat.LONG_YEAR));
+                new DateTimeStyleFormat(DateTimeStyleFormat.LONG_DAY, DateTimeStyleFormat.SLASH,
+                        DateTimeStyleFormat.LONG_MONTH, DateTimeStyleFormat.SLASH,
+                        DateTimeStyleFormat.LONG_YEAR));
 
 You can use the other data style builders if you want, and then build all the data style
 in one shot:
@@ -487,8 +487,8 @@ You can also add a column style:
 Obvioulsy, you can combine a style and a data style:
 
         final DataStyle timeDataStyle = new TimeStyleBuilder("time-datastyle", Locale.US)
-                .timeFormat(new DateStyleFormat(DateStyleFormat.text("Hour: "),
-                        DateStyleFormat.LONG_HOURS)).visible().build();
+                .timeFormat(new DateTimeStyleFormat(DateTimeStyleFormat.text("Hour: "),
+                        DateTimeStyleFormat.LONG_HOURS)).visible().build();
         tableRow = table.nextRow();
         cellWalker = tableRow.getWalker();
         cellWalker.setTimeValue(10000000);
@@ -867,7 +867,7 @@ And skip another row, then write the result:
 ## LO features
 If you know what you are doing, you can play with LO settings, for instance:
 
-        table.setSettings("View1", "ZoomValue", "150");
+        table.updateConfigItem("ZoomValue", "150");
 
 For more doc, see:
 * [Settings Service Reference](https://api.libreoffice
@@ -876,3 +876,117 @@ For more doc, see:
 .org/docs/idl/ref/servicecom_1_1sun_1_1star_1_1view_1_1ViewSettings.html)
 * [SpreadsheetViewSettings Service Reference](https://api.libreoffice
 .org/docs/idl/ref/servicecom_1_1sun_1_1star_1_1sheet_1_1SpreadsheetViewSettings.html)
+
+# A multiplication table
+Let's create a new document and a new table:
+
+        final OdsFactory odsFactory = OdsFactory.create(Logger.getLogger("hello-world"), Locale.US);
+        final AnonymousOdsFileWriter writer = odsFactory.createWriter();
+        final OdsDocument document = writer.document();
+        final Table table = document.addTable("multiplication-table");
+
+## The spreadsheet
+First, we need to set a default font that is monospaced and a text that is centered,
+to ensure a
+nice alignment of the operations:
+
+        final TableCellStyle tableCellStyle = TableCellStyle.builder("c2")
+                .fontName(LOFonts.LIBERATION_MONO).textAlign(TableCellStyle.Align.CENTER)
+                .fontSize(SimpleLength.pt(10)).build();
+
+All columns will have the same format:
+
+        final TableColumnStyle tableColumnStyle = TableColumnStyle.builder("co2")
+                .defaultCellStyle(tableCellStyle).columnWidth(SimpleLength.cm(3.5)).build();
+        for (int c = 0; c < 6; c++) {
+            table.setColumnStyle(c, tableColumnStyle);
+        }
+
+Now, we need a little maths (this is not surprising for a multiplication table).
+We want to display 12 x 12 operations `i x j = k`:
+
+        final int MAX = 12;
+
+Operations are grouped by `j`, e.g. `1 x 1, 2 x 1, 3 x 1, ...` on the first column,
+`1 x 2, 2 x 2, 3 x 2, ...` on the second column, etc. and displayed in two stacked
+blocks:
+
+        final int BLOCK_COUNT = 2;
+
+Thus, we need 6 columns:
+
+        final int COLS = MAX / BLOCK_COUNT;
+
+We use two imbricated loops:
+
+        for (int i = 1; i <= MAX; i++) {
+            for (int j = 1; j <= MAX; j++) {
+
+The value of `j` is used to find the column. Since operations are in two
+stacked blocks
+(1-6 and 7-12), the column is `j-1 % 6`, that is:
+`1->0, 2->1, ..., 6->5, 7->0, 8->1, ..., 12->5`.
+
+                final int c = (j - 1) % COLS;
+
+The row is: `i-1` if this is the first block, or `13 + i-1` (13 for 12
+operations + a
+blank line). The block is `(j-1) / 6`:
+
+                final int r = ((j - 1) / COLS) * (MAX + 1) + (i - 1);
+
+We use `String.fromat` and set a width (2 for operands, 3 for the result
+
+                table.getRow(r).getOrCreateCell(c)
+                        .setStringValue(String.format("%2d \u00D7 %2d = %3d", i, j, i * j));
+            }
+        }
+
+## Footer and header
+A multiplication table should be printable. We'll add a header and a footer.
+
+For the header, we need a style for the title and another for a discreet dedication
+(note the use of `buildHiddenStyle`: common styles in footer/header are ignored by LO):
+
+        final TextStyle titleStyle = TextProperties.builder().fontWeightBold()
+                .fontSize(SimpleLength.pt(24)).buildHiddenStyle("title");
+        final TextStyle dedicationStyle = TextProperties.builder().fontSize(SimpleLength.pt(8))
+                .fontStyleItalic().buildHiddenStyle("dedication");
+
+Now, we create the text of the header:
+
+        final Text headerText = Text.builder().parStyledContent("Multiplication Table", titleStyle)
+                .parStyledContent("For Léon", dedicationStyle).build();
+
+And the header itself:
+
+        final Header header = PageSection.simpleBuilder().text(headerText)
+                .minHeight(SimpleLength.cm(2)).buildHeader();
+
+The footer is simple, but we need to escape the content because of the `<` and `>`:
+
+        final String footerText = XMLUtil.create().escapeXMLContent(
+                "Copyright (C) 2019 J. Férard <https://github.com/jferard> " +
+                        "Creative Commons BY-SA / created with FastODS " +
+                        "(https://github.com/jferard/fastods)");
+        final Footer footer = PageSection.simpleBuilder().styledContent(footerText, dedicationStyle)
+                .buildFooter();
+
+Let's gather the footer and the header in a page style. We center the table and set a
+zoom:
+
+        final PageStyle pageStyle = PageStyle.builder("page").header(header).footer(footer)
+                .printOrientationHorizontal().scaleTo(125).centering(PageStyle.Centering.BOTH)
+                .build();
+
+We set set the style of the current table.
+
+        final TableStyle tableStyle = TableStyle.builder("table").pageStyle(pageStyle).build();
+        table.setStyle(tableStyle);
+
+And save the file.
+
+        writer.saveAs(new File("generated_files", "i_multiplication_table.ods"));
+
+As you see, it's possible to create a nice document in roughly 40 lines of code (I don't
+count the imports)
