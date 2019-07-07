@@ -11,48 +11,37 @@ mvn -P bench test
 ```
 
 ## Results of the benchmark
-* FastODS version: 0.5.1
+See https://github.com/jferard/fastods/wiki/Last-benchmark
+
+* FastODS version: 0.6.2
 * SimpleODS version: 0.5.3
 * JOpenDocument version: 1.3
+* SimpleODF version: 0.8.2-incubating
 
 ### On Ubuntu 17.10, 15,6 Gio, Intel® Core™ i5-6600K CPU @ 3.50GHz × 4
 #### Filling a 5000 rows, 20 columns spreadsheet
 name | average time | best time | worst time
 -----|--------------|-----------|-----------
-FastODS | 77 | 58 | 240
-SimpleODS | 178 | 162 | 268
-JOpenDocument | 627 | 514 | 1367
-SimpleODF | 63126 | 62821 | 64731
+FastODS | 81 | 58 | 249
+SimpleODS | 204 | 168 | 336
+JOpenDocument | 729 | 577 | 1725
+SimpleODF | 67730 | 66686 | 71041
 
 #### Filling a 10000 rows, 40 columns spreadsheet
 name | average time | best time | worst time
 -----|--------------|-----------|-----------
-FastODS | 222 | 220 | 228
-SimpleODS | 832 | 782 | 947
-JOpenDocument | 2129 | 2105 | 2219
+FastODS | 231 | 222 | 238
+SimpleODS | 862 | 806 | 985
+JOpenDocument | 2381 | 2349 | 2411
 SimpleODF | not tested (too slow) ||
 
 #### Filling a 15000 rows, 60 columns spreadsheet
 name | average time | best time | worst time
 -----|--------------|-----------|-----------
-FastODS | 494 | 491 | 499
-SimpleODS | 1999 | 1899 | 2199
-JOpenDocument | 5278 | 4940 | 5832
+FastODS | 517 | 506 | 591
+SimpleODS | 2095 | 1964 | 2238
+JOpenDocument | 5948 | 5533 | 6501
 SimpleODF | not tested (too slow) ||
-
-### On Windows 10, AMD E1-2500 APU, 4 Go
-TODO
-### Filling a 5000 rows, 20 columns spreadsheet
-name | average time | best time | worst time
------|--------------|-----------|-----------
-
-### Filling a 10000 rows, 40 columns spreadsheet
-name | average time | best time | worst time
------|--------------|-----------|-----------
-
-### Filling a 15000 rows, 60 columns spreadsheet
-name | average time | best time | worst time
------|--------------|-----------|-----------
 
 You can see that FastODS is around ten times faster than JOpenDocument. SimpleODF is clearly not the right tool to write large ODS files.
 
