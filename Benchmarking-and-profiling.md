@@ -46,35 +46,22 @@ SimpleODF | not tested (too slow) ||
 You can see that FastODS is around ten times faster than JOpenDocument. SimpleODF is clearly not the right tool to write large ODS files.
 
 # Profiling with VisualVM
+See https://github.com/jferard/fastods/wiki/Last-profiling
+
 ## Download and install VisualVM:
 * Windows: https://visualvm.github.io/download.html.
-* Ubuntu/Debian:
+* Ubuntu/Debian: `sudo apt install visualvm`
 
-    sudo apt install visualvm
+## Step 0: Start VisualVM
+* Windows: click on the icon.
+* Ubuntu/Debian: `visualvm`
 
-Install and configure the Startup Profiler plugin: https://visualvm.github.io/startupprofiler.html.
-
-## Step 1: Preset
-Create a profiling preset named "fastods" (Preset Name):
-* Start profiling from classes: `org.apache.maven.surefire.booter.ForkedBooter`
-* Do not profile packages: `java.*`, `javax.*`, `sun.*`, `sunw.*`, `com.sun.*`
-
-## Step 2: Launch VisualVM
-Click on the clock icon (Profile startup), and set application configuration, select "fastods" preset for settings, and copy arguments to clipboard.
-
-## Step3: Start the profiling
+## Step 1: Start the tests
 Type the command:
 
-    mvn -P profile -Dtest=ProfileFastODS#testFast test -DfailIfNoTests=false -Dmaven.surefire.debug="<copy from clipboard and escape quotes>"
+    mvn -P profile -Dtest=ProfileFastODS#testFast test -DfailIfNoTests=false
 
-Example:
+This will start an endless test.    
 
-    mvn -P profile -Dtest=ProfileFastODS#testFast test -DfailIfNoTests=false -Dmaven.surefire.debug="-agentpath:/usr/share/visualvm/profiler/lib/deployed/jdk16/linux-amd64/libprofilerinterface.so=/usr/share/visualvm/profiler/lib,5140"
-
-### Note
-If you see a warning: "Profiled application started too soon", just wait for the command line message "Waiting for connection on port 5140". Type a CTRL+C, then click cancel in VisualVM window.
-
-Currently, the most greedy methods are:
-* ```XMLUtil.appendEAttribute```: 30% of the time, 9.6 million calls
-* ```FullList.init```, ```set```, ```get```: 27% of the time
-* ```HeavyTableRow.appendXMLToTableRow```: 11% of the time, 3.2 million calls
+## Step 2: Start the profiling
+Click on `org.apache.maven.surefire.booter.ForkedBooter` and look at the sampler. Take a snapshot if you want, and stop the test (CTRL + c).
