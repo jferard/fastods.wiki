@@ -604,6 +604,7 @@ You can also merge cells from the row with: `row.setCellMerge(cell_index, m, n)`
 .setRowsSpanned(cell_index, m)` or
 `row.setColumnsSpanned(cell_index, n)`.
 
+## Formulas
 ## Formatted text in a cell
 I listed the cell types in a previous section. But the String cell type is not limited
 to a plain String. It can contain formatted text. Let's learn how it works.
@@ -755,7 +756,207 @@ As above:
 >> BEGIN TUTORIAL (directive to extract part of a tutorial from this file)
 
         }
-# Advanced Features
+# Auto filters and Data Pilot tables
+Auto filters and Data Pilot tables are defined in the OpenDocument specification.
+However,
+settings a specific filter in an Auto Filter, or defining an Data Pilot table is not
+sufficient:
+the line filtered lines won't be hidden by magic, the Data Pilot table won't be filled
+out
+by magic.
+
+FastODS is not a data processor and won't become one. Hence, it won't compute the
+result of
+a filter or a Pilot table. There's a workaround: let LibreOffice do the job. The idea is
+to trigger a refresh of the data that will update the filters and the Pilot tables.
+
+## A Simple Auto filter
+It's easy to add manually an autofilter. Let's create some content:
+
+        walker.setStringValue("File Type");
+        walker.next();
+        walker.setStringValue("Extension");
+        walker.nextRow();
+        walker.setStringValue("Text");
+        walker.next();
+        walker.setStringValue(".odt");
+        walker.nextRow();
+        walker.setStringValue("Spreadsheet");
+        walker.next();
+        walker.setStringValue(".ods");
+        walker.nextRow();
+        walker.setStringValue("Presentation");
+        walker.next();
+        walker.setStringValue(".odp");
+        walker.nextRow();
+        walker.setStringValue("Drawing");
+        walker.next();
+        walker.setStringValue(".odg");
+        walker.nextRow();
+        walker.setStringValue("Chart");
+        walker.next();
+        walker.setStringValue(".odc");
+        walker.nextRow();
+        walker.setStringValue("Formula");
+        walker.next();
+        walker.setStringValue(".odf");
+        walker.nextRow();
+        walker.setStringValue("Image");
+        walker.next();
+        walker.setStringValue(".odi");
+        walker.nextRow();
+        walker.setStringValue("Master Document");
+        walker.next();
+        walker.setStringValue(".odm");
+        walker.nextRow();
+        walker.setStringValue("Database");
+        walker.next();
+        walker.setStringValue(".odb");
+
+Now we need to set the filter. It's possible to preset some filter with the `filter`
+method of the builder.
+
+        document.addAutoFilter(AutoFilter.builder(table, 0, 0, walker.rowIndex(), walker.colIndex())
+                .filter(new FilterEnumerate(0, "Spreadsheet", "Presentation", "Master Document"))
+                .build());
+
+The filter will be set (the little square appears and if you click on the arrow,
+only Spreadsheet", "Presentation" and "Master Document" are checked. But... the rows
+remain visible, making the function of very limited interest.
+
+As written in the introduction of this section, to hide the filtered rows, FastODS should
+apply (and not just declare) the filter to
+mark the rows as "filtered". But that's really overkill. There's an alternative solution:
+it's possible to add a macro to the document, and to trigger that macro on document load.
+
+        new MacroHelper().addRefreshMacro(document);
+
+This macro will refresh all autofilters and hide the columns. (Note that adding this
+macro is not mandatory.)
+## A Data Pilot table
+Let's start with some data:
+
+        walker.setStringValue("File Type");
+        walker.next();
+        walker.setStringValue("Extension");
+        walker.next();
+        walker.setStringValue("Length of type");
+        walker.next();
+        walker.setStringValue("Long or short");
+        walker.nextRow();
+        walker.setStringValue("Text");
+        walker.next();
+        walker.setStringValue(".odt");
+        walker.next();
+        walker.setFormula("LEN(A2)");
+        walker.next();
+        walker.setFormula("IF(C2 >= 8;\"long\";\"short\")");
+        walker.nextRow();
+        walker.setStringValue("Spreadsheet");
+        walker.next();
+        walker.setStringValue(".ods");
+        walker.next();
+        walker.setFormula("LEN(A3)");
+        walker.next();
+        walker.setFormula("IF(C3 >= 8;\"long\";\"short\")");
+        walker.nextRow();
+        walker.setStringValue("Presentation");
+        walker.next();
+        walker.setStringValue(".odp");
+        walker.next();
+        walker.setFormula("LEN(A4)");
+        walker.next();
+        walker.setFormula("IF(C4 >= 8;\"long\";\"short\")");
+        walker.nextRow();
+        walker.setStringValue("Drawing");
+        walker.next();
+        walker.setStringValue(".odg");
+        walker.next();
+        walker.setFormula("LEN(A5)");
+        walker.next();
+        walker.setFormula("IF(C5 >= 8;\"long\";\"short\")");
+        walker.nextRow();
+        walker.setStringValue("Chart");
+        walker.next();
+        walker.setStringValue(".odc");
+        walker.next();
+        walker.setFormula("LEN(A6)");
+        walker.next();
+        walker.setFormula("IF(C6 >= 8;\"long\";\"short\")");
+        walker.nextRow();
+        walker.setStringValue("Formula");
+        walker.next();
+        walker.setStringValue(".odf");
+        walker.next();
+        walker.setFormula("LEN(A7)");
+        walker.next();
+        walker.setFormula("IF(C7 >= 8;\"long\";\"short\")");
+        walker.nextRow();
+        walker.setStringValue("Image");
+        walker.next();
+        walker.setStringValue(".odi");
+        walker.next();
+        walker.setFormula("LEN(A8)");
+        walker.next();
+        walker.setFormula("IF(C8 >= 8;\"long\";\"short\")");
+        walker.nextRow();
+        walker.setStringValue("Master Document");
+        walker.next();
+        walker.setStringValue(".odm");
+        walker.next();
+        walker.setFormula("LEN(A9)");
+        walker.next();
+        walker.setFormula("IF(C9 >= 8;\"long\";\"short\")");
+        walker.nextRow();
+        walker.setStringValue("Database");
+        walker.next();
+        walker.setStringValue(".odb");
+        walker.next();
+        walker.setFormula("LEN(A10)");
+        walker.next();
+        walker.setFormula("IF(C10 >= 8;\"long\";\"short\")");
+
+and a simple sheet `pilot` to host the Data Pilot table:
+
+        final Table pilotTable = document.addTable("pilot");
+        document.setActiveTable(1);
+
+Now the we have to build the Data Pilot table. This is not an trivial task.
+A Data Pilot table has several attributes, mainly:
+* a name
+* a source range
+* a target range
+
+        final PositionUtil positionUtil = PositionUtil.create();
+        final PilotTable pilot = PilotTable
+                .builder("DataPilot1", positionUtil.toRangeAddress(dataTable, 0, 0, 9, 3),
+                        positionUtil.toRangeAddress(pilotTable, 0, 0, 0, 0),
+                        Arrays.asList(positionUtil.toCellAddress(pilotTable, 1, 0),
+                                positionUtil.toCellAddress(pilotTable, 0, 1)))
+
+And some field. First, the column and row fields. The `isDataLayout` sets the orientation of the table.
+
+                .field(new PilotTableField("", "column", -1, true, "auto", new PilotTableLevel(true)))
+                .field(new PilotTableField("Long or short", "row", 0, false,"auto",
+                        new PilotTableLevel(false)))
+
+Then the data fields:
+
+                .field(new PilotTableField("Length of type", "data", 0, false,"count",
+                        new PilotTableLevel(false)))
+                .field(new PilotTableField("Length of type", "data", 0,false, "sum",
+                        new PilotTableLevel(false)))
+                .field(new PilotTableField("Length of type", "data", 0, false,"average",
+                        new PilotTableLevel(false))).build();
+
+Add the Data Pilot table to the document
+
+        document.addPilotTable(pilot);
+
+And force the refresh at start (not mandatory):
+
+        new MacroHelper().addRefreshMacro(document);
+# Miscellanous Features
 ## A Named Writer
 You can create a named writer to write large files. This feature is experimental, because
 LO will never be able to open large files.
@@ -803,68 +1004,6 @@ An now, you can fill the Spreadsheet as usual.
 When you're finished:
 
         document.save();
-## Auto filters
-It's easy to add manually an autofilter. Let's create some content:
-
-        walker.setStringValue("File Type");
-        walker.next();
-        walker.setStringValue("Extension");
-        walker.nextRow();
-        walker.setStringValue("Text");
-        walker.next();
-        walker.setStringValue(".odt");
-        walker.nextRow();
-        walker.setStringValue("Spreadsheet");
-        walker.next();
-        walker.setStringValue(".ods");
-        walker.nextRow();
-        walker.setStringValue("Presentation");
-        walker.next();
-        walker.setStringValue(".odp");
-        walker.nextRow();
-        walker.setStringValue("Drawing");
-        walker.next();
-        walker.setStringValue(".odg");
-        walker.nextRow();
-        walker.setStringValue("Chart");
-        walker.next();
-        walker.setStringValue(".odc");
-        walker.nextRow();
-        walker.setStringValue("Formula");
-        walker.next();
-        walker.setStringValue(".odf");
-        walker.nextRow();
-        walker.setStringValue("Image");
-        walker.next();
-        walker.setStringValue(".odi");
-        walker.nextRow();
-        walker.setStringValue("Master Document");
-        walker.next();
-        walker.setStringValue(".odm");
-        walker.nextRow();
-        walker.setStringValue("Database");
-        walker.next();
-        walker.setStringValue(".odb");
-
-Now we need to set the filter. It's possible to preset some filter with the `filter`
-method of the builder.
-
-        table.addAutoFilter(AutoFilter.builder(table, 0, 0, walker.rowIndex(), walker.colIndex())
-                .filter(new FilterEnumerate(0, "Spreadsheet", "Presentation", "Master Document"))
-                .build());
-
-The filter will be set (the little square appears and if you click on the arrow,
-only Spreadsheet", "Presentation" and "Master Document" are checked. But... the rows
-remain visible, making the function of very limited interest.
-
-To hide the filtered rows, FastODS should apply (and not just declare) the filter to
-mark the rows as "filtered". But that's really overkill. There's an alternative solution:
-it's possible to add a macro to the document, and to trigger that macro on document load.
-
-        new MacroHelper().addRefreshMacro(document);
-
-This macro will refresh all autofilters and hide the columns. (Note that adding this
-macro is not mandatory.)
 ## Writing a ResultSet to the Spreadsheet
 We need a ResultSet. Let's use H2:
 
@@ -964,7 +1103,9 @@ And skip another row, then write the result:
 ## LO features
 If you know what you are doing, you can play with LO settings, for instance:
 
-        table.updateConfigItem("ZoomValue", "150");
+        table.updateConfigItem(ConfigElement.ZOOM_VALUE, "150");
+
+To be continued...
 
 For more doc, see:
 
@@ -974,6 +1115,10 @@ For more doc, see:
 .org/docs/idl/ref/servicecom_1_1sun_1_1star_1_1view_1_1ViewSettings.html)
 * [SpreadsheetViewSettings Service Reference](https://api.libreoffice
 .org/docs/idl/ref/servicecom_1_1sun_1_1star_1_1sheet_1_1SpreadsheetViewSettings.html)
+
+## Add files to the ods archive
+TODO
+
 
 # A multiplication table
 Let's create a new document and a new table:
@@ -1102,17 +1247,20 @@ We need a sheet `table` to create the table:
         final OdsDocument document = writer.document();
         final Table table = document.addTable("table");
 
-and a simple sheet `data` to write the data:
+a simple sheet `data` to write the data:
 
         final Table dataTable = document.addTable("data");
 
 ## The data
 
 We'll use h2 again (see Advanced part of the tutorial). The content of the resources
-files can be found at https://github.com/jferard/fastods/blob/master/fastods-examples/src/test/resources/create.sql
-and https://github.com/jferard/fastods/blob/master/fastods-examples/src/test/resources/insert.sql.
+files can be found at https://github
+.com/jferard/fastods/blob/master/fastods-examples/src/test/resources/create.sql
+and https://github.com/jferard/fastods/blob/master/fastods-examples/src/test/resources
+/insert.sql.
 
-The results where parsed from the article https://en.wikipedia.org/wiki/List_of_chemical_elements.
+The results where parsed from the article https://en.wikipedia
+.org/wiki/List_of_chemical_elements.
 
 We open a connection and populate the database:
 
