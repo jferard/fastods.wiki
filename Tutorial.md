@@ -1,5 +1,6 @@
 This tutorial is extracted from
-https://github.com/jferard/fastods/tree/master/fastods-examples/src/main/java/com/github/jferard/fastods/examples.
+https://github.com/jferard/fastods/tree/master/fastods-examples/src/main/java/com/github
+/jferard/fastods/examples.
 See the classes in this directory for the full code.
 
 Writing a full documentation would be a considerable work, because every time you change the
@@ -12,11 +13,11 @@ Before you start, add the following dependency to your POM (Maven users):
      <dependency>
          <groupId>com.github.jferard</groupId>
          <artifactId>fastods</artifactId>
-         <version>0.6.1</version>
+         <version>0.6.2</version>
      </dependency>
 
 For other build tools, look at:
-https://search.maven.org/artifact/com.github.jferard/fastods/0.6.1/jar
+https://search.maven.org/artifact/com.github.jferard/fastods/0.6.2/jar
 
 # Hello, world!
 
@@ -43,7 +44,7 @@ Okay, let's go. We create a new table (a new sheet indeed) named "hello-world":
 
 We get the first row:
 
-        final TableRow row = table.getRow(0);
+        final TableRowImpl row = table.getRow(0);
 
 And the first cell of the first row:
 
@@ -51,6 +52,7 @@ And the first cell of the first row:
 
 Note that we could have chained the calls:
 `TableCell cell = document.addTable("hello-world").getRow(0).getOrCreateCell(0)`
+
 Finally, we put the famous sentence in this cell A1
 
         cell.setStringValue("Hello, world!");
@@ -63,7 +65,7 @@ With a `mvn clean verify` at the root of the project, you can check the result i
 `fastods-examples/generated-files` directory.
 # Accessing Tables, Rows and Cells
 
-Now, we want to write values in other cells that the A1 cell.
+Put a text in the A1 cell is interesting but still limited.
 
 We start with the (now) usual boilerplate code to get a document:
 
@@ -75,104 +77,136 @@ We start with the (now) usual boilerplate code to get a document:
 
 You know how to create a table:
 
-        final Table table1 = document.addTable("direct-access");
+            final Table table = document.addTable("direct-access");
 
 Get the first row and the first cell of the first row:
 
-        TableRow row = table1.getRow(0);
-        TableCell cell = row.getOrCreateCell(0);
+            TableRowImpl row = table.getRow(0);
+            TableCell cell = row.getOrCreateCell(0);
 
 And set a value.
 
-        cell.setStringValue("A1");
+            cell.setStringValue("A1");
 
-*Note that the access is a write only access. You can't read the content of a cell.*
-You can have direct access to any cell, but it has a cost. If the row doesn't exist
-yet in the list of rows, it  will create all rows between the last row and the actual
-row.
+*Note that the access is a write only access. You can't read the content of a cell.
+This is by design: FastODS stores the content of the spreadsheet and outputs a file,
+that's all.*
 
-        row = table1.getRow(6);
+Note that the access to any cell has a cost. If the row doesn't exist
+yet in the list of rows, FastODS  will create all rows between the last row and the
+actual row.
+
+            row = table.getRow(6);
 
 You can have direct access to cells
 
-        cell = row.getOrCreateCell(1);
-        cell.setStringValue("B7");
+            cell = row.getOrCreateCell(1);
+            cell.setStringValue("B7");
 
 With a TableHelper, direct access might be easier to write...
 
-        final TableHelper tableHelper = TableHelper.create();
+            final TableHelper tableHelper = TableHelper.create();
 
 ...but note that the cell is referred by row *then* column (as matrices in maths).
 To access the cell "F2", you'll use:
 
-        cell = tableHelper.getCell(table1, 1, 5);
-        cell.setStringValue("F2");
+            cell = tableHelper.getCell(table, 1, 5);
+            cell.setStringValue("F2");
 
 You can use an address, but there is the cost of parsing that address and a risk of
 malformed address:
 
-        try {
-            cell = tableHelper.getCell(table1, "E3");
-            cell.setStringValue("E3");
-        } catch (final ParseException e) {
-            /* this won't happen here! */
-        }
+            try {
+                cell = tableHelper.getCell(table, "E3");
+                cell.setStringValue("E3");
+            } catch (final ParseException e) {
+                /* this won't happen here! */
+            }
 
 To be (almost) complete, there is another way to write a value to a cell:
 
-        final ToCellValueConverter converter = new ObjectToCellValueConverter("USD");
-        try {
-            tableHelper.setCellValue(table1, "D4", converter.from("D4"));
-        } catch (final ParseException e) {
-            /* this won't happen here! */
-        }
-
+            final ToCellValueConverter converter = new ObjectToCellValueConverter("USD");
+            try {
+                tableHelper.setCellValue(table, "D4", converter.from("D4"));
+            } catch (final ParseException e) {
+                /* this won't happen here! */
+            }
 ## Relative Access
 
 Direct access may be useful, but FastODS was designed for a relative access
 Create a new table:
 
-        final Table table2 = document.addTable("relative-access");
+            final Table table = document.addTable("relative-access");
+
+And then create a "walker" for this table:
+
+            final TableCellWalker walker = table.getWalker();
 
 We want ten rows of data
 
-        for (int r = 0; r < 10; r++) {
+            for (int r = 0; r < 10; r++) {
 
-The Table object has an internal row index (that is updated by the `getRow` method).
-Just call `nextRow` to make the index advance by one (you have to call `nextRow`
-before you write data, to get the first row):
+And nine columns for each row:
 
-            final TableRow tableRow = table2.nextRow();
-
-And then create a "walker" for this row:
-
-            final TableCellWalker cellWalker = tableRow.getWalker();
-
-Now, we want nine columns for each row:
-
-            for (int c = 0; c < 9; c++) {
+                for (int c = 0; c < 9; c++) {
 
 Add the value to each cell
 
-                cellWalker.setStringValue((char) (c + 'A') + String.valueOf(r + 1));
+                    walker.setStringValue((char) (c + 'A') + String.valueOf(r + 1));
 
 And then push one cell right.
 
-                cellWalker.next();
-            }
-        }
+                    walker.next();
+                }
 
+Then one cell down.
+
+                walker.nextRow();
+
+Remember that `walker.nextRow()` moves the walker to the **first cell** of the
+next row.
+
+            }
+## Deprecated Relative Access
+
+Before version 0.6.2, relative access was different (and slightly inconsistent).
+
+            final Table table = document.addTable("relative-access-deprecated");
+
+Our ten rows of data
+
+            for (int r = 0; r < 10; r++) {
+
+The Table object had an internal row index (that was updated by the `getRow`
+method).
+A call to the method `nextRow` to made index advance by one (you had to
+call `nextRow` before you start to write data):
+
+                final TableRowImpl row = table.nextRow();
+
+And then create a "walker" for this row (there was one walker per row, not per
+table):
+
+                final RowCellWalker walker = row.getWalker();
+                for (int c = 0; c < 9; c++) {
+
+Add the value to each cell as above
+
+                    walker.setStringValue((char) (c + 'A') + String.valueOf(r + 1));
+
+And then push one cell right.
+
+                    walker.next();
+                }
+            }
 And save the file.
 
         writer.saveAs(new File("generated_files", "b_accessing_example.ods"));
 
-*Note 1:* There is a slight inconsistency between `table.newtRow` (before using
-the row) and `cellWalker.next` (after using the cell). Maybe I'll fix it before
-version 1.0...
-
-*Note 2:* We will see how to merge cells in the Advanced part of this tutorial.
+*Note:* We will see how to merge cells in the Advanced part of this tutorial.
 # Setting the cell value
 Three elements define the content of a cell:
+
 * the value and its the type (string, float, boolean, ...)
 * the style (font, background color, border, ...)
 * the format, or data style (number of digits for a float, date format for a date, ...)
@@ -181,78 +215,70 @@ So far, we just created cells of type string, with neither style nor data style.
 we will create cells with a more varied content.
 
         final Table table = document.addTable("types");
+        final TableCellWalker walker = table.getWalker();
 
 We add a header:
 
-        TableRow tableRow = table.nextRow();
-        TableCellWalker cellWalker = tableRow.getWalker();
-        cellWalker.setStringValue("Type");
-        cellWalker.next();
-        cellWalker.setStringValue("Example");
+        walker.setStringValue("Type");
+        walker.next();
+        walker.setStringValue("Example");
+        walker.nextRow();
 
 The first row contains a boolean:
 
-        tableRow = table.nextRow();
-        cellWalker = tableRow.getWalker();
-        cellWalker.setStringValue("Boolean");
-        cellWalker.next();
-        cellWalker.setBooleanValue(true);
+        walker.setStringValue("Boolean");
+        walker.next();
+        walker.setBooleanValue(true);
+        walker.nextRow();
 
 The second row contains a currency:
 
-        tableRow = table.nextRow();
-        cellWalker = tableRow.getWalker();
-        cellWalker.setStringValue("Currency");
-        cellWalker.next();
-        cellWalker.setCurrencyValue(10.5, "USD");
+        walker.setStringValue("Currency");
+        walker.next();
+        walker.setCurrencyValue(10.5, "USD");
+        walker.nextRow();
 
 The third row contains a date:
 
-        tableRow = table.nextRow();
-        cellWalker = tableRow.getWalker();
-        cellWalker.setStringValue("Date");
-        cellWalker.next();
-        cellWalker.setDateValue(new GregorianCalendar(2014, 9, 17, 9, 0, 0));
+        walker.setStringValue("Date");
+        walker.next();
+        walker.setDateValue(new GregorianCalendar(2014, 9, 17, 9, 0, 0));
+        walker.nextRow();
 
 The fourth row contains a float:
 
-        tableRow = table.nextRow();
-        cellWalker = tableRow.getWalker();
-        cellWalker.setStringValue("Float");
-        cellWalker.next();
-        cellWalker.setFloatValue(3.14159);
+        walker.setStringValue("Float");
+        walker.next();
+        walker.setFloatValue(3.14159);
+        walker.nextRow();
 
 The fifth row contains a percentage:
 
-        tableRow = table.nextRow();
-        cellWalker = tableRow.getWalker();
-        cellWalker.setStringValue("Percentage");
-        cellWalker.next();
-        cellWalker.setPercentageValue(0.545);
+        walker.setStringValue("Percentage");
+        walker.next();
+        walker.setPercentageValue(0.545);
+        walker.nextRow();
 
 The sixth row contains...
 
-        tableRow = table.nextRow();
-        cellWalker = tableRow.getWalker();
-        cellWalker.setStringValue("String");
-        cellWalker.next();
-        cellWalker.setStringValue("A String");
+        walker.setStringValue("String");
+        walker.next();
+        walker.setStringValue("A String");
+        walker.nextRow();
 
 The seventh row contains a time (that mean a duration):
 
-        tableRow = table.nextRow();
-        cellWalker = tableRow.getWalker();
-        cellWalker.setStringValue("Time");
-        cellWalker.next();
-        cellWalker.setTimeValue(3600);
+        walker.setStringValue("Time");
+        walker.next();
+        walker.setTimeValue(3600);
+        walker.nextRow();
 
 The eighth row contains nothing
 
-        tableRow = table.nextRow();
-        cellWalker = tableRow.getWalker();
-        cellWalker.setStringValue("Void");
-        cellWalker.next();
-        cellWalker.setVoidValue();
+        walker.setStringValue("Void");
+        walker.next();
+        walker.setVoidValue();
+        walker.nextRow();
 
 ### Type Guess
 FastODS can guess types, based on Java object types. It's useful when we try to auto
@@ -264,10 +290,11 @@ Let's define two lists:
         final List<String> A = Arrays
                 .asList("Type", "Boolean", "Currency", "Date", "Float", "Percentage", "String",
                         "Void");
-        final List<Object> B = Arrays.<Object>asList("Type guess example", true,
-                new CurrencyValue(10.5, "USD"), new GregorianCalendar(2014, 9, 17, 9, 0, 0),
-                3.14159, new PercentageValue(0.545), new TimeValue(false, 0, 0, 0, 0, 0, 3.6),
-                "A String", null);
+        final List<Object> B = Arrays
+                .asList("Type guess example", true, new CurrencyValue(10.5, "USD"),
+                        new GregorianCalendar(2014, 9, 17, 9, 0, 0), 3.14159,
+                        new PercentageValue(0.545), new TimeValue(false, 0, 0, 0, 0, 0, 3.6),
+                        "A String", null);
 
 And a converter:
 
@@ -275,20 +302,19 @@ And a converter:
 
 As you can see, some types are not guessable: is `0.545` a float or a percentage? For
 FastODS, it is a float. What Java type will map a currency value? We have to use specific
-types...
+types like `CurrencyValue`, `TimeValue` or `PercentageValue`.
 
 We skip a row for readability:
 
-        table.nextRow();
+        walker.nextRow();
 
 Now, we can use `setValue` to take advantage of the type guess:
 
         for (int r = 0; r < A.size(); r++) {
-            tableRow = table.nextRow();
-            cellWalker = tableRow.getWalker();
-            cellWalker.setStringValue(A.get(r));
-            cellWalker.next();
-            cellWalker.setCellValue(converter.from(B.get(r)));
+            walker.setStringValue(A.get(r));
+            walker.next();
+            walker.setCellValue(converter.from(B.get(r)));
+            walker.nextRow();
         }
 
 *Note:* We saw all the cell type available in the OpenDocument specification.
@@ -305,57 +331,56 @@ As usual, we create a table and get the first cell:
 
         final Table table = document.addTable("data styles");
 
-We'll place a float with the standard format, and a float with a custom format side by side
+We'll place a float with the standard format, and a float with a custom format side by
+side
 
-        TableRow tableRow = table.nextRow();
-        TableCellWalker cellWalker = tableRow.getWalker();
+        final TableCellWalker walker = table.getWalker();
 
 Standard format:
 
-        cellWalker.setFloatValue(123456.789);
+        walker.setFloatValue(123456.789);
 
 And now create a custom data style:
 
         final DataStyle floatDataStyle = new FloatStyleBuilder("float-datastyle", Locale.US)
                 .decimalPlaces(8).groupThousands(true).build();
-        cellWalker.next();
-        cellWalker.setFloatValue(123456.789);
-        cellWalker.setDataStyle(floatDataStyle);
+        walker.next();
+        walker.setFloatValue(123456.789);
+        walker.setDataStyle(floatDataStyle);
 
 We can do the same with dates:
 
-        tableRow = table.nextRow();
-        cellWalker = tableRow.getWalker();
+        walker.nextRow();
 
 A date with the standard format:
 
         final Calendar cal = new GregorianCalendar(2018, 1, 1, 0, 0, 0);
-        cellWalker.setDateValue(cal);
+        walker.setDateValue(cal);
 
 And a custom format:
 
         final DataStyle dateDataStyle = new DateStyleBuilder("date-datastyle", Locale.US)
-                .dateFormat(new DateTimeStyleFormat(DateTimeStyleFormat.DAY, DateTimeStyleFormat.DOT,
-                        DateTimeStyleFormat.MONTH, DateTimeStyleFormat.DOT, DateTimeStyleFormat.YEAR)).visible()
-                .build();
-        cellWalker.next();
-        cellWalker.setDateValue(cal);
-        cellWalker.setDataStyle(dateDataStyle);
+                .dateFormat(
+                        new DateTimeStyleFormat(DateTimeStyleFormat.DAY, DateTimeStyleFormat.DOT,
+                                DateTimeStyleFormat.MONTH, DateTimeStyleFormat.DOT,
+                                DateTimeStyleFormat.YEAR)).visible().build();
+        walker.next();
+        walker.setDateValue(cal);
+        walker.setDataStyle(dateDataStyle);
 
 A last try with a time (duration):
 
-        tableRow = table.nextRow();
-        cellWalker = tableRow.getWalker();
-        cellWalker.setTimeValue(10000000);
+        walker.nextRow();
+        walker.setTimeValue(10000000);
 
 And:
 
         final DataStyle timeDataStyle = new TimeStyleBuilder("time-datastyle", Locale.US)
                 .timeFormat(new DateTimeStyleFormat(DateTimeStyleFormat.text("Hour: "),
                         DateTimeStyleFormat.LONG_HOURS)).visible().build();
-        cellWalker.next();
-        cellWalker.setTimeValue(10000000);
-        cellWalker.setDataStyle(timeDataStyle);
+        walker.next();
+        walker.setTimeValue(10000000);
+        walker.setDataStyle(timeDataStyle);
 ### Changing the Default Data Styles
 Setting the data style for every cell may become cumbersome. Happily, you can decide of
 the default data styles at the creation of the document.
@@ -390,12 +415,11 @@ We can continue as usual:
 And create the same cells as above:
 
         final Table table = document.addTable("data styles");
-        final TableRow tableRow = table.nextRow();
-        final TableCellWalker cellWalker = tableRow.getWalker();
-        cellWalker.setFloatValue(123456.789);
+        final TableCellWalker walker = table.getWalker();
+        walker.setFloatValue(123456.789);
         final Calendar cal = new GregorianCalendar(2018, 1, 1, 0, 0, 0);
-        cellWalker.next();
-        cellWalker.setDateValue(cal);
+        walker.next();
+        walker.setDateValue(cal);
 
 And save the file.
 
@@ -411,13 +435,12 @@ The functions calls are chained in a fluent style.
 We create a table and get the first cell:
 
         final Table table = document.addTable("styles");
-        TableRow tableRow = table.nextRow();
-        TableCellWalker cellWalker = tableRow.getWalker();
+        final TableCellWalker walker = table.getWalker();
 
 Now, we add a value and set the style
 
-        cellWalker.setStringValue("A1");
-        cellWalker.setStyle(grayStyle);
+        walker.setStringValue("A1");
+        walker.setStyle(grayStyle);
 
 ### Common Styles and Automatic Styles
 In LO, you'll see a new style named "gray" in the "Styles" window. That's because
@@ -426,9 +449,9 @@ In LO, you'll see a new style named "gray" in the "Styles" window. That's becaus
 
         final TableCellStyle hiddenGrayStyle = TableCellStyle.builder("hiddenGray")
                 .backgroundColor(SimpleColor.GRAY64).fontWeightBold().hidden().build();
-        cellWalker.next();
-        cellWalker.setStringValue("A2");
-        cellWalker.setStyle(grayStyle);
+        walker.next();
+        walker.setStringValue("A2");
+        walker.setStyle(hiddenGrayStyle);
 
 The "gray2" style is not present in the Style window of LO. This distinction between
 "visible" and "hidden" styles matches the distinction between common and automatic
@@ -449,17 +472,19 @@ Let's continue with a new style:
 
         final TableCellStyle rotateStyle = TableCellStyle.builder("rotate")
                 .fontColor(SimpleColor.RED).textRotating(Angle.deg(37)).build();
-        cellWalker.next();
-        cellWalker.setStringValue("A3");
-        cellWalker.setStyle(rotateStyle);
+        walker.next();
+        walker.setStringValue("A3");
+        walker.setStyle(rotateStyle);
 
 You can explore the `TableCellStyle` to create the style you need. A last example:
 
-        final TableCellStyle borderStyle = TableCellStyle.builder("border").fontName(LOFonts.DEJAVU_SANS).fontSize(SimpleLength.pt(24))
-                .borderAll(SimpleLength.mm(2), SimpleColor.BLUE, BorderAttribute.Style.OUTSET).build();
-        cellWalker.next();
-        cellWalker.setStringValue("A4");
-        cellWalker.setStyle(borderStyle);
+        final TableCellStyle borderStyle = TableCellStyle.builder("border")
+                .fontName(LOFonts.DEJAVU_SANS).fontSize(SimpleLength.pt(24))
+                .borderAll(SimpleLength.mm(2), SimpleColor.BLUE, BorderAttribute.Style.OUTSET)
+                .build();
+        walker.next();
+        walker.setStringValue("A4");
+        walker.setStyle(borderStyle);
 
 I think you get it now.
 ### Rows and Columns Styles
@@ -467,33 +492,43 @@ What do we see? Yes, the last cell is ugly. But it is also partially hidden beca
 the height of the row was not adapted. You have to adapt it yourself. Let's try with
 another row:
 
-        final TableRowStyle tallRowStyle = TableRowStyle.builder("tall-row").rowHeight(SimpleLength.cm(3)).
-                build();
-        tableRow = table.nextRow();
-        tableRow.setStyle(tallRowStyle);
-        cellWalker = tableRow.getWalker();
-        cellWalker.setStringValue("B1");
-        cellWalker.setStyle(borderStyle);
+        final TableRowStyle tallRowStyle = TableRowStyle.builder("tall-row")
+                .rowHeight(SimpleLength.cm(3)).
+                        build();
+        walker.nextRow();
 
-You have to set the height of the row manually. There's nothing like an Optimal
-height/width in the OpenDocument specification, and FastODS won't provide those
-features. (Maybe one day I'll write a tool to compute the width/height of a text.)
-You can also add a column style:
+The walker position is now: row 1, column 0. Hence, `walker.setRowStyle(...)` is
+equivalent here to `table.getRow(1).setRowStyle(...)`
+because the walker inherits the methods from the cell **and** from the row (and from the
+column too):
+
+        walker.setRowStyle(tallRowStyle);
+
+You have to set the height of the row manually. There's an optimal
+height/width in the OpenDocument specification (20.383 and 20.384) but LO does not
+understand it, and FastODS won't compute this optimal value from the cell contents.
+(Maybe one day I'll write a tool to compute the width/height of a text.)
+You can also add a column style. `walker.setColumnStyle(...)` is equivalent here to
+`table.setColumnStyle(0, ...):
 
         final TableColumnStyle wideColumn = TableColumnStyle.builder("wide-col")
                 .columnWidth(SimpleLength.cm(9)).build();
-        table.setColumnStyle(0, wideColumn);
+        walker.setColumnStyle(wideColumn);
 
-Obvioulsy, you can combine a style and a data style:
+We add a content and a style to the cell.
+
+        walker.setStringValue("B1");
+        walker.setStyle(borderStyle);
+
+Obviously, you can combine a style and a data style:
 
         final DataStyle timeDataStyle = new TimeStyleBuilder("time-datastyle", Locale.US)
                 .timeFormat(new DateTimeStyleFormat(DateTimeStyleFormat.text("Hour: "),
                         DateTimeStyleFormat.LONG_HOURS)).visible().build();
-        tableRow = table.nextRow();
-        cellWalker = tableRow.getWalker();
-        cellWalker.setTimeValue(10000000);
-        cellWalker.setStyle(rotateStyle);
-        cellWalker.setDataStyle(timeDataStyle);
+        walker.nextRow();
+        walker.setTimeValue(10000000);
+        walker.setStyle(rotateStyle);
+        walker.setDataStyle(timeDataStyle);
 # More on Cells
 We know how to access a cell, set a value, a data style (format) and a style.
 But there is more on cells: first, we sometimes need to merge cells; second, some cells
@@ -503,8 +538,7 @@ contains a formatted text.
 
 We add a header:
 
-        TableRow row = table.nextRow();
-        TableCellWalker walker = row.getWalker();
+        TableCellWalker walker = table.getWalker();
 
 ## Merging Cells
 Cells can be merged easily:
@@ -521,8 +555,7 @@ but the values are not visible:
         walker.setStringValue("A3 (covered)");
         walker.next();
         walker.setStringValue("A4 (not covered)");
-        row = table.nextRow();
-        walker = row.getWalker();
+        walker.nextRow();
         walker.setStringValue("B1 (covered)");
         walker.next();
         walker.setStringValue("B2 (covered)");
@@ -530,8 +563,7 @@ but the values are not visible:
         walker.setStringValue("B3 (covered)");
         walker.next();
         walker.setStringValue("B4 (not covered)");
-        row = table.nextRow();
-        walker = row.getWalker();
+        walker.nextRow();
         walker.setStringValue("C1 (not covered)");
         walker.next();
         walker.setStringValue("C2 (not covered)");
@@ -579,7 +611,6 @@ to a plain String. It can contain formatted text. Let's learn how it works.
 ### Multiline text
 We need some room:
 
-        walker = row.getWalker();
         walker.setRowsSpanned(3);
 
 Let's start with something simple. First, we build a text:
@@ -604,7 +635,6 @@ We can use some styles:
 ### Links
 Links can be absolute or relative. For instance, an absolute Link may be an absolute URL:
 
-        walker = row.getWalker();
         walker.setText(Text.builder().par().span("Hello, ")
                 .link("FastODS", new URL("https://www.github.com/jferard/fastods")).span("!")
                 .build());
@@ -619,108 +649,112 @@ Or a link to a table:
 
         final Table table2 = document.addTable("target");
         walker.to(4);
-        walker.setText(Text.builder().par().span("A link to ")
-                .link("target table", table2).build());
+        walker.setText(
+                Text.builder().par().span("A link to ").link("target table", table2).build());
 
 ### Tooltips
 Tooltips are LO dependent:
 
-        walker = row.getWalker();
         walker.setStringValue("A Cell with a tooltip");
         walker.setTooltip("The Tooltip");
 # Page Format
 We know how to access to cells and how to format those cells. We still have to format
 the pages.
+
 Let's start with a new table:
 
-        Table table = document.addTable("format-page");
-        TableRow row = table.getRow(0);
-        TableCellWalker walker = row.getWalker();
-        walker.setStringValue("Text");
+            final Table table = document.addTable("format-page");
+            final TableCellWalker walker = table.getWalker();
+            walker.setStringValue("Text");
 
 We will add a footer and a header.
 ## Header
 First, we build the three parts of a simple header:
 
-        final Text leftHeaderContent = Text.content("left header");
-        final Text centerHeaderContent = Text.builder().par().span("center header, page ")
-                .span(Text.TEXT_PAGE_NUMBER).build();
-        final Text rightHeaderContent = Text.content("right header");
+            final Text leftHeaderContent = Text.content("left header");
+            final Text centerHeaderContent = Text.builder().par().span("center header, page ")
+                    .span(Text.TEXT_PAGE_NUMBER).build();
+            final Text rightHeaderContent = Text.content("right header");
 
 Then we build the header itself:
 
-        final Header header = PageSection.regionBuilder().region(PageSectionContent.Region.LEFT)
-                .text(leftHeaderContent).region(PageSectionContent.Region.CENTER)
-                .text(centerHeaderContent).region(PageSectionContent.Region.RIGHT)
-                .text(rightHeaderContent).allMargins(SimpleLength.cm(2))
-                .minHeight(SimpleLength.cm(5)).buildHeader();
+            final Header header = PageSection.regionBuilder().region(PageSectionContent.Region.LEFT)
+                    .text(leftHeaderContent).region(PageSectionContent.Region.CENTER)
+                    .text(centerHeaderContent).region(PageSectionContent.Region.RIGHT)
+                    .text(rightHeaderContent).allMargins(SimpleLength.cm(2))
+                    .minHeight(SimpleLength.cm(5)).buildHeader();
 
 ## Footer
 For the footer, let's use the one part format:
 
-        final Footer footer = PageSection.simpleBuilder().text(Text.content("footer"))
-                .buildFooter();
+            final Footer footer = PageSection.simpleBuilder().text(Text.content("footer"))
+                    .buildFooter();
 
 We now insert the header and the footer in a page style:
 
-        PageStyle pageStyle = PageStyle.builder("page-style").header(header).footer(footer)
-                .build();
+            final PageStyle pageStyle = PageStyle.builder("page-style").header(header)
+                    .footer(footer).build();
 
 And add the page style into the table style:
 
-        TableStyle tableStyle = TableStyle.builder("table-style").pageStyle(pageStyle)
-                .build();
+            final TableStyle tableStyle = TableStyle.builder("table-style").pageStyle(pageStyle)
+                    .build();
 
 And set this table style:
 
-        table.setStyle(tableStyle);
-
+            table.setStyle(tableStyle);
 ## Styles
 Create another table:
 
-        table = document.addTable("format-page2");
-        row = table.getRow(0);
-        walker = row.getWalker();
-        walker.setStringValue("Text");
+            final Table table = document.addTable("format-page2");
+            final TableCellWalker walker = table.getWalker();
+            walker.setStringValue("Text");
 
 We can create a very simple header:
 
-        final Header minimalHeader = PageSection.simpleBuilder().content("minimal header").buildHeader();
+            final Header minimalHeader = PageSection.simpleBuilder().content("minimal header")
+                    .buildHeader();
 
 Or a complex footer:
 
-        final TextBuilder textBuilder = Text.builder();
+            final TextBuilder textBuilder = Text.builder();
 
 `par()` means a new paragraph, `span` a new portion of text:
 
-        textBuilder.par().span("complex");
+            textBuilder.par().span("complex");
 
 Both can be used in one call:
 
-        textBuilder.parContent("footer");
+            textBuilder.parContent("footer");
 
 Text can be styled:
 
-        textBuilder.par().styledSpan("date is:",
-                TextProperties.builder().fontWeightBold().buildHiddenStyle("footer1"));
+            textBuilder.par().styledSpan("date is:",
+                    TextProperties.builder().fontWeightBold().buildHiddenStyle("footer1"));
 
 In one call:
 
-        textBuilder.parStyledContent(Text.TEXT_DATE,
-                TextProperties.builder().fontSize(SimpleLength.pt(25)).fontWeightBold().buildHiddenStyle("footer2")
-        );
+            textBuilder.parStyledContent(Text.TEXT_DATE,
+                    TextProperties.builder().fontSize(SimpleLength.pt(25)).fontWeightBold()
+                            .buildHiddenStyle("footer2"));
 
 And build the text:
 
-        final Text footerContent = textBuilder.build();
-        final Footer complexFooter = PageSection.simpleBuilder().text(footerContent).buildFooter();
+            final Text footerContent = textBuilder.build();
+            final Footer complexFooter = PageSection.simpleBuilder().text(footerContent)
+                    .buildFooter();
 
 As above:
 
-        pageStyle = PageStyle.builder("page-style2").header(minimalHeader).footer(complexFooter).build();
-        tableStyle = TableStyle.builder("table-style2").pageStyle(pageStyle)
-                .build();
-        table.setStyle(tableStyle);
+            final PageStyle pageStyle = PageStyle.builder("page-style2").header(minimalHeader)
+                    .footer(complexFooter).build();
+            final TableStyle tableStyle = TableStyle.builder("table-style2").pageStyle(pageStyle)
+                    .build();
+            table.setStyle(tableStyle);
+
+>> BEGIN TUTORIAL (directive to extract part of a tutorial from this file)
+
+        }
 # Advanced Features
 ## A Named Writer
 You can create a named writer to write large files. This feature is experimental, because
@@ -749,29 +783,90 @@ You have to register all the styles now:
 
         final TableCellStyle boldCellStyle = TableCellStyle.builder("cell").fontWeightBold()
                 .fontSize(SimpleLength.pt(24)).build();
-        document.addObjectStyle(boldCellStyle);
+        document.addContentStyle(boldCellStyle);
 
 And, if necessary:
 
     document.addPageStyle(aPageStyle);
-    document.addObjectStyle(aTableStyle);
-    document.addObjectStyle(aTableRowStyle);
-    document.addObjectStyle(aTableColumnStyle);
-    document.addObjectStyle(aTableCellStyle);
-    document.addObjectStyle(aTextStyle);
+    document.addContentStyle(aTableStyle);
+    document.addContentStyle(aTableRowStyle);
+    document.addContentStyle(aTableColumnStyle);
+    document.addContentStyle(aTableCellStyle);
+    document.addContentStyle(aTextStyle);
 
 An now, you can fill the Spreadsheet as usual.
 
-        final TableRow row = table.getRow(0);
-        final TableCellWalker walker = row.getWalker();
+        final TableCellWalker walker = table.getWalker();
         walker.setStringValue("A huge document");
         walker.setStyle(boldCellStyle);
 
 When you're finished:
 
         document.save();
+## Auto filters
+It's easy to add manually an autofilter. Let's create some content:
+
+        walker.setStringValue("File Type");
+        walker.next();
+        walker.setStringValue("Extension");
+        walker.nextRow();
+        walker.setStringValue("Text");
+        walker.next();
+        walker.setStringValue(".odt");
+        walker.nextRow();
+        walker.setStringValue("Spreadsheet");
+        walker.next();
+        walker.setStringValue(".ods");
+        walker.nextRow();
+        walker.setStringValue("Presentation");
+        walker.next();
+        walker.setStringValue(".odp");
+        walker.nextRow();
+        walker.setStringValue("Drawing");
+        walker.next();
+        walker.setStringValue(".odg");
+        walker.nextRow();
+        walker.setStringValue("Chart");
+        walker.next();
+        walker.setStringValue(".odc");
+        walker.nextRow();
+        walker.setStringValue("Formula");
+        walker.next();
+        walker.setStringValue(".odf");
+        walker.nextRow();
+        walker.setStringValue("Image");
+        walker.next();
+        walker.setStringValue(".odi");
+        walker.nextRow();
+        walker.setStringValue("Master Document");
+        walker.next();
+        walker.setStringValue(".odm");
+        walker.nextRow();
+        walker.setStringValue("Database");
+        walker.next();
+        walker.setStringValue(".odb");
+
+Now we need to set the filter. It's possible to preset some filter with the `filter`
+method of the builder.
+
+        table.addAutoFilter(AutoFilter.builder(table, 0, 0, walker.rowIndex(), walker.colIndex())
+                .filter(new FilterEnumerate(0, "Spreadsheet", "Presentation", "Master Document"))
+                .build());
+
+The filter will be set (the little square appears and if you click on the arrow,
+only Spreadsheet", "Presentation" and "Master Document" are checked. But... the rows
+remain visible, making the function of very limited interest.
+
+To hide the filtered rows, FastODS should apply (and not just declare) the filter to
+mark the rows as "filtered". But that's really overkill. There's an alternative solution:
+it's possible to add a macro to the document, and to trigger that macro on document load.
+
+        new MacroHelper().addRefreshMacro(document);
+
+This macro will refresh all autofilters and hide the columns. (Note that adding this
+macro is not mandatory.)
 ## Writing a ResultSet to the Spreadsheet
-We need a ResultSet. Let's use SQLite:
+We need a ResultSet. Let's use H2:
 
         final JdbcDataSource dataSource = new JdbcDataSource();
         dataSource.setUrl("jdbc:h2:mem:test");
@@ -787,14 +882,16 @@ We need a ResultSet. Let's use SQLite:
 
 Now, we can write the result on a document. It will use the current row of the table:
 
-            table.addData(ResultSetDataWrapper.builder(rs).build());
+            walker.addData(ResultSetDataWrapper.builder(rs).build());
 
 It's possible to add multiple ResultSets:
 
-            table.nextRow();
-            final ResultSet rs2 = s
-                    .executeQuery("SELECT * FROM document WHERE LENGTH(file_type) > 7");
-            table.addData(ResultSetDataWrapper.builder(rs2).build());
+            walker.toRow(0);
+            walker.to(3);
+            final ResultSet rs2 = s.executeQuery(
+                    "SELECT file_type as file_type7, extension FROM document WHERE LENGTH" +
+                            "(file_type) > 7");
+            walker.addData(ResultSetDataWrapper.builder(rs2).build());
 
 Let's create another table to test data types:
 
@@ -858,8 +955,8 @@ to define a cast try to an INTERVAL.
 
 And skip another row, then write the result:
 
-            table.nextRow();
-            table.addData(ResultSetDataWrapper.builder(rs3).converter(converter).build());
+            walker.toRow(12);
+            walker.addData(ResultSetDataWrapper.builder(rs3).converter(converter).build());
         } finally {
             conn.close();
         }
@@ -870,6 +967,7 @@ If you know what you are doing, you can play with LO settings, for instance:
         table.updateConfigItem("ZoomValue", "150");
 
 For more doc, see:
+
 * [Settings Service Reference](https://api.libreoffice
 .org/docs/idl/ref/servicecom_1_1sun_1_1star_1_1document_1_1Settings.html)
 * [ViewSettings Service Reference](https://api.libreoffice
@@ -880,7 +978,8 @@ For more doc, see:
 # A multiplication table
 Let's create a new document and a new table:
 
-        final OdsFactory odsFactory = OdsFactory.create(Logger.getLogger("multiplication"), Locale.US);
+        final OdsFactory odsFactory = OdsFactory
+                .create(Logger.getLogger("multiplication"), Locale.US);
         final AnonymousOdsFileWriter writer = odsFactory.createWriter();
         final OdsDocument document = writer.document();
         final Table table = document.addTable("multiplication-table");
@@ -935,7 +1034,7 @@ blank line). The block is `(j-1) / 6`:
 
                 final int r = ((j - 1) / COLS) * (MAX + 1) + (i - 1);
 
-We use `String.fromat` and set a width (2 for operands, 3 for the result
+We use `String.format` and set a width (2 for operands, 3 for the result
 
                 table.getRow(r).getOrCreateCell(c)
                         .setStringValue(String.format("%2d \u00D7 %2d = %3d", i, j, i * j));
@@ -1012,17 +1111,17 @@ and a simple sheet `data` to write the data:
 We'll use h2 again (see Advanced part of the tutorial). The content of the resources
 files can be found at https://github.com/jferard/fastods/blob/master/fastods-examples/src/test/resources/create.sql
 and https://github.com/jferard/fastods/blob/master/fastods-examples/src/test/resources/insert.sql.
+
 The results where parsed from the article https://en.wikipedia.org/wiki/List_of_chemical_elements.
 
 We open a connection and populate the database:
 
         final JdbcDataSource dataSource = new JdbcDataSource();
         dataSource.setUrl("jdbc:h2:mem:test");
-        final Connection conn;
         try {
-            conn = dataSource.getConnection();
+            final Connection connection = dataSource.getConnection();
             try {
-                final Statement s = conn.createStatement();
+                final Statement s = connection.createStatement();
                 s.execute(resourceToString("create.sql"));
                 s.execute(resourceToString("insert.sql"));
 
@@ -1033,8 +1132,9 @@ section but
 we don't need the intervals:
 
                 ResultSet rs = s.executeQuery("SELECT * FROM chemical_element");
+                final TableCellWalker walker = dataTable.getWalker();
+                walker.addData(ResultSetDataWrapper.builder(rs).build());
 
-dataTable.addData(ResultSetDataWrapper.builder(rs).build());
 ## The table
 Ok, that was the easy part, just to show once more how easy it is to write a
 ResultSet to a sheet.
@@ -1050,24 +1150,24 @@ We put those styles in a map:
 
                 final Map<String, TableCellStyle> cellStyleBySubcategory = new HashMap<String,
                         TableCellStyle>();
-                cellStyleBySubcategory.put("alkali metal", getCellStyle("alkalimetal",
-                        SimpleColor.ORANGERED));
-                cellStyleBySubcategory.put("alkaline earth metal", getCellStyle("alkalineearthmetal",
-                        SimpleColor.ORANGE));
-                cellStyleBySubcategory.put("transition metal", getCellStyle("transitionmetal",
-                        SimpleColor.YELLOW));
-                cellStyleBySubcategory.put("actinide", getCellStyle("actinide",
-                        SimpleColor.GREEN));
-                cellStyleBySubcategory.put("metalloid", getCellStyle("metalloid",
-                        SimpleColor.LIGHTCYAN));
-                cellStyleBySubcategory.put("noble gas", getCellStyle("noblegas",
-                        SimpleColor.VIOLET));
-                cellStyleBySubcategory.put("post-transition metal", getCellStyle("posttransitionmetal",
-                        SimpleColor.STEELBLUE));
-                cellStyleBySubcategory.put("reactive nonmetal", getCellStyle("reactivenonmetal",
-                        SimpleColor.BLUE));
-                cellStyleBySubcategory.put("lanthanide", getCellStyle("lanthanide",
-                        SimpleColor.YELLOWGREEN));
+                cellStyleBySubcategory
+                        .put("alkali metal", getCellStyle("alkalimetal", SimpleColor.ORANGERED));
+                cellStyleBySubcategory.put("alkaline earth metal",
+                        getCellStyle("alkalineearthmetal", SimpleColor.ORANGE));
+                cellStyleBySubcategory.put("transition metal",
+                        getCellStyle("transitionmetal", SimpleColor.YELLOW));
+                cellStyleBySubcategory.put("actinide", getCellStyle("actinide", SimpleColor.GREEN));
+                cellStyleBySubcategory
+                        .put("metalloid", getCellStyle("metalloid", SimpleColor.LIGHTCYAN));
+                cellStyleBySubcategory
+                        .put("noble gas", getCellStyle("noblegas", SimpleColor.VIOLET));
+                cellStyleBySubcategory.put("post-transition metal",
+                        getCellStyle("posttransitionmetal", SimpleColor.STEELBLUE));
+                cellStyleBySubcategory.put("reactive nonmetal",
+                        getCellStyle("reactivenonmetal", SimpleColor.BLUE));
+                cellStyleBySubcategory
+                        .put("lanthanide", getCellStyle("lanthanide", SimpleColor.YELLOWGREEN));
+                final TableCellStyle unknownStyle = getCellStyle("other", SimpleColor.WHITE);
 
 The function `getCellStyle` is defined at the bottom of the section
 Cells must be square:
@@ -1144,8 +1244,8 @@ The background color depends on the `subcategory`.
 
 
 
-                    final TableRow row = table.getRow(r);
-                    row.setStyle(tableRowStyle);
+                    final TableRowImpl row = table.getRow(r);
+                    row.setRowStyle(tableRowStyle);
                     final Text text = TextBuilder.create()
                             .parStyledContent(elementName, elementStyle)
                             .parStyledContent(String.valueOf(atomicNumber), atomicNumberStyle)
@@ -1154,10 +1254,11 @@ The background color depends on the `subcategory`.
                             .build();
                     final TableCell cell = row.getOrCreateCell(c);
                     cell.setText(text);
-                    final TableCellStyle cellStyle = cellStyleBySubcategory.get(subcategory);
-                    if (cellStyle != null) {
-                        cell.setStyle(cellStyle);
+                    TableCellStyle cellStyle = cellStyleBySubcategory.get(subcategory);
+                    if (cellStyle == null) {
+                        cellStyle = unknownStyle;
                     }
+                    cell.setStyle(cellStyle);
 
 ### Printing
 It's almost over. We just need a footer and a header. It's a copycat from
@@ -1165,9 +1266,11 @@ the previous section:
 
                     final TextStyle titleStyle = TextProperties.builder().fontWeightBold()
                             .fontSize(SimpleLength.pt(24)).buildHiddenStyle("title");
-                    final TextStyle dedicationStyle = TextProperties.builder().fontSize(SimpleLength.pt(8))
-                            .fontStyleItalic().buildHiddenStyle("dedication");
-                    final Text headerText = Text.builder().parStyledContent("Periodic Table", titleStyle)
+                    final TextStyle dedicationStyle = TextProperties.builder()
+                            .fontSize(SimpleLength.pt(8)).fontStyleItalic()
+                            .buildHiddenStyle("dedication");
+                    final Text headerText = Text.builder()
+                            .parStyledContent("Periodic Table", titleStyle)
                             .parStyledContent("For Maia", dedicationStyle).build();
                     final Header header = PageSection.simpleBuilder().text(headerText)
                             .minHeight(SimpleLength.cm(2)).buildHeader();
@@ -1175,18 +1278,19 @@ the previous section:
                             "Copyright (C) 2019 J. Férard <https://github.com/jferard> " +
                                     "Creative Commons BY-SA / created with FastODS " +
                                     "(https://github.com/jferard/fastods)");
-                    final Footer footer = PageSection.simpleBuilder().styledContent(footerText, dedicationStyle)
-                            .buildFooter();
-                    final PageStyle pageStyle = PageStyle.builder("page").header(header).footer(footer)
-                            .printOrientationHorizontal().scaleTo(95).centering(PageStyle.Centering.BOTH)
+                    final Footer footer = PageSection.simpleBuilder()
+                            .styledContent(footerText, dedicationStyle).buildFooter();
+                    final PageStyle pageStyle = PageStyle.builder("page").header(header)
+                            .footer(footer).printOrientationHorizontal().scaleTo(95)
+                            .centering(PageStyle.Centering.BOTH).build();
+                    final TableStyle tableStyle = TableStyle.builder("table").pageStyle(pageStyle)
                             .build();
-                    final TableStyle tableStyle = TableStyle.builder("table").pageStyle(pageStyle).build();
                     table.setStyle(tableStyle);
                 }
             } catch (final SQLException e) {
                 periodicLogger.log(Level.SEVERE, "", e);
             } finally {
-                conn.close();
+                connection.close();
             }
         } catch (final SQLException e) {
             periodicLogger.log(Level.SEVERE, "", e);
@@ -1199,7 +1303,7 @@ And save the file.
 Finally, the expected functions:
 I use Guava to convert this resources to Strings:
 
-    static String resourceToString(final String resourceName) throws IOException {
+    private static String resourceToString(final String resourceName) throws IOException {
         final Reader reader = Resources
                 .asCharSource(Resources.getResource(resourceName), Charsets.UTF_8).openStream();
         return CharStreams.toString(reader);
@@ -1207,9 +1311,10 @@ I use Guava to convert this resources to Strings:
 
 And to produce similar cell styles:
 
-    private static TableCellStyle getCellStyle(String alkalimetal, SimpleColor orangered) {
-        return TableCellStyle.builder(alkalimetal).textAlign(TableCellStyle.Align.CENTER)
-                .verticalAlign(TableCellStyle.VerticalAlign.MIDDLE).backgroundColor(orangered)
+    private static TableCellStyle getCellStyle(final String name, final Color color) {
+        return TableCellStyle.builder(name).textAlign(TableCellStyle.Align.CENTER)
+                .verticalAlign(TableCellStyle.VerticalAlign.MIDDLE).backgroundColor(color)
+                .borderAll(SimpleLength.pt(2), SimpleColor.BLACK, BorderAttribute.Style.SOLID)
                 .build();
     }
 

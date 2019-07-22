@@ -1,713 +1,935 @@
-# Last Benchmark (2019-07-09)
+# Last Benchmark (2019-07-20)
 
     -------------------------------------------------------
      T E S T S
     -------------------------------------------------------
     Running com.github.jferard.fastods.BenchmarkTest
-    juil. 07, 2019 2:54:24 PM com.github.jferard.fastods.BenchFast test
+    juil. 20, 2019 8:05:46 PM com.github.jferard.fastods.BenchFast test
+    INFOS: testFast: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:05:46 PM com.github.jferard.fastods.BenchFast test
+    INFOS: Filled in 128 ms
+    juil. 20, 2019 8:05:46 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: testFastFlush: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:05:46 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: Filled in 15 ms
+    juil. 20, 2019 8:05:46 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: testFastFlushThread: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:05:46 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: Filled in 52 ms
+    juil. 20, 2019 8:05:46 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: testSimpleOds: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:05:47 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: Filled in 71 ms
+    juil. 20, 2019 8:05:47 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: testJOpen: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:05:47 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: Filled in 525 ms
+    juil. 20, 2019 8:05:47 PM com.github.jferard.fastods.BenchSimpleOdf test
+    INFOS: testSimpleOdf: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:05:51 PM com.github.jferard.fastods.BenchSimpleOdf test
+    INFOS: Filled in 4384 ms
+    juil. 20, 2019 8:05:51 PM com.github.jferard.fastods.BenchFast test
+    INFOS: testFast: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:05:51 PM com.github.jferard.fastods.BenchFast test
+    INFOS: Filled in 6 ms
+    juil. 20, 2019 8:05:51 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: testFastFlush: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:05:51 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: Filled in 6 ms
+    juil. 20, 2019 8:05:51 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: testFastFlushThread: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:05:51 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: Filled in 14 ms
+    juil. 20, 2019 8:05:51 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: testSimpleOds: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:05:51 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: Filled in 12 ms
+    juil. 20, 2019 8:05:51 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: testJOpen: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:05:52 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: Filled in 54 ms
+    juil. 20, 2019 8:05:52 PM com.github.jferard.fastods.BenchSimpleOdf test
+    INFOS: testSimpleOdf: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:05:55 PM com.github.jferard.fastods.BenchSimpleOdf test
+    INFOS: Filled in 3084 ms
+    juil. 20, 2019 8:05:55 PM com.github.jferard.fastods.BenchFast test
+    INFOS: testFast: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:05:55 PM com.github.jferard.fastods.BenchFast test
+    INFOS: Filled in 7 ms
+    juil. 20, 2019 8:05:55 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: testFastFlush: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:05:55 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: Filled in 10 ms
+    juil. 20, 2019 8:05:55 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: testFastFlushThread: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:05:55 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: Filled in 33 ms
+    juil. 20, 2019 8:05:55 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: testSimpleOds: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:05:55 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: Filled in 84 ms
+    juil. 20, 2019 8:05:55 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: testJOpen: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:05:55 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: Filled in 64 ms
+    juil. 20, 2019 8:05:55 PM com.github.jferard.fastods.BenchSimpleOdf test
+    INFOS: testSimpleOdf: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:05:58 PM com.github.jferard.fastods.BenchSimpleOdf test
+    INFOS: Filled in 2729 ms
+    juil. 20, 2019 8:05:58 PM com.github.jferard.fastods.BenchFast test
+    INFOS: testFast: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:05:58 PM com.github.jferard.fastods.BenchFast test
+    INFOS: Filled in 5 ms
+    juil. 20, 2019 8:05:58 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: testFastFlush: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:05:58 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: Filled in 6 ms
+    juil. 20, 2019 8:05:58 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: testFastFlushThread: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:05:58 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: Filled in 14 ms
+    juil. 20, 2019 8:05:58 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: testSimpleOds: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:05:58 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: Filled in 13 ms
+    juil. 20, 2019 8:05:58 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: testJOpen: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:05:58 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: Filled in 40 ms
+    juil. 20, 2019 8:05:58 PM com.github.jferard.fastods.BenchSimpleOdf test
+    INFOS: testSimpleOdf: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:06:00 PM com.github.jferard.fastods.BenchSimpleOdf test
+    INFOS: Filled in 2646 ms
+    juil. 20, 2019 8:06:00 PM com.github.jferard.fastods.BenchFast test
+    INFOS: testFast: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:06:00 PM com.github.jferard.fastods.BenchFast test
+    INFOS: Filled in 5 ms
+    juil. 20, 2019 8:06:00 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: testFastFlush: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:06:00 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: Filled in 5 ms
+    juil. 20, 2019 8:06:00 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: testFastFlushThread: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:06:00 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: Filled in 12 ms
+    juil. 20, 2019 8:06:00 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: testSimpleOds: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:06:00 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: Filled in 22 ms
+    juil. 20, 2019 8:06:00 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: testJOpen: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:06:00 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: Filled in 36 ms
+    juil. 20, 2019 8:06:00 PM com.github.jferard.fastods.BenchSimpleOdf test
+    INFOS: testSimpleOdf: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:06:03 PM com.github.jferard.fastods.BenchSimpleOdf test
+    INFOS: Filled in 2597 ms
+    juil. 20, 2019 8:06:03 PM com.github.jferard.fastods.BenchFast test
+    INFOS: testFast: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:06:03 PM com.github.jferard.fastods.BenchFast test
+    INFOS: Filled in 4 ms
+    juil. 20, 2019 8:06:03 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: testFastFlush: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:06:03 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: Filled in 4 ms
+    juil. 20, 2019 8:06:03 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: testFastFlushThread: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:06:03 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: Filled in 9 ms
+    juil. 20, 2019 8:06:03 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: testSimpleOds: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:06:03 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: Filled in 12 ms
+    juil. 20, 2019 8:06:03 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: testJOpen: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:06:03 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: Filled in 34 ms
+    juil. 20, 2019 8:06:03 PM com.github.jferard.fastods.BenchSimpleOdf test
+    INFOS: testSimpleOdf: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:06:06 PM com.github.jferard.fastods.BenchSimpleOdf test
+    INFOS: Filled in 2613 ms
+    juil. 20, 2019 8:06:06 PM com.github.jferard.fastods.BenchFast test
+    INFOS: testFast: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:06:06 PM com.github.jferard.fastods.BenchFast test
+    INFOS: Filled in 4 ms
+    juil. 20, 2019 8:06:06 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: testFastFlush: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:06:06 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: Filled in 4 ms
+    juil. 20, 2019 8:06:06 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: testFastFlushThread: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:06:06 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: Filled in 6 ms
+    juil. 20, 2019 8:06:06 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: testSimpleOds: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:06:06 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: Filled in 41 ms
+    juil. 20, 2019 8:06:06 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: testJOpen: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:06:06 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: Filled in 32 ms
+    juil. 20, 2019 8:06:06 PM com.github.jferard.fastods.BenchSimpleOdf test
+    INFOS: testSimpleOdf: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:06:08 PM com.github.jferard.fastods.BenchSimpleOdf test
+    INFOS: Filled in 2641 ms
+    juil. 20, 2019 8:06:08 PM com.github.jferard.fastods.BenchFast test
+    INFOS: testFast: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:06:08 PM com.github.jferard.fastods.BenchFast test
+    INFOS: Filled in 4 ms
+    juil. 20, 2019 8:06:08 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: testFastFlush: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:06:08 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: Filled in 3 ms
+    juil. 20, 2019 8:06:08 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: testFastFlushThread: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:06:08 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: Filled in 6 ms
+    juil. 20, 2019 8:06:08 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: testSimpleOds: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:06:08 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: Filled in 10 ms
+    juil. 20, 2019 8:06:08 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: testJOpen: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:06:08 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: Filled in 26 ms
+    juil. 20, 2019 8:06:08 PM com.github.jferard.fastods.BenchSimpleOdf test
+    INFOS: testSimpleOdf: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:06:11 PM com.github.jferard.fastods.BenchSimpleOdf test
+    INFOS: Filled in 2580 ms
+    juil. 20, 2019 8:06:11 PM com.github.jferard.fastods.BenchFast test
+    INFOS: testFast: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:06:11 PM com.github.jferard.fastods.BenchFast test
+    INFOS: Filled in 4 ms
+    juil. 20, 2019 8:06:11 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: testFastFlush: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:06:11 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: Filled in 4 ms
+    juil. 20, 2019 8:06:11 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: testFastFlushThread: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:06:11 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: Filled in 5 ms
+    juil. 20, 2019 8:06:11 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: testSimpleOds: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:06:11 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: Filled in 48 ms
+    juil. 20, 2019 8:06:11 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: testJOpen: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:06:11 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: Filled in 28 ms
+    juil. 20, 2019 8:06:11 PM com.github.jferard.fastods.BenchSimpleOdf test
+    INFOS: testSimpleOdf: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:06:14 PM com.github.jferard.fastods.BenchSimpleOdf test
+    INFOS: Filled in 2569 ms
+    juil. 20, 2019 8:06:14 PM com.github.jferard.fastods.BenchFast test
+    INFOS: testFast: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:06:14 PM com.github.jferard.fastods.BenchFast test
+    INFOS: Filled in 4 ms
+    juil. 20, 2019 8:06:14 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: testFastFlush: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:06:14 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: Filled in 4 ms
+    juil. 20, 2019 8:06:14 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: testFastFlushThread: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:06:14 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: Filled in 6 ms
+    juil. 20, 2019 8:06:14 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: testSimpleOds: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:06:14 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: Filled in 10 ms
+    juil. 20, 2019 8:06:14 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: testJOpen: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:06:14 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: Filled in 17 ms
+    juil. 20, 2019 8:06:14 PM com.github.jferard.fastods.BenchSimpleOdf test
+    INFOS: testSimpleOdf: filling a 200 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:06:16 PM com.github.jferard.fastods.BenchSimpleOdf test
+    INFOS: Filled in 2583 ms
+    juil. 20, 2019 8:06:16 PM com.github.jferard.fastods.BenchmarkTest test
+    INFOS: Computations[name = FastODS, avg = 17, best = 4, worst = 128]
+    juil. 20, 2019 8:06:16 PM com.github.jferard.fastods.BenchmarkTest test
+    INFOS: Computations[name = FastODSFlush, avg = 6, best = 3, worst = 15]
+    juil. 20, 2019 8:06:16 PM com.github.jferard.fastods.BenchmarkTest test
+    INFOS: Computations[name = FastODSFlushWithThreads, avg = 15, best = 5, worst = 52]
+    juil. 20, 2019 8:06:16 PM com.github.jferard.fastods.BenchmarkTest test
+    INFOS: Computations[name = SimpleODS, avg = 32, best = 10, worst = 84]
+    juil. 20, 2019 8:06:16 PM com.github.jferard.fastods.BenchmarkTest test
+    INFOS: Computations[name = JOpenDocument, avg = 85, best = 17, worst = 525]
+    juil. 20, 2019 8:06:16 PM com.github.jferard.fastods.BenchmarkTest test
+    INFOS: Computations[name = SimpleODF, avg = 2842, best = 2569, worst = 4384]
+    juil. 20, 2019 8:06:16 PM com.github.jferard.fastods.BenchFast test
     INFOS: testFast: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 2:54:24 PM com.github.jferard.fastods.BenchFast test
-    INFOS: Filled in 249 ms
-    juil. 07, 2019 2:54:24 PM com.github.jferard.fastods.BenchFastFlush test
+    juil. 20, 2019 8:06:16 PM com.github.jferard.fastods.BenchFast test
+    INFOS: Filled in 63 ms
+    juil. 20, 2019 8:06:16 PM com.github.jferard.fastods.BenchFastFlush test
     INFOS: testFastFlush: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 2:54:24 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: Filled in 140 ms
-    juil. 07, 2019 2:54:24 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    juil. 20, 2019 8:06:16 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: Filled in 63 ms
+    juil. 20, 2019 8:06:16 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
     INFOS: testFastFlushThread: filling a 5000 rows, 20 columns spreadsheet
-    >> Write time 222 ms
-    juil. 07, 2019 2:54:25 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: Filled in 224 ms
-    juil. 07, 2019 2:54:25 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: testSimpleOds: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 2:54:25 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: Filled in 316 ms
-    juil. 07, 2019 2:54:25 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: testJOpen: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 2:54:27 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: Filled in 1725 ms
-    juil. 07, 2019 2:54:27 PM com.github.jferard.fastods.BenchSimpleOdf test
-    INFOS: testSimpleOdf: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 2:55:38 PM com.github.jferard.fastods.BenchSimpleOdf test
-    INFOS: Filled in 71041 ms
-    juil. 07, 2019 2:55:38 PM com.github.jferard.fastods.BenchFast test
-    INFOS: testFast: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 2:55:38 PM com.github.jferard.fastods.BenchFast test
-    INFOS: Filled in 89 ms
-    juil. 07, 2019 2:55:38 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: testFastFlush: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 2:55:38 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: Filled in 61 ms
-    juil. 07, 2019 2:55:38 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: testFastFlushThread: filling a 5000 rows, 20 columns spreadsheet
-    >> Write time 115 ms
-    juil. 07, 2019 2:55:38 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: Filled in 116 ms
-    juil. 07, 2019 2:55:38 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: testSimpleOds: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 2:55:38 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: Filled in 195 ms
-    juil. 07, 2019 2:55:38 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: testJOpen: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 2:55:39 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: Filled in 776 ms
-    juil. 07, 2019 2:55:39 PM com.github.jferard.fastods.BenchSimpleOdf test
-    INFOS: testSimpleOdf: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 2:56:46 PM com.github.jferard.fastods.BenchSimpleOdf test
-    INFOS: Filled in 66995 ms
-    juil. 07, 2019 2:56:46 PM com.github.jferard.fastods.BenchFast test
-    INFOS: testFast: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 2:56:46 PM com.github.jferard.fastods.BenchFast test
-    INFOS: Filled in 59 ms
-    juil. 07, 2019 2:56:46 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: testFastFlush: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 2:56:46 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: Filled in 58 ms
-    juil. 07, 2019 2:56:46 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: testFastFlushThread: filling a 5000 rows, 20 columns spreadsheet
-    >> Write time 100 ms
-    juil. 07, 2019 2:56:46 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: Filled in 100 ms
-    juil. 07, 2019 2:56:46 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: testSimpleOds: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 2:56:46 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: Filled in 169 ms
-    juil. 07, 2019 2:56:46 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: testJOpen: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 2:56:47 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: Filled in 598 ms
-    juil. 07, 2019 2:56:47 PM com.github.jferard.fastods.BenchSimpleOdf test
-    INFOS: testSimpleOdf: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 2:57:54 PM com.github.jferard.fastods.BenchSimpleOdf test
-    INFOS: Filled in 67177 ms
-    juil. 07, 2019 2:57:54 PM com.github.jferard.fastods.BenchFast test
-    INFOS: testFast: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 2:57:54 PM com.github.jferard.fastods.BenchFast test
-    INFOS: Filled in 59 ms
-    juil. 07, 2019 2:57:54 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: testFastFlush: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 2:57:54 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: Filled in 59 ms
-    juil. 07, 2019 2:57:54 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: testFastFlushThread: filling a 5000 rows, 20 columns spreadsheet
-    >> Write time 98 ms
-    juil. 07, 2019 2:57:54 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: Filled in 99 ms
-    juil. 07, 2019 2:57:54 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: testSimpleOds: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 2:57:54 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: Filled in 171 ms
-    juil. 07, 2019 2:57:54 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: testJOpen: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 2:57:55 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: Filled in 640 ms
-    juil. 07, 2019 2:57:55 PM com.github.jferard.fastods.BenchSimpleOdf test
-    INFOS: testSimpleOdf: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 2:59:02 PM com.github.jferard.fastods.BenchSimpleOdf test
-    INFOS: Filled in 66800 ms
-    juil. 07, 2019 2:59:02 PM com.github.jferard.fastods.BenchFast test
-    INFOS: testFast: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 2:59:02 PM com.github.jferard.fastods.BenchFast test
-    INFOS: Filled in 62 ms
-    juil. 07, 2019 2:59:02 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: testFastFlush: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 2:59:02 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: Filled in 60 ms
-    juil. 07, 2019 2:59:02 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: testFastFlushThread: filling a 5000 rows, 20 columns spreadsheet
-    >> Write time 101 ms
-    juil. 07, 2019 2:59:02 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    juil. 20, 2019 8:06:17 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
     INFOS: Filled in 102 ms
-    juil. 07, 2019 2:59:02 PM com.github.jferard.fastods.BenchSimpleOds test
+    juil. 20, 2019 8:06:17 PM com.github.jferard.fastods.BenchSimpleOds test
     INFOS: testSimpleOds: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 2:59:02 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: Filled in 173 ms
-    juil. 07, 2019 2:59:02 PM com.github.jferard.fastods.BenchJOpen test
+    juil. 20, 2019 8:06:17 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: Filled in 184 ms
+    juil. 20, 2019 8:06:17 PM com.github.jferard.fastods.BenchJOpen test
     INFOS: testJOpen: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 2:59:03 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: Filled in 606 ms
-    juil. 07, 2019 2:59:03 PM com.github.jferard.fastods.BenchSimpleOdf test
+    juil. 20, 2019 8:06:17 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: Filled in 514 ms
+    juil. 20, 2019 8:06:17 PM com.github.jferard.fastods.BenchSimpleOdf test
     INFOS: testSimpleOdf: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 3:00:10 PM com.github.jferard.fastods.BenchSimpleOdf test
-    INFOS: Filled in 66977 ms
-    juil. 07, 2019 3:00:10 PM com.github.jferard.fastods.BenchFast test
+    juil. 20, 2019 8:07:24 PM com.github.jferard.fastods.BenchSimpleOdf test
+    INFOS: Filled in 66837 ms
+    juil. 20, 2019 8:07:24 PM com.github.jferard.fastods.BenchFast test
     INFOS: testFast: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 3:00:10 PM com.github.jferard.fastods.BenchFast test
-    INFOS: Filled in 58 ms
-    juil. 07, 2019 3:00:10 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: testFastFlush: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 3:00:10 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: Filled in 57 ms
-    juil. 07, 2019 3:00:10 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: testFastFlushThread: filling a 5000 rows, 20 columns spreadsheet
-    >> Write time 98 ms
-    juil. 07, 2019 3:00:10 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: Filled in 98 ms
-    juil. 07, 2019 3:00:10 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: testSimpleOds: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 3:00:10 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: Filled in 172 ms
-    juil. 07, 2019 3:00:10 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: testJOpen: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 3:00:11 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: Filled in 586 ms
-    juil. 07, 2019 3:00:11 PM com.github.jferard.fastods.BenchSimpleOdf test
-    INFOS: testSimpleOdf: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 3:01:20 PM com.github.jferard.fastods.BenchSimpleOdf test
-    INFOS: Filled in 69350 ms
-    juil. 07, 2019 3:01:20 PM com.github.jferard.fastods.BenchFast test
-    INFOS: testFast: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 3:01:20 PM com.github.jferard.fastods.BenchFast test
-    INFOS: Filled in 64 ms
-    juil. 07, 2019 3:01:20 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: testFastFlush: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 3:01:20 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: Filled in 64 ms
-    juil. 07, 2019 3:01:20 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: testFastFlushThread: filling a 5000 rows, 20 columns spreadsheet
-    >> Write time 119 ms
-    juil. 07, 2019 3:01:20 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: Filled in 120 ms
-    juil. 07, 2019 3:01:20 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: testSimpleOds: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 3:01:21 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: Filled in 336 ms
-    juil. 07, 2019 3:01:21 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: testJOpen: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 3:01:21 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: Filled in 629 ms
-    juil. 07, 2019 3:01:21 PM com.github.jferard.fastods.BenchSimpleOdf test
-    INFOS: testSimpleOdf: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 3:02:29 PM com.github.jferard.fastods.BenchSimpleOdf test
-    INFOS: Filled in 67948 ms
-    juil. 07, 2019 3:02:29 PM com.github.jferard.fastods.BenchFast test
-    INFOS: testFast: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 3:02:29 PM com.github.jferard.fastods.BenchFast test
-    INFOS: Filled in 59 ms
-    juil. 07, 2019 3:02:29 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: testFastFlush: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 3:02:29 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: Filled in 58 ms
-    juil. 07, 2019 3:02:29 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: testFastFlushThread: filling a 5000 rows, 20 columns spreadsheet
-    >> Write time 96 ms
-    juil. 07, 2019 3:02:30 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: Filled in 98 ms
-    juil. 07, 2019 3:02:30 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: testSimpleOds: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 3:02:30 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: Filled in 171 ms
-    juil. 07, 2019 3:02:30 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: testJOpen: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 3:02:30 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: Filled in 578 ms
-    juil. 07, 2019 3:02:30 PM com.github.jferard.fastods.BenchSimpleOdf test
-    INFOS: testSimpleOdf: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 3:03:38 PM com.github.jferard.fastods.BenchSimpleOdf test
-    INFOS: Filled in 67451 ms
-    juil. 07, 2019 3:03:38 PM com.github.jferard.fastods.BenchFast test
-    INFOS: testFast: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 3:03:38 PM com.github.jferard.fastods.BenchFast test
-    INFOS: Filled in 58 ms
-    juil. 07, 2019 3:03:38 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: testFastFlush: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 3:03:38 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: Filled in 58 ms
-    juil. 07, 2019 3:03:38 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: testFastFlushThread: filling a 5000 rows, 20 columns spreadsheet
-    >> Write time 96 ms
-    juil. 07, 2019 3:03:38 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: Filled in 97 ms
-    juil. 07, 2019 3:03:38 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: testSimpleOds: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 3:03:38 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: Filled in 168 ms
-    juil. 07, 2019 3:03:38 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: testJOpen: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 3:03:39 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: Filled in 579 ms
-    juil. 07, 2019 3:03:39 PM com.github.jferard.fastods.BenchSimpleOdf test
-    INFOS: testSimpleOdf: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 3:04:46 PM com.github.jferard.fastods.BenchSimpleOdf test
-    INFOS: Filled in 66880 ms
-    juil. 07, 2019 3:04:46 PM com.github.jferard.fastods.BenchFast test
-    INFOS: testFast: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 3:04:46 PM com.github.jferard.fastods.BenchFast test
-    INFOS: Filled in 59 ms
-    juil. 07, 2019 3:04:46 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: testFastFlush: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 3:04:46 PM com.github.jferard.fastods.BenchFastFlush test
+    juil. 20, 2019 8:07:24 PM com.github.jferard.fastods.BenchFast test
     INFOS: Filled in 60 ms
-    juil. 07, 2019 3:04:46 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    juil. 20, 2019 8:07:24 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: testFastFlush: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:07:24 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: Filled in 59 ms
+    juil. 20, 2019 8:07:24 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
     INFOS: testFastFlushThread: filling a 5000 rows, 20 columns spreadsheet
-    >> Write time 99 ms
-    juil. 07, 2019 3:04:46 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: Filled in 99 ms
-    juil. 07, 2019 3:04:46 PM com.github.jferard.fastods.BenchSimpleOds test
+    juil. 20, 2019 8:07:24 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: Filled in 98 ms
+    juil. 20, 2019 8:07:24 PM com.github.jferard.fastods.BenchSimpleOds test
     INFOS: testSimpleOds: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 3:04:46 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: Filled in 171 ms
-    juil. 07, 2019 3:04:46 PM com.github.jferard.fastods.BenchJOpen test
+    juil. 20, 2019 8:07:24 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: Filled in 183 ms
+    juil. 20, 2019 8:07:24 PM com.github.jferard.fastods.BenchJOpen test
     INFOS: testJOpen: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 3:04:47 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: Filled in 577 ms
-    juil. 07, 2019 3:04:47 PM com.github.jferard.fastods.BenchSimpleOdf test
+    juil. 20, 2019 8:07:25 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: Filled in 645 ms
+    juil. 20, 2019 8:07:25 PM com.github.jferard.fastods.BenchSimpleOdf test
     INFOS: testSimpleOdf: filling a 5000 rows, 20 columns spreadsheet
-    juil. 07, 2019 3:05:53 PM com.github.jferard.fastods.BenchSimpleOdf test
-    INFOS: Filled in 66686 ms
-    juil. 07, 2019 3:05:53 PM com.github.jferard.fastods.BenchmarkTest test
-    INFOS: Computations[name = FastODS, avg = 81, best = 58, worst = 249]
-    juil. 07, 2019 3:05:53 PM com.github.jferard.fastods.BenchmarkTest test
-    INFOS: Computations[name = FastODSFlush, avg = 67, best = 57, worst = 140]
-    juil. 07, 2019 3:05:53 PM com.github.jferard.fastods.BenchmarkTest test
-    INFOS: Computations[name = FastODSFlushWithThreads, avg = 115, best = 97, worst = 224]
-    juil. 07, 2019 3:05:53 PM com.github.jferard.fastods.BenchmarkTest test
-    INFOS: Computations[name = SimpleODS, avg = 204, best = 168, worst = 336]
-    juil. 07, 2019 3:05:53 PM com.github.jferard.fastods.BenchmarkTest test
-    INFOS: Computations[name = JOpenDocument, avg = 729, best = 577, worst = 1725]
-    juil. 07, 2019 3:05:53 PM com.github.jferard.fastods.BenchmarkTest test
-    INFOS: Computations[name = SimpleODF, avg = 67730, best = 66686, worst = 71041]
-    juil. 07, 2019 3:05:53 PM com.github.jferard.fastods.BenchFast test
-    INFOS: testFast: filling a 10000 rows, 40 columns spreadsheet
-    juil. 07, 2019 3:05:53 PM com.github.jferard.fastods.BenchFast test
-    INFOS: Filled in 222 ms
-    juil. 07, 2019 3:05:53 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: testFastFlush: filling a 10000 rows, 40 columns spreadsheet
-    juil. 07, 2019 3:05:54 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: Filled in 254 ms
-    juil. 07, 2019 3:05:54 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: testFastFlushThread: filling a 10000 rows, 40 columns spreadsheet
-    >> Write time 412 ms
-    juil. 07, 2019 3:05:54 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: Filled in 412 ms
-    juil. 07, 2019 3:05:54 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: testSimpleOds: filling a 10000 rows, 40 columns spreadsheet
-    juil. 07, 2019 3:05:55 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: Filled in 819 ms
-    juil. 07, 2019 3:05:55 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: testJOpen: filling a 10000 rows, 40 columns spreadsheet
-    juil. 07, 2019 3:05:57 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: Filled in 2371 ms
-    juil. 07, 2019 3:05:57 PM com.github.jferard.fastods.BenchFast test
-    INFOS: testFast: filling a 10000 rows, 40 columns spreadsheet
-    juil. 07, 2019 3:05:58 PM com.github.jferard.fastods.BenchFast test
-    INFOS: Filled in 229 ms
-    juil. 07, 2019 3:05:58 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: testFastFlush: filling a 10000 rows, 40 columns spreadsheet
-    juil. 07, 2019 3:05:58 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: Filled in 239 ms
-    juil. 07, 2019 3:05:58 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: testFastFlushThread: filling a 10000 rows, 40 columns spreadsheet
-    >> Write time 285 ms
-    juil. 07, 2019 3:05:58 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: Filled in 286 ms
-    juil. 07, 2019 3:05:58 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: testSimpleOds: filling a 10000 rows, 40 columns spreadsheet
-    juil. 07, 2019 3:05:59 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: Filled in 806 ms
-    juil. 07, 2019 3:05:59 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: testJOpen: filling a 10000 rows, 40 columns spreadsheet
-    juil. 07, 2019 3:06:01 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: Filled in 2355 ms
-    juil. 07, 2019 3:06:01 PM com.github.jferard.fastods.BenchFast test
-    INFOS: testFast: filling a 10000 rows, 40 columns spreadsheet
-    juil. 07, 2019 3:06:01 PM com.github.jferard.fastods.BenchFast test
-    INFOS: Filled in 235 ms
-    juil. 07, 2019 3:06:01 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: testFastFlush: filling a 10000 rows, 40 columns spreadsheet
-    juil. 07, 2019 3:06:02 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: Filled in 250 ms
-    juil. 07, 2019 3:06:02 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: testFastFlushThread: filling a 10000 rows, 40 columns spreadsheet
-    >> Write time 261 ms
-    juil. 07, 2019 3:06:02 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: Filled in 263 ms
-    juil. 07, 2019 3:06:02 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: testSimpleOds: filling a 10000 rows, 40 columns spreadsheet
-    juil. 07, 2019 3:06:03 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: Filled in 845 ms
-    juil. 07, 2019 3:06:03 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: testJOpen: filling a 10000 rows, 40 columns spreadsheet
-    juil. 07, 2019 3:06:05 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: Filled in 2402 ms
-    juil. 07, 2019 3:06:05 PM com.github.jferard.fastods.BenchFast test
-    INFOS: testFast: filling a 10000 rows, 40 columns spreadsheet
-    juil. 07, 2019 3:06:05 PM com.github.jferard.fastods.BenchFast test
-    INFOS: Filled in 237 ms
-    juil. 07, 2019 3:06:05 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: testFastFlush: filling a 10000 rows, 40 columns spreadsheet
-    juil. 07, 2019 3:06:06 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: Filled in 235 ms
-    juil. 07, 2019 3:06:06 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: testFastFlushThread: filling a 10000 rows, 40 columns spreadsheet
-    >> Write time 265 ms
-    juil. 07, 2019 3:06:06 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: Filled in 266 ms
-    juil. 07, 2019 3:06:06 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: testSimpleOds: filling a 10000 rows, 40 columns spreadsheet
-    juil. 07, 2019 3:06:07 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: Filled in 985 ms
-    juil. 07, 2019 3:06:07 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: testJOpen: filling a 10000 rows, 40 columns spreadsheet
-    juil. 07, 2019 3:06:09 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: Filled in 2366 ms
-    juil. 07, 2019 3:06:09 PM com.github.jferard.fastods.BenchFast test
-    INFOS: testFast: filling a 10000 rows, 40 columns spreadsheet
-    juil. 07, 2019 3:06:10 PM com.github.jferard.fastods.BenchFast test
-    INFOS: Filled in 229 ms
-    juil. 07, 2019 3:06:10 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: testFastFlush: filling a 10000 rows, 40 columns spreadsheet
-    juil. 07, 2019 3:06:10 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: Filled in 235 ms
-    juil. 07, 2019 3:06:10 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: testFastFlushThread: filling a 10000 rows, 40 columns spreadsheet
-    >> Write time 275 ms
-    juil. 07, 2019 3:06:10 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: Filled in 275 ms
-    juil. 07, 2019 3:06:10 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: testSimpleOds: filling a 10000 rows, 40 columns spreadsheet
-    juil. 07, 2019 3:06:11 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: Filled in 854 ms
-    juil. 07, 2019 3:06:11 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: testJOpen: filling a 10000 rows, 40 columns spreadsheet
-    juil. 07, 2019 3:06:13 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: Filled in 2349 ms
-    juil. 07, 2019 3:06:13 PM com.github.jferard.fastods.BenchFast test
-    INFOS: testFast: filling a 10000 rows, 40 columns spreadsheet
-    juil. 07, 2019 3:06:13 PM com.github.jferard.fastods.BenchFast test
-    INFOS: Filled in 234 ms
-    juil. 07, 2019 3:06:13 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: testFastFlush: filling a 10000 rows, 40 columns spreadsheet
-    juil. 07, 2019 3:06:14 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: Filled in 248 ms
-    juil. 07, 2019 3:06:14 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: testFastFlushThread: filling a 10000 rows, 40 columns spreadsheet
-    >> Write time 266 ms
-    juil. 07, 2019 3:06:14 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: Filled in 267 ms
-    juil. 07, 2019 3:06:14 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: testSimpleOds: filling a 10000 rows, 40 columns spreadsheet
-    juil. 07, 2019 3:06:15 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: Filled in 866 ms
-    juil. 07, 2019 3:06:15 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: testJOpen: filling a 10000 rows, 40 columns spreadsheet
-    juil. 07, 2019 3:06:17 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: Filled in 2405 ms
-    juil. 07, 2019 3:06:17 PM com.github.jferard.fastods.BenchFast test
-    INFOS: testFast: filling a 10000 rows, 40 columns spreadsheet
-    juil. 07, 2019 3:06:18 PM com.github.jferard.fastods.BenchFast test
-    INFOS: Filled in 238 ms
-    juil. 07, 2019 3:06:18 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: testFastFlush: filling a 10000 rows, 40 columns spreadsheet
-    juil. 07, 2019 3:06:18 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: Filled in 247 ms
-    juil. 07, 2019 3:06:18 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: testFastFlushThread: filling a 10000 rows, 40 columns spreadsheet
-    >> Write time 472 ms
-    juil. 07, 2019 3:06:18 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: Filled in 473 ms
-    juil. 07, 2019 3:06:18 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: testSimpleOds: filling a 10000 rows, 40 columns spreadsheet
-    juil. 07, 2019 3:06:19 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: Filled in 863 ms
-    juil. 07, 2019 3:06:19 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: testJOpen: filling a 10000 rows, 40 columns spreadsheet
-    juil. 07, 2019 3:06:22 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: Filled in 2411 ms
-    juil. 07, 2019 3:06:22 PM com.github.jferard.fastods.BenchFast test
-    INFOS: testFast: filling a 10000 rows, 40 columns spreadsheet
-    juil. 07, 2019 3:06:22 PM com.github.jferard.fastods.BenchFast test
-    INFOS: Filled in 229 ms
-    juil. 07, 2019 3:06:22 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: testFastFlush: filling a 10000 rows, 40 columns spreadsheet
-    juil. 07, 2019 3:06:22 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: Filled in 235 ms
-    juil. 07, 2019 3:06:22 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: testFastFlushThread: filling a 10000 rows, 40 columns spreadsheet
-    >> Write time 271 ms
-    juil. 07, 2019 3:06:22 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: Filled in 271 ms
-    juil. 07, 2019 3:06:22 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: testSimpleOds: filling a 10000 rows, 40 columns spreadsheet
-    juil. 07, 2019 3:06:23 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: Filled in 857 ms
-    juil. 07, 2019 3:06:23 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: testJOpen: filling a 10000 rows, 40 columns spreadsheet
-    juil. 07, 2019 3:06:25 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: Filled in 2396 ms
-    juil. 07, 2019 3:06:25 PM com.github.jferard.fastods.BenchFast test
-    INFOS: testFast: filling a 10000 rows, 40 columns spreadsheet
-    juil. 07, 2019 3:06:26 PM com.github.jferard.fastods.BenchFast test
-    INFOS: Filled in 231 ms
-    juil. 07, 2019 3:06:26 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: testFastFlush: filling a 10000 rows, 40 columns spreadsheet
-    juil. 07, 2019 3:06:26 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: Filled in 238 ms
-    juil. 07, 2019 3:06:26 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: testFastFlushThread: filling a 10000 rows, 40 columns spreadsheet
-    >> Write time 271 ms
-    juil. 07, 2019 3:06:26 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: Filled in 272 ms
-    juil. 07, 2019 3:06:26 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: testSimpleOds: filling a 10000 rows, 40 columns spreadsheet
-    juil. 07, 2019 3:06:27 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: Filled in 867 ms
-    juil. 07, 2019 3:06:27 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: testJOpen: filling a 10000 rows, 40 columns spreadsheet
-    juil. 07, 2019 3:06:29 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: Filled in 2377 ms
-    juil. 07, 2019 3:06:29 PM com.github.jferard.fastods.BenchFast test
-    INFOS: testFast: filling a 10000 rows, 40 columns spreadsheet
-    juil. 07, 2019 3:06:30 PM com.github.jferard.fastods.BenchFast test
-    INFOS: Filled in 230 ms
-    juil. 07, 2019 3:06:30 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: testFastFlush: filling a 10000 rows, 40 columns spreadsheet
-    juil. 07, 2019 3:06:30 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: Filled in 234 ms
-    juil. 07, 2019 3:06:30 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: testFastFlushThread: filling a 10000 rows, 40 columns spreadsheet
-    >> Write time 275 ms
-    juil. 07, 2019 3:06:30 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: Filled in 276 ms
-    juil. 07, 2019 3:06:30 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: testSimpleOds: filling a 10000 rows, 40 columns spreadsheet
-    juil. 07, 2019 3:06:31 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: Filled in 867 ms
-    juil. 07, 2019 3:06:31 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: testJOpen: filling a 10000 rows, 40 columns spreadsheet
-    juil. 07, 2019 3:06:33 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: Filled in 2384 ms
-    juil. 07, 2019 3:06:33 PM com.github.jferard.fastods.BenchmarkTest test
-    INFOS: Computations[name = FastODS, avg = 231, best = 222, worst = 238]
-    juil. 07, 2019 3:06:33 PM com.github.jferard.fastods.BenchmarkTest test
-    INFOS: Computations[name = FastODSFlush, avg = 241, best = 234, worst = 254]
-    juil. 07, 2019 3:06:33 PM com.github.jferard.fastods.BenchmarkTest test
-    INFOS: Computations[name = FastODSFlushWithThreads, avg = 306, best = 263, worst = 473]
-    juil. 07, 2019 3:06:33 PM com.github.jferard.fastods.BenchmarkTest test
-    INFOS: Computations[name = SimpleODS, avg = 862, best = 806, worst = 985]
-    juil. 07, 2019 3:06:33 PM com.github.jferard.fastods.BenchmarkTest test
-    INFOS: Computations[name = JOpenDocument, avg = 2381, best = 2349, worst = 2411]
-    juil. 07, 2019 3:06:33 PM com.github.jferard.fastods.BenchFast test
-    INFOS: testFast: filling a 15000 rows, 60 columns spreadsheet
-    juil. 07, 2019 3:06:34 PM com.github.jferard.fastods.BenchFast test
-    INFOS: Filled in 521 ms
-    juil. 07, 2019 3:06:34 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: testFastFlush: filling a 15000 rows, 60 columns spreadsheet
-    juil. 07, 2019 3:06:35 PM com.github.jferard.fastods.BenchFastFlush test
+    juil. 20, 2019 8:08:34 PM com.github.jferard.fastods.BenchSimpleOdf test
+    INFOS: Filled in 68406 ms
+    juil. 20, 2019 8:08:34 PM com.github.jferard.fastods.BenchFast test
+    INFOS: testFast: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:08:34 PM com.github.jferard.fastods.BenchFast test
+    INFOS: Filled in 62 ms
+    juil. 20, 2019 8:08:34 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: testFastFlush: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:08:34 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: Filled in 61 ms
+    juil. 20, 2019 8:08:34 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: testFastFlushThread: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:08:34 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: Filled in 101 ms
+    juil. 20, 2019 8:08:34 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: testSimpleOds: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:08:34 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: Filled in 192 ms
+    juil. 20, 2019 8:08:34 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: testJOpen: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:08:34 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: Filled in 542 ms
+    juil. 20, 2019 8:08:34 PM com.github.jferard.fastods.BenchSimpleOdf test
+    INFOS: testSimpleOdf: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:09:44 PM com.github.jferard.fastods.BenchSimpleOdf test
+    INFOS: Filled in 69912 ms
+    juil. 20, 2019 8:09:44 PM com.github.jferard.fastods.BenchFast test
+    INFOS: testFast: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:09:44 PM com.github.jferard.fastods.BenchFast test
+    INFOS: Filled in 60 ms
+    juil. 20, 2019 8:09:44 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: testFastFlush: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:09:45 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: Filled in 59 ms
+    juil. 20, 2019 8:09:45 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: testFastFlushThread: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:09:45 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: Filled in 99 ms
+    juil. 20, 2019 8:09:45 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: testSimpleOds: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:09:45 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: Filled in 187 ms
+    juil. 20, 2019 8:09:45 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: testJOpen: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:09:45 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: Filled in 516 ms
+    juil. 20, 2019 8:09:45 PM com.github.jferard.fastods.BenchSimpleOdf test
+    INFOS: testSimpleOdf: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:10:53 PM com.github.jferard.fastods.BenchSimpleOdf test
+    INFOS: Filled in 67595 ms
+    juil. 20, 2019 8:10:53 PM com.github.jferard.fastods.BenchFast test
+    INFOS: testFast: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:10:53 PM com.github.jferard.fastods.BenchFast test
+    INFOS: Filled in 61 ms
+    juil. 20, 2019 8:10:53 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: testFastFlush: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:10:53 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: Filled in 59 ms
+    juil. 20, 2019 8:10:53 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: testFastFlushThread: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:10:53 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: Filled in 97 ms
+    juil. 20, 2019 8:10:53 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: testSimpleOds: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:10:53 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: Filled in 186 ms
+    juil. 20, 2019 8:10:53 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: testJOpen: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:10:54 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: Filled in 513 ms
+    juil. 20, 2019 8:10:54 PM com.github.jferard.fastods.BenchSimpleOdf test
+    INFOS: testSimpleOdf: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:12:01 PM com.github.jferard.fastods.BenchSimpleOdf test
+    INFOS: Filled in 67217 ms
+    juil. 20, 2019 8:12:01 PM com.github.jferard.fastods.BenchFast test
+    INFOS: testFast: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:12:01 PM com.github.jferard.fastods.BenchFast test
+    INFOS: Filled in 59 ms
+    juil. 20, 2019 8:12:01 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: testFastFlush: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:12:01 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: Filled in 58 ms
+    juil. 20, 2019 8:12:01 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: testFastFlushThread: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:12:01 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: Filled in 98 ms
+    juil. 20, 2019 8:12:01 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: testSimpleOds: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:12:01 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: Filled in 184 ms
+    juil. 20, 2019 8:12:01 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: testJOpen: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:12:02 PM com.github.jferard.fastods.BenchJOpen test
     INFOS: Filled in 507 ms
-    juil. 07, 2019 3:06:35 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: testFastFlushThread: filling a 15000 rows, 60 columns spreadsheet
-    >> Write time 670 ms
-    juil. 07, 2019 3:06:35 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: Filled in 671 ms
-    juil. 07, 2019 3:06:35 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: testSimpleOds: filling a 15000 rows, 60 columns spreadsheet
-    juil. 07, 2019 3:06:37 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: Filled in 1964 ms
-    juil. 07, 2019 3:06:37 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: testJOpen: filling a 15000 rows, 60 columns spreadsheet
-    juil. 07, 2019 3:06:44 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: Filled in 6469 ms
-    juil. 07, 2019 3:06:44 PM com.github.jferard.fastods.BenchFast test
-    INFOS: testFast: filling a 15000 rows, 60 columns spreadsheet
-    juil. 07, 2019 3:06:44 PM com.github.jferard.fastods.BenchFast test
-    INFOS: Filled in 506 ms
-    juil. 07, 2019 3:06:44 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: testFastFlush: filling a 15000 rows, 60 columns spreadsheet
-    juil. 07, 2019 3:06:45 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: Filled in 507 ms
-    juil. 07, 2019 3:06:45 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: testFastFlushThread: filling a 15000 rows, 60 columns spreadsheet
-    >> Write time 697 ms
-    juil. 07, 2019 3:06:45 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: Filled in 698 ms
-    juil. 07, 2019 3:06:45 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: testSimpleOds: filling a 15000 rows, 60 columns spreadsheet
-    juil. 07, 2019 3:06:47 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: Filled in 1971 ms
-    juil. 07, 2019 3:06:47 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: testJOpen: filling a 15000 rows, 60 columns spreadsheet
-    juil. 07, 2019 3:06:54 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: Filled in 6365 ms
-    juil. 07, 2019 3:06:54 PM com.github.jferard.fastods.BenchFast test
-    INFOS: testFast: filling a 15000 rows, 60 columns spreadsheet
-    juil. 07, 2019 3:06:54 PM com.github.jferard.fastods.BenchFast test
-    INFOS: Filled in 506 ms
-    juil. 07, 2019 3:06:54 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: testFastFlush: filling a 15000 rows, 60 columns spreadsheet
-    juil. 07, 2019 3:06:55 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: Filled in 505 ms
-    juil. 07, 2019 3:06:55 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: testFastFlushThread: filling a 15000 rows, 60 columns spreadsheet
-    >> Write time 712 ms
-    juil. 07, 2019 3:06:55 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: Filled in 712 ms
-    juil. 07, 2019 3:06:55 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: testSimpleOds: filling a 15000 rows, 60 columns spreadsheet
-    juil. 07, 2019 3:06:58 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: Filled in 2232 ms
-    juil. 07, 2019 3:06:58 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: testJOpen: filling a 15000 rows, 60 columns spreadsheet
-    juil. 07, 2019 3:07:03 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: Filled in 5563 ms
-    juil. 07, 2019 3:07:03 PM com.github.jferard.fastods.BenchFast test
-    INFOS: testFast: filling a 15000 rows, 60 columns spreadsheet
-    juil. 07, 2019 3:07:04 PM com.github.jferard.fastods.BenchFast test
-    INFOS: Filled in 507 ms
-    juil. 07, 2019 3:07:04 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: testFastFlush: filling a 15000 rows, 60 columns spreadsheet
-    juil. 07, 2019 3:07:04 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: Filled in 733 ms
-    juil. 07, 2019 3:07:04 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: testFastFlushThread: filling a 15000 rows, 60 columns spreadsheet
-    >> Write time 674 ms
-    juil. 07, 2019 3:07:05 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: Filled in 675 ms
-    juil. 07, 2019 3:07:05 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: testSimpleOds: filling a 15000 rows, 60 columns spreadsheet
-    juil. 07, 2019 3:07:07 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: Filled in 2237 ms
-    juil. 07, 2019 3:07:07 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: testJOpen: filling a 15000 rows, 60 columns spreadsheet
-    juil. 07, 2019 3:07:13 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: Filled in 5621 ms
-    juil. 07, 2019 3:07:13 PM com.github.jferard.fastods.BenchFast test
-    INFOS: testFast: filling a 15000 rows, 60 columns spreadsheet
-    juil. 07, 2019 3:07:13 PM com.github.jferard.fastods.BenchFast test
-    INFOS: Filled in 507 ms
-    juil. 07, 2019 3:07:13 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: testFastFlush: filling a 15000 rows, 60 columns spreadsheet
-    juil. 07, 2019 3:07:14 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: Filled in 710 ms
-    juil. 07, 2019 3:07:14 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: testFastFlushThread: filling a 15000 rows, 60 columns spreadsheet
-    >> Write time 693 ms
-    juil. 07, 2019 3:07:15 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: Filled in 694 ms
-    juil. 07, 2019 3:07:15 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: testSimpleOds: filling a 15000 rows, 60 columns spreadsheet
-    juil. 07, 2019 3:07:17 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: Filled in 2238 ms
-    juil. 07, 2019 3:07:17 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: testJOpen: filling a 15000 rows, 60 columns spreadsheet
-    juil. 07, 2019 3:07:23 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: Filled in 5585 ms
-    juil. 07, 2019 3:07:23 PM com.github.jferard.fastods.BenchFast test
-    INFOS: testFast: filling a 15000 rows, 60 columns spreadsheet
-    juil. 07, 2019 3:07:23 PM com.github.jferard.fastods.BenchFast test
-    INFOS: Filled in 507 ms
-    juil. 07, 2019 3:07:23 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: testFastFlush: filling a 15000 rows, 60 columns spreadsheet
-    juil. 07, 2019 3:07:24 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: Filled in 707 ms
-    juil. 07, 2019 3:07:24 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: testFastFlushThread: filling a 15000 rows, 60 columns spreadsheet
-    >> Write time 690 ms
-    juil. 07, 2019 3:07:25 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: Filled in 691 ms
-    juil. 07, 2019 3:07:25 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: testSimpleOds: filling a 15000 rows, 60 columns spreadsheet
-    juil. 07, 2019 3:07:27 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: Filled in 2230 ms
-    juil. 07, 2019 3:07:27 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: testJOpen: filling a 15000 rows, 60 columns spreadsheet
-    juil. 07, 2019 3:07:32 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: Filled in 5626 ms
-    juil. 07, 2019 3:07:32 PM com.github.jferard.fastods.BenchFast test
-    INFOS: testFast: filling a 15000 rows, 60 columns spreadsheet
-    juil. 07, 2019 3:07:33 PM com.github.jferard.fastods.BenchFast test
-    INFOS: Filled in 511 ms
-    juil. 07, 2019 3:07:33 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: testFastFlush: filling a 15000 rows, 60 columns spreadsheet
-    juil. 07, 2019 3:07:34 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: Filled in 698 ms
-    juil. 07, 2019 3:07:34 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: testFastFlushThread: filling a 15000 rows, 60 columns spreadsheet
-    >> Write time 672 ms
-    juil. 07, 2019 3:07:34 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: Filled in 673 ms
-    juil. 07, 2019 3:07:34 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: testSimpleOds: filling a 15000 rows, 60 columns spreadsheet
-    juil. 07, 2019 3:07:36 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: Filled in 2023 ms
-    juil. 07, 2019 3:07:36 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: testJOpen: filling a 15000 rows, 60 columns spreadsheet
-    juil. 07, 2019 3:07:42 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: Filled in 6122 ms
-    juil. 07, 2019 3:07:42 PM com.github.jferard.fastods.BenchFast test
-    INFOS: testFast: filling a 15000 rows, 60 columns spreadsheet
-    juil. 07, 2019 3:07:43 PM com.github.jferard.fastods.BenchFast test
-    INFOS: Filled in 507 ms
-    juil. 07, 2019 3:07:43 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: testFastFlush: filling a 15000 rows, 60 columns spreadsheet
-    juil. 07, 2019 3:07:43 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: Filled in 503 ms
-    juil. 07, 2019 3:07:43 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: testFastFlushThread: filling a 15000 rows, 60 columns spreadsheet
-    >> Write time 768 ms
-    juil. 07, 2019 3:07:44 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: Filled in 769 ms
-    juil. 07, 2019 3:07:44 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: testSimpleOds: filling a 15000 rows, 60 columns spreadsheet
-    juil. 07, 2019 3:07:46 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: Filled in 2053 ms
-    juil. 07, 2019 3:07:46 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: testJOpen: filling a 15000 rows, 60 columns spreadsheet
-    juil. 07, 2019 3:07:52 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: Filled in 6104 ms
-    juil. 07, 2019 3:07:52 PM com.github.jferard.fastods.BenchFast test
-    INFOS: testFast: filling a 15000 rows, 60 columns spreadsheet
-    juil. 07, 2019 3:07:53 PM com.github.jferard.fastods.BenchFast test
-    INFOS: Filled in 591 ms
-    juil. 07, 2019 3:07:53 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: testFastFlush: filling a 15000 rows, 60 columns spreadsheet
-    juil. 07, 2019 3:07:54 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: Filled in 502 ms
-    juil. 07, 2019 3:07:54 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: testFastFlushThread: filling a 15000 rows, 60 columns spreadsheet
-    >> Write time 766 ms
-    juil. 07, 2019 3:07:54 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: Filled in 766 ms
-    juil. 07, 2019 3:07:54 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: testSimpleOds: filling a 15000 rows, 60 columns spreadsheet
-    juil. 07, 2019 3:07:56 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: Filled in 1973 ms
-    juil. 07, 2019 3:07:56 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: testJOpen: filling a 15000 rows, 60 columns spreadsheet
-    juil. 07, 2019 3:08:02 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: Filled in 5533 ms
-    juil. 07, 2019 3:08:02 PM com.github.jferard.fastods.BenchFast test
-    INFOS: testFast: filling a 15000 rows, 60 columns spreadsheet
-    juil. 07, 2019 3:08:02 PM com.github.jferard.fastods.BenchFast test
+    juil. 20, 2019 8:12:02 PM com.github.jferard.fastods.BenchSimpleOdf test
+    INFOS: testSimpleOdf: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:13:08 PM com.github.jferard.fastods.BenchSimpleOdf test
+    INFOS: Filled in 66294 ms
+    juil. 20, 2019 8:13:08 PM com.github.jferard.fastods.BenchFast test
+    INFOS: testFast: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:13:08 PM com.github.jferard.fastods.BenchFast test
+    INFOS: Filled in 59 ms
+    juil. 20, 2019 8:13:08 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: testFastFlush: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:13:08 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: Filled in 58 ms
+    juil. 20, 2019 8:13:08 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: testFastFlushThread: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:13:08 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: Filled in 96 ms
+    juil. 20, 2019 8:13:08 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: testSimpleOds: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:13:09 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: Filled in 182 ms
+    juil. 20, 2019 8:13:09 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: testJOpen: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:13:09 PM com.github.jferard.fastods.BenchJOpen test
     INFOS: Filled in 508 ms
-    juil. 07, 2019 3:08:02 PM com.github.jferard.fastods.BenchFastFlush test
+    juil. 20, 2019 8:13:09 PM com.github.jferard.fastods.BenchSimpleOdf test
+    INFOS: testSimpleOdf: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:14:17 PM com.github.jferard.fastods.BenchSimpleOdf test
+    INFOS: Filled in 68108 ms
+    juil. 20, 2019 8:14:17 PM com.github.jferard.fastods.BenchFast test
+    INFOS: testFast: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:14:17 PM com.github.jferard.fastods.BenchFast test
+    INFOS: Filled in 60 ms
+    juil. 20, 2019 8:14:17 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: testFastFlush: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:14:17 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: Filled in 59 ms
+    juil. 20, 2019 8:14:17 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: testFastFlushThread: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:14:17 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: Filled in 101 ms
+    juil. 20, 2019 8:14:17 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: testSimpleOds: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:14:18 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: Filled in 181 ms
+    juil. 20, 2019 8:14:18 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: testJOpen: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:14:18 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: Filled in 538 ms
+    juil. 20, 2019 8:14:18 PM com.github.jferard.fastods.BenchSimpleOdf test
+    INFOS: testSimpleOdf: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:15:26 PM com.github.jferard.fastods.BenchSimpleOdf test
+    INFOS: Filled in 67413 ms
+    juil. 20, 2019 8:15:26 PM com.github.jferard.fastods.BenchFast test
+    INFOS: testFast: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:15:26 PM com.github.jferard.fastods.BenchFast test
+    INFOS: Filled in 62 ms
+    juil. 20, 2019 8:15:26 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: testFastFlush: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:15:26 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: Filled in 60 ms
+    juil. 20, 2019 8:15:26 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: testFastFlushThread: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:15:26 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: Filled in 101 ms
+    juil. 20, 2019 8:15:26 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: testSimpleOds: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:15:26 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: Filled in 191 ms
+    juil. 20, 2019 8:15:26 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: testJOpen: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:15:27 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: Filled in 534 ms
+    juil. 20, 2019 8:15:27 PM com.github.jferard.fastods.BenchSimpleOdf test
+    INFOS: testSimpleOdf: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:16:34 PM com.github.jferard.fastods.BenchSimpleOdf test
+    INFOS: Filled in 67043 ms
+    juil. 20, 2019 8:16:34 PM com.github.jferard.fastods.BenchFast test
+    INFOS: testFast: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:16:34 PM com.github.jferard.fastods.BenchFast test
+    INFOS: Filled in 60 ms
+    juil. 20, 2019 8:16:34 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: testFastFlush: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:16:34 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: Filled in 57 ms
+    juil. 20, 2019 8:16:34 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: testFastFlushThread: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:16:34 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: Filled in 97 ms
+    juil. 20, 2019 8:16:34 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: testSimpleOds: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:16:34 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: Filled in 180 ms
+    juil. 20, 2019 8:16:34 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: testJOpen: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:16:34 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: Filled in 505 ms
+    juil. 20, 2019 8:16:34 PM com.github.jferard.fastods.BenchSimpleOdf test
+    INFOS: testSimpleOdf: filling a 5000 rows, 20 columns spreadsheet
+    juil. 20, 2019 8:17:45 PM com.github.jferard.fastods.BenchSimpleOdf test
+    INFOS: Filled in 70097 ms
+    juil. 20, 2019 8:17:45 PM com.github.jferard.fastods.BenchmarkTest test
+    INFOS: Computations[name = FastODS, avg = 60, best = 59, worst = 63]
+    juil. 20, 2019 8:17:45 PM com.github.jferard.fastods.BenchmarkTest test
+    INFOS: Computations[name = FastODSFlush, avg = 59, best = 57, worst = 63]
+    juil. 20, 2019 8:17:45 PM com.github.jferard.fastods.BenchmarkTest test
+    INFOS: Computations[name = FastODSFlushWithThreads, avg = 99, best = 96, worst = 102]
+    juil. 20, 2019 8:17:45 PM com.github.jferard.fastods.BenchmarkTest test
+    INFOS: Computations[name = SimpleODS, avg = 185, best = 180, worst = 192]
+    juil. 20, 2019 8:17:45 PM com.github.jferard.fastods.BenchmarkTest test
+    INFOS: Computations[name = JOpenDocument, avg = 532, best = 505, worst = 645]
+    juil. 20, 2019 8:17:45 PM com.github.jferard.fastods.BenchmarkTest test
+    INFOS: Computations[name = SimpleODF, avg = 67892, best = 66294, worst = 70097]
+    juil. 20, 2019 8:17:45 PM com.github.jferard.fastods.BenchFast test
+    INFOS: testFast: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:17:45 PM com.github.jferard.fastods.BenchFast test
+    INFOS: Filled in 245 ms
+    juil. 20, 2019 8:17:45 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: testFastFlush: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:17:45 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: Filled in 260 ms
+    juil. 20, 2019 8:17:45 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: testFastFlushThread: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:17:45 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: Filled in 384 ms
+    juil. 20, 2019 8:17:45 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: testSimpleOds: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:17:46 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: Filled in 873 ms
+    juil. 20, 2019 8:17:46 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: testJOpen: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:17:49 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: Filled in 2357 ms
+    juil. 20, 2019 8:17:49 PM com.github.jferard.fastods.BenchFast test
+    INFOS: testFast: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:17:49 PM com.github.jferard.fastods.BenchFast test
+    INFOS: Filled in 244 ms
+    juil. 20, 2019 8:17:49 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: testFastFlush: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:17:49 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: Filled in 253 ms
+    juil. 20, 2019 8:17:49 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: testFastFlushThread: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:17:50 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: Filled in 365 ms
+    juil. 20, 2019 8:17:50 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: testSimpleOds: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:17:51 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: Filled in 996 ms
+    juil. 20, 2019 8:17:51 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: testJOpen: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:17:53 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: Filled in 2245 ms
+    juil. 20, 2019 8:17:53 PM com.github.jferard.fastods.BenchFast test
+    INFOS: testFast: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:17:53 PM com.github.jferard.fastods.BenchFast test
+    INFOS: Filled in 251 ms
+    juil. 20, 2019 8:17:53 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: testFastFlush: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:17:53 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: Filled in 256 ms
+    juil. 20, 2019 8:17:53 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: testFastFlushThread: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:17:54 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: Filled in 279 ms
+    juil. 20, 2019 8:17:54 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: testSimpleOds: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:17:55 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: Filled in 905 ms
+    juil. 20, 2019 8:17:55 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: testJOpen: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:17:57 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: Filled in 2261 ms
+    juil. 20, 2019 8:17:57 PM com.github.jferard.fastods.BenchFast test
+    INFOS: testFast: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:17:57 PM com.github.jferard.fastods.BenchFast test
+    INFOS: Filled in 246 ms
+    juil. 20, 2019 8:17:57 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: testFastFlush: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:17:57 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: Filled in 258 ms
+    juil. 20, 2019 8:17:57 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: testFastFlushThread: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:17:58 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: Filled in 292 ms
+    juil. 20, 2019 8:17:58 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: testSimpleOds: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:17:58 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: Filled in 902 ms
+    juil. 20, 2019 8:17:58 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: testJOpen: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:18:01 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: Filled in 2184 ms
+    juil. 20, 2019 8:18:01 PM com.github.jferard.fastods.BenchFast test
+    INFOS: testFast: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:18:01 PM com.github.jferard.fastods.BenchFast test
+    INFOS: Filled in 246 ms
+    juil. 20, 2019 8:18:01 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: testFastFlush: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:18:01 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: Filled in 258 ms
+    juil. 20, 2019 8:18:01 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: testFastFlushThread: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:18:01 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: Filled in 273 ms
+    juil. 20, 2019 8:18:01 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: testSimpleOds: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:18:02 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: Filled in 916 ms
+    juil. 20, 2019 8:18:02 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: testJOpen: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:18:05 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: Filled in 2188 ms
+    juil. 20, 2019 8:18:05 PM com.github.jferard.fastods.BenchFast test
+    INFOS: testFast: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:18:05 PM com.github.jferard.fastods.BenchFast test
+    INFOS: Filled in 244 ms
+    juil. 20, 2019 8:18:05 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: testFastFlush: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:18:05 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: Filled in 244 ms
+    juil. 20, 2019 8:18:05 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: testFastFlushThread: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:18:05 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: Filled in 284 ms
+    juil. 20, 2019 8:18:05 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: testSimpleOds: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:18:06 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: Filled in 894 ms
+    juil. 20, 2019 8:18:06 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: testJOpen: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:18:08 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: Filled in 2147 ms
+    juil. 20, 2019 8:18:08 PM com.github.jferard.fastods.BenchFast test
+    INFOS: testFast: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:18:09 PM com.github.jferard.fastods.BenchFast test
+    INFOS: Filled in 246 ms
+    juil. 20, 2019 8:18:09 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: testFastFlush: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:18:09 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: Filled in 255 ms
+    juil. 20, 2019 8:18:09 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: testFastFlushThread: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:18:09 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: Filled in 276 ms
+    juil. 20, 2019 8:18:09 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: testSimpleOds: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:18:10 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: Filled in 917 ms
+    juil. 20, 2019 8:18:10 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: testJOpen: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:18:12 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: Filled in 2250 ms
+    juil. 20, 2019 8:18:12 PM com.github.jferard.fastods.BenchFast test
+    INFOS: testFast: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:18:13 PM com.github.jferard.fastods.BenchFast test
+    INFOS: Filled in 246 ms
+    juil. 20, 2019 8:18:13 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: testFastFlush: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:18:13 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: Filled in 250 ms
+    juil. 20, 2019 8:18:13 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: testFastFlushThread: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:18:13 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: Filled in 276 ms
+    juil. 20, 2019 8:18:13 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: testSimpleOds: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:18:14 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: Filled in 885 ms
+    juil. 20, 2019 8:18:14 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: testJOpen: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:18:16 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: Filled in 2191 ms
+    juil. 20, 2019 8:18:16 PM com.github.jferard.fastods.BenchFast test
+    INFOS: testFast: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:18:16 PM com.github.jferard.fastods.BenchFast test
+    INFOS: Filled in 243 ms
+    juil. 20, 2019 8:18:16 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: testFastFlush: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:18:17 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: Filled in 244 ms
+    juil. 20, 2019 8:18:17 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: testFastFlushThread: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:18:17 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: Filled in 490 ms
+    juil. 20, 2019 8:18:17 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: testSimpleOds: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:18:18 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: Filled in 867 ms
+    juil. 20, 2019 8:18:18 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: testJOpen: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:18:20 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: Filled in 2210 ms
+    juil. 20, 2019 8:18:20 PM com.github.jferard.fastods.BenchFast test
+    INFOS: testFast: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:18:20 PM com.github.jferard.fastods.BenchFast test
+    INFOS: Filled in 244 ms
+    juil. 20, 2019 8:18:20 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: testFastFlush: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:18:21 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: Filled in 244 ms
+    juil. 20, 2019 8:18:21 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: testFastFlushThread: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:18:21 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: Filled in 288 ms
+    juil. 20, 2019 8:18:21 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: testSimpleOds: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:18:22 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: Filled in 906 ms
+    juil. 20, 2019 8:18:22 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: testJOpen: filling a 10000 rows, 40 columns spreadsheet
+    juil. 20, 2019 8:18:24 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: Filled in 2178 ms
+    juil. 20, 2019 8:18:24 PM com.github.jferard.fastods.BenchmarkTest test
+    INFOS: Computations[name = FastODS, avg = 245, best = 243, worst = 251]
+    juil. 20, 2019 8:18:24 PM com.github.jferard.fastods.BenchmarkTest test
+    INFOS: Computations[name = FastODSFlush, avg = 252, best = 244, worst = 260]
+    juil. 20, 2019 8:18:24 PM com.github.jferard.fastods.BenchmarkTest test
+    INFOS: Computations[name = FastODSFlushWithThreads, avg = 320, best = 273, worst = 490]
+    juil. 20, 2019 8:18:24 PM com.github.jferard.fastods.BenchmarkTest test
+    INFOS: Computations[name = SimpleODS, avg = 906, best = 867, worst = 996]
+    juil. 20, 2019 8:18:24 PM com.github.jferard.fastods.BenchmarkTest test
+    INFOS: Computations[name = JOpenDocument, avg = 2221, best = 2147, worst = 2357]
+    juil. 20, 2019 8:18:24 PM com.github.jferard.fastods.BenchFast test
+    INFOS: testFast: filling a 15000 rows, 60 columns spreadsheet
+    juil. 20, 2019 8:18:25 PM com.github.jferard.fastods.BenchFast test
+    INFOS: Filled in 551 ms
+    juil. 20, 2019 8:18:25 PM com.github.jferard.fastods.BenchFastFlush test
     INFOS: testFastFlush: filling a 15000 rows, 60 columns spreadsheet
-    juil. 07, 2019 3:08:03 PM com.github.jferard.fastods.BenchFastFlush test
-    INFOS: Filled in 683 ms
-    juil. 07, 2019 3:08:03 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    juil. 20, 2019 8:18:25 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: Filled in 569 ms
+    juil. 20, 2019 8:18:25 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
     INFOS: testFastFlushThread: filling a 15000 rows, 60 columns spreadsheet
-    >> Write time 912 ms
-    juil. 07, 2019 3:08:04 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
-    INFOS: Filled in 913 ms
-    juil. 07, 2019 3:08:04 PM com.github.jferard.fastods.BenchSimpleOds test
+    juil. 20, 2019 8:18:26 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: Filled in 707 ms
+    juil. 20, 2019 8:18:26 PM com.github.jferard.fastods.BenchSimpleOds test
     INFOS: testSimpleOds: filling a 15000 rows, 60 columns spreadsheet
-    juil. 07, 2019 3:08:06 PM com.github.jferard.fastods.BenchSimpleOds test
-    INFOS: Filled in 2030 ms
-    juil. 07, 2019 3:08:06 PM com.github.jferard.fastods.BenchJOpen test
+    juil. 20, 2019 8:18:28 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: Filled in 2049 ms
+    juil. 20, 2019 8:18:28 PM com.github.jferard.fastods.BenchJOpen test
     INFOS: testJOpen: filling a 15000 rows, 60 columns spreadsheet
-    juil. 07, 2019 3:08:12 PM com.github.jferard.fastods.BenchJOpen test
-    INFOS: Filled in 6501 ms
-    juil. 07, 2019 3:08:12 PM com.github.jferard.fastods.BenchmarkTest test
-    INFOS: Computations[name = FastODS, avg = 517, best = 506, worst = 591]
-    juil. 07, 2019 3:08:12 PM com.github.jferard.fastods.BenchmarkTest test
-    INFOS: Computations[name = FastODSFlush, avg = 605, best = 502, worst = 733]
-    juil. 07, 2019 3:08:12 PM com.github.jferard.fastods.BenchmarkTest test
-    INFOS: Computations[name = FastODSFlushWithThreads, avg = 726, best = 671, worst = 913]
-    juil. 07, 2019 3:08:12 PM com.github.jferard.fastods.BenchmarkTest test
-    INFOS: Computations[name = SimpleODS, avg = 2095, best = 1964, worst = 2238]
-    juil. 07, 2019 3:08:12 PM com.github.jferard.fastods.BenchmarkTest test
-    INFOS: Computations[name = JOpenDocument, avg = 5948, best = 5533, worst = 6501]
-    Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 828.641 sec
+    juil. 20, 2019 8:18:33 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: Filled in 5156 ms
+    juil. 20, 2019 8:18:33 PM com.github.jferard.fastods.BenchFast test
+    INFOS: testFast: filling a 15000 rows, 60 columns spreadsheet
+    juil. 20, 2019 8:18:34 PM com.github.jferard.fastods.BenchFast test
+    INFOS: Filled in 548 ms
+    juil. 20, 2019 8:18:34 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: testFastFlush: filling a 15000 rows, 60 columns spreadsheet
+    juil. 20, 2019 8:18:34 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: Filled in 809 ms
+    juil. 20, 2019 8:18:34 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: testFastFlushThread: filling a 15000 rows, 60 columns spreadsheet
+    juil. 20, 2019 8:18:35 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: Filled in 717 ms
+    juil. 20, 2019 8:18:35 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: testSimpleOds: filling a 15000 rows, 60 columns spreadsheet
+    juil. 20, 2019 8:18:37 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: Filled in 2124 ms
+    juil. 20, 2019 8:18:37 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: testJOpen: filling a 15000 rows, 60 columns spreadsheet
+    juil. 20, 2019 8:18:43 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: Filled in 5511 ms
+    juil. 20, 2019 8:18:43 PM com.github.jferard.fastods.BenchFast test
+    INFOS: testFast: filling a 15000 rows, 60 columns spreadsheet
+    juil. 20, 2019 8:18:43 PM com.github.jferard.fastods.BenchFast test
+    INFOS: Filled in 555 ms
+    juil. 20, 2019 8:18:43 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: testFastFlush: filling a 15000 rows, 60 columns spreadsheet
+    juil. 20, 2019 8:18:44 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: Filled in 688 ms
+    juil. 20, 2019 8:18:44 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: testFastFlushThread: filling a 15000 rows, 60 columns spreadsheet
+    juil. 20, 2019 8:18:45 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: Filled in 708 ms
+    juil. 20, 2019 8:18:45 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: testSimpleOds: filling a 15000 rows, 60 columns spreadsheet
+    juil. 20, 2019 8:18:47 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: Filled in 2329 ms
+    juil. 20, 2019 8:18:47 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: testJOpen: filling a 15000 rows, 60 columns spreadsheet
+    juil. 20, 2019 8:18:52 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: Filled in 5170 ms
+    juil. 20, 2019 8:18:52 PM com.github.jferard.fastods.BenchFast test
+    INFOS: testFast: filling a 15000 rows, 60 columns spreadsheet
+    juil. 20, 2019 8:18:53 PM com.github.jferard.fastods.BenchFast test
+    INFOS: Filled in 538 ms
+    juil. 20, 2019 8:18:53 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: testFastFlush: filling a 15000 rows, 60 columns spreadsheet
+    juil. 20, 2019 8:18:54 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: Filled in 757 ms
+    juil. 20, 2019 8:18:54 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: testFastFlushThread: filling a 15000 rows, 60 columns spreadsheet
+    juil. 20, 2019 8:18:54 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: Filled in 692 ms
+    juil. 20, 2019 8:18:54 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: testSimpleOds: filling a 15000 rows, 60 columns spreadsheet
+    juil. 20, 2019 8:18:56 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: Filled in 2127 ms
+    juil. 20, 2019 8:18:56 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: testJOpen: filling a 15000 rows, 60 columns spreadsheet
+    juil. 20, 2019 8:19:02 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: Filled in 5898 ms
+    juil. 20, 2019 8:19:02 PM com.github.jferard.fastods.BenchFast test
+    INFOS: testFast: filling a 15000 rows, 60 columns spreadsheet
+    juil. 20, 2019 8:19:03 PM com.github.jferard.fastods.BenchFast test
+    INFOS: Filled in 539 ms
+    juil. 20, 2019 8:19:03 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: testFastFlush: filling a 15000 rows, 60 columns spreadsheet
+    juil. 20, 2019 8:19:03 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: Filled in 597 ms
+    juil. 20, 2019 8:19:03 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: testFastFlushThread: filling a 15000 rows, 60 columns spreadsheet
+    juil. 20, 2019 8:19:04 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: Filled in 752 ms
+    juil. 20, 2019 8:19:04 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: testSimpleOds: filling a 15000 rows, 60 columns spreadsheet
+    juil. 20, 2019 8:19:06 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: Filled in 2106 ms
+    juil. 20, 2019 8:19:06 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: testJOpen: filling a 15000 rows, 60 columns spreadsheet
+    juil. 20, 2019 8:19:12 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: Filled in 5737 ms
+    juil. 20, 2019 8:19:12 PM com.github.jferard.fastods.BenchFast test
+    INFOS: testFast: filling a 15000 rows, 60 columns spreadsheet
+    juil. 20, 2019 8:19:13 PM com.github.jferard.fastods.BenchFast test
+    INFOS: Filled in 552 ms
+    juil. 20, 2019 8:19:13 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: testFastFlush: filling a 15000 rows, 60 columns spreadsheet
+    juil. 20, 2019 8:19:13 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: Filled in 540 ms
+    juil. 20, 2019 8:19:13 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: testFastFlushThread: filling a 15000 rows, 60 columns spreadsheet
+    juil. 20, 2019 8:19:14 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: Filled in 796 ms
+    juil. 20, 2019 8:19:14 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: testSimpleOds: filling a 15000 rows, 60 columns spreadsheet
+    juil. 20, 2019 8:19:16 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: Filled in 2124 ms
+    juil. 20, 2019 8:19:16 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: testJOpen: filling a 15000 rows, 60 columns spreadsheet
+    juil. 20, 2019 8:19:22 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: Filled in 5635 ms
+    juil. 20, 2019 8:19:22 PM com.github.jferard.fastods.BenchFast test
+    INFOS: testFast: filling a 15000 rows, 60 columns spreadsheet
+    juil. 20, 2019 8:19:22 PM com.github.jferard.fastods.BenchFast test
+    INFOS: Filled in 643 ms
+    juil. 20, 2019 8:19:22 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: testFastFlush: filling a 15000 rows, 60 columns spreadsheet
+    juil. 20, 2019 8:19:23 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: Filled in 527 ms
+    juil. 20, 2019 8:19:23 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: testFastFlushThread: filling a 15000 rows, 60 columns spreadsheet
+    juil. 20, 2019 8:19:24 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: Filled in 793 ms
+    juil. 20, 2019 8:19:24 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: testSimpleOds: filling a 15000 rows, 60 columns spreadsheet
+    juil. 20, 2019 8:19:26 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: Filled in 2040 ms
+    juil. 20, 2019 8:19:26 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: testJOpen: filling a 15000 rows, 60 columns spreadsheet
+    juil. 20, 2019 8:19:31 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: Filled in 5086 ms
+    juil. 20, 2019 8:19:31 PM com.github.jferard.fastods.BenchFast test
+    INFOS: testFast: filling a 15000 rows, 60 columns spreadsheet
+    juil. 20, 2019 8:19:31 PM com.github.jferard.fastods.BenchFast test
+    INFOS: Filled in 546 ms
+    juil. 20, 2019 8:19:31 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: testFastFlush: filling a 15000 rows, 60 columns spreadsheet
+    juil. 20, 2019 8:19:32 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: Filled in 808 ms
+    juil. 20, 2019 8:19:32 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: testFastFlushThread: filling a 15000 rows, 60 columns spreadsheet
+    juil. 20, 2019 8:19:33 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: Filled in 732 ms
+    juil. 20, 2019 8:19:33 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: testSimpleOds: filling a 15000 rows, 60 columns spreadsheet
+    juil. 20, 2019 8:19:35 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: Filled in 2112 ms
+    juil. 20, 2019 8:19:35 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: testJOpen: filling a 15000 rows, 60 columns spreadsheet
+    juil. 20, 2019 8:19:41 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: Filled in 5793 ms
+    juil. 20, 2019 8:19:41 PM com.github.jferard.fastods.BenchFast test
+    INFOS: testFast: filling a 15000 rows, 60 columns spreadsheet
+    juil. 20, 2019 8:19:41 PM com.github.jferard.fastods.BenchFast test
+    INFOS: Filled in 545 ms
+    juil. 20, 2019 8:19:41 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: testFastFlush: filling a 15000 rows, 60 columns spreadsheet
+    juil. 20, 2019 8:19:42 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: Filled in 535 ms
+    juil. 20, 2019 8:19:42 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: testFastFlushThread: filling a 15000 rows, 60 columns spreadsheet
+    juil. 20, 2019 8:19:43 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: Filled in 770 ms
+    juil. 20, 2019 8:19:43 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: testSimpleOds: filling a 15000 rows, 60 columns spreadsheet
+    juil. 20, 2019 8:19:45 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: Filled in 2111 ms
+    juil. 20, 2019 8:19:45 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: testJOpen: filling a 15000 rows, 60 columns spreadsheet
+    juil. 20, 2019 8:19:51 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: Filled in 5961 ms
+    juil. 20, 2019 8:19:51 PM com.github.jferard.fastods.BenchFast test
+    INFOS: testFast: filling a 15000 rows, 60 columns spreadsheet
+    juil. 20, 2019 8:19:51 PM com.github.jferard.fastods.BenchFast test
+    INFOS: Filled in 545 ms
+    juil. 20, 2019 8:19:51 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: testFastFlush: filling a 15000 rows, 60 columns spreadsheet
+    juil. 20, 2019 8:19:52 PM com.github.jferard.fastods.BenchFastFlush test
+    INFOS: Filled in 570 ms
+    juil. 20, 2019 8:19:52 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: testFastFlushThread: filling a 15000 rows, 60 columns spreadsheet
+    juil. 20, 2019 8:19:52 PM com.github.jferard.fastods.BenchFastFlushWithThreads test
+    INFOS: Filled in 704 ms
+    juil. 20, 2019 8:19:52 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: testSimpleOds: filling a 15000 rows, 60 columns spreadsheet
+    juil. 20, 2019 8:19:55 PM com.github.jferard.fastods.BenchSimpleOds test
+    INFOS: Filled in 2094 ms
+    juil. 20, 2019 8:19:55 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: testJOpen: filling a 15000 rows, 60 columns spreadsheet
+    juil. 20, 2019 8:20:00 PM com.github.jferard.fastods.BenchJOpen test
+    INFOS: Filled in 5092 ms
+    juil. 20, 2019 8:20:00 PM com.github.jferard.fastods.BenchmarkTest test
+    INFOS: Computations[name = FastODS, avg = 556, best = 538, worst = 643]
+    juil. 20, 2019 8:20:00 PM com.github.jferard.fastods.BenchmarkTest test
+    INFOS: Computations[name = FastODSFlush, avg = 640, best = 527, worst = 809]
+    juil. 20, 2019 8:20:00 PM com.github.jferard.fastods.BenchmarkTest test
+    INFOS: Computations[name = FastODSFlushWithThreads, avg = 737, best = 692, worst = 796]
+    juil. 20, 2019 8:20:00 PM com.github.jferard.fastods.BenchmarkTest test
+    INFOS: Computations[name = SimpleODS, avg = 2121, best = 2040, worst = 2329]
+    juil. 20, 2019 8:20:00 PM com.github.jferard.fastods.BenchmarkTest test
+    INFOS: Computations[name = JOpenDocument, avg = 5503, best = 5086, worst = 5961]
+    Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 853.586 sec
 
     Results :
 
-    Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
+    Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
