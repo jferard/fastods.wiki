@@ -52,6 +52,8 @@ https://search.maven.org/artifact/com.github.jferard/fastods/0.6.2/jar
 	* [A Named Writer](#a-named-writer)
 	* [Writing a ResultSet to the Spreadsheet](#writing-a-resultset-to-the-spreadsheet)
 	* [LO features](#lo-features)
+		* [Freeze cells](#freeze-cells)
+		* [Other features](#other-features)
 	* [Add files to the ods archive](#add-files-to-the-ods-archive)
 * [A multiplication table](#a-multiplication-table)
 	* [The spreadsheet](#the-spreadsheet)
@@ -1217,8 +1219,34 @@ walker.addData(ResultSetDataWrapper.builder(rs3).converter(converter).build());
 } finally {
 conn.close();
 }
-
 ## LO features
+### Freeze cells
+Let's create some content:
+
+walker.setStringValue("File Type");
+walker.next();
+walker.setStringValue("Extension");
+walker.nextRow();
+walker.setStringValue("Text");
+walker.next();
+walker.setStringValue(".odt");
+walker.nextRow();
+walker.setStringValue("Spreadsheet");
+walker.next();
+walker.setStringValue(".ods");
+walker.nextRow();
+walker.setStringValue("Presentation");
+walker.next();
+walker.setStringValue(".odp");
+
+
+It's easy to freeze the first row:
+
+
+document.freezeCells(table, 1, 0);
+
+
+### Other features
 If you know what you are doing, you can play with LO settings, for instance:
 
 table.updateConfigItem(ConfigElement.ZOOM_VALUE, "150");
@@ -1227,7 +1255,7 @@ table.updateConfigItem(ConfigElement.ZOOM_VALUE, "150");
 You can discover the configuration attributes in the `ConfigElement` enum.
 
 ## Add files to the ods archive
-Remember thie method to add an auto update to the document? That was:
+Remember the method to add an auto update to the document? That was:
 
 new MacroHelper().addRefreshMacro(document);
 
