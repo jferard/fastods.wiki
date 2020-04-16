@@ -60,6 +60,7 @@ https://search.maven.org/artifact/com.github.jferard/fastods/0.7.2/jar
 	* [LO features](#lo-features)
 		* [Freeze cells](#freeze-cells)
 		* [Other features](#other-features)
+	* [A custom cell (experimented users only)](#a-custom-cell-(experimented-users-only))
 * [A multiplication table](#a-multiplication-table)
 	* [The spreadsheet](#the-spreadsheet)
 	* [Footer and header](#footer-and-header)
@@ -374,6 +375,67 @@ Now, we can use `setValue` to take advantage of the type guess:
 
 *Note:* We saw all the cell type available in the OpenDocument specification.
 We'll see that FastODS has another kind of String value in the Text value section.
+
+
+        writer.saveAs(new File("generated_files", "c_cell_value.ods"));
+    }
+}
+/*
+ * FastODS - A very fast and lightweight (no dependency) library for creating ODS
+ *    (Open Document Spreadsheet, mainly for Calc) files in Java.
+ *    It's a Martin Schulz's SimpleODS fork
+ *    Copyright (C) 2016-2019 J. Férard <https://github.com/jferard>
+ * SimpleODS - A lightweight java library to create simple OpenOffice spreadsheets
+ *    Copyright (C) 2008-2013 Martin Schulz <mtschulz at users.sourceforge.net>
+ *
+ * This file is part of FastODS.
+ *
+ * FastODS is free software: you can redistribute it and/or modify it under the
+ * terms of the GNU General Public License as published by the Free Software
+ * Foundation, either version 3 of the License, or (at your option) any later
+ * version.
+ *
+ * FastODS is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR
+ * A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License along with
+ * this program. If not, see <http://www.gnu.org/licenses/>.
+ */
+package com.github.jferard.fastods.examples;
+import com.github.jferard.fastods.AnonymousOdsFileWriter;
+import com.github.jferard.fastods.OdsDocument;
+import com.github.jferard.fastods.OdsFactory;
+import com.github.jferard.fastods.Table;
+import com.github.jferard.fastods.TableCellWalker;
+import com.github.jferard.fastods.datastyle.DataStyle;
+import com.github.jferard.fastods.datastyle.DataStyles;
+import com.github.jferard.fastods.datastyle.DataStylesBuilder;
+import com.github.jferard.fastods.datastyle.DateStyleBuilder;
+import com.github.jferard.fastods.datastyle.DateTimeStyleFormat;
+import com.github.jferard.fastods.datastyle.FloatStyleBuilder;
+import com.github.jferard.fastods.datastyle.TimeStyleBuilder;
+import java.io.File;
+import java.io.IOException;
+import java.util.Calendar;
+import java.util.GregorianCalendar;
+import java.util.Locale;
+import java.util.logging.Logger;
+/**
+ * Section 4 of the tutorial
+ *
+ * @author J. Férard
+ */
+class D_SettingTheCellDataStyle {
+    /**
+     * @throws IOException if the file can't be written
+     */
+    static void example1() throws IOException {
+        final OdsFactory odsFactory = OdsFactory.create(Logger.getLogger("cells"), Locale.US);
+        final AnonymousOdsFileWriter writer = odsFactory.createWriter();
+        final OdsDocument document = writer.document();
+
+>> BEGIN TUTORIAL (directive to extract part of a tutorial from this file)
 # Setting the Cell Data Style
 Data styles are what we call "formats": is your date in plain text or in US format? how
 many digits have your number? are the negative numbers in red?
@@ -1400,7 +1462,8 @@ to define a cast try to an INTERVAL.
 
 We pass the converter to the builder.
 
-            final ResultSetDataWrapperBuilder builder = ResultSetDataWrapper.builder("3", rs3).converter(converter);
+            final ResultSetDataWrapperBuilder builder =
+                    ResultSetDataWrapper.builder("3", rs3).converter(converter);
 
 Note that the wrapper accepts type hints to improve the presentation.
 Without hint, the columns 2 (the `price`) and 3 (the `tax`) are floats.
@@ -1464,6 +1527,29 @@ If you know what you are doing, you can play with LO settings, for instance:
 
 You can discover the configuration attributes in the `ConfigElement` enum.
 
+## A custom cell (experimented users only)
+You may want to add a custom cell to a table. In this case you should derive
+`AbstractTableCell` and provide the implementation of `appendXMLToTableRow`.
+
+
+        walker.set(new AbstractTableCell() {
+            @Override
+            public void appendXMLToTableRow(final XMLUtil util, final Appendable appendable)
+                    throws IOException {
+                appendable.append("<table:table-cell");
+                util.appendAttribute(appendable, "office:value-type", "string");
+                util.appendAttribute(appendable, "office:string-value", "A CUSTOM CELL");
+                util.appendAttribute(appendable, "xmlns:dc", "a value");
+                appendable.append("/>");
+            }
+        });
+
+
+Two remarks:
+
+1. Use this with caution: if the XML is corrupted, your document will be unreadable.
+2. If you need something that might interest other users, please [fill an issue
+](https://github.com/jferard/fastods/issues/new) or propose a pull request.
 
 # A multiplication table
 Let's create a new document and a new table:
