@@ -60,7 +60,7 @@ https://search.maven.org/artifact/com.github.jferard/fastods/0.7.2/jar
 	* [LO features](#lo-features)
 		* [Freeze cells](#freeze-cells)
 		* [Other features](#other-features)
-	* [A custom cell (experimented users only)](#a-custom-cell-(experimented-users-only))
+	* [A custom cell (experimented users only)](#a-custom-cell-experimented-users-only)
 * [A multiplication table](#a-multiplication-table)
 	* [The spreadsheet](#the-spreadsheet)
 	* [Footer and header](#footer-and-header)
