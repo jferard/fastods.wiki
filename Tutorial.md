@@ -24,7 +24,6 @@ https://search.maven.org/artifact/com.github.jferard/fastods/0.7.2/jar
 * [Accessing Tables, Rows and Cells](#accessing-tables-rows-and-cells)
 	* [Direct Access to Cells](#direct-access-to-cells)
 	* [Relative Access](#relative-access)
-	* [Deprecated Relative Access](#deprecated-relative-access)
 * [Setting the cell value](#setting-the-cell-value)
 	* [Type Guess](#type-guess)
 * [Setting the Cell Data Style](#setting-the-cell-data-style)
@@ -60,6 +59,7 @@ https://search.maven.org/artifact/com.github.jferard/fastods/0.7.2/jar
 	* [LO features](#lo-features)
 		* [Freeze cells](#freeze-cells)
 		* [Other features](#other-features)
+	* [A custom attribute](#a-custom-attribute)
 	* [A custom cell (experimented users only)](#a-custom-cell-experimented-users-only)
 * [A multiplication table](#a-multiplication-table)
 	* [The spreadsheet](#the-spreadsheet)
@@ -70,10 +70,24 @@ https://search.maven.org/artifact/com.github.jferard/fastods/0.7.2/jar
 		* [Style](#style)
 		* [Cells content](#cells-content)
 		* [Printing](#printing)
+* [Encrypt an ODS file](#encrypt-an-ods-file)
 
 # Hello, world!
 
-Let's start with the famous "Hello, World!" example.
+Let's start with the famous "Hello, World!" example. Here's the full code:
+
+```
+final OdsFactory odsFactory = OdsFactory.create(Logger.getLogger("hello-world"), Locale.US);
+final AnonymousOdsFileWriter writer = odsFactory.createWriter();
+final OdsDocument document = writer.document();
+final Table table = document.addTable("hello-world");
+final TableRowImpl row = table.getRow(0);
+final TableCell cell = row.getOrCreateCell(0);
+cell.setStringValue("Hello, world!");
+writer.saveAs(new File("generated_files", "a_hello_world_example.ods"));
+```
+
+And here are the explanations.
 
 As stated in the javadoc, "An OdsFactory is the entry point for creating ODS documents."
 Every time you want to create an ODS document, you'll start with something like that:
@@ -221,39 +235,6 @@ next row.
 
             }
 
-## Deprecated Relative Access
-
-Before version 0.6.2, relative access was different (and slightly inconsistent).
-
-            final Table table = document.addTable("relative-access-deprecated");
-
-Our ten rows of data
-
-            for (int r = 0; r < 10; r++) {
-
-The Table object had an internal row index (that was updated by the `getRow`
-method).
-A call to the method `nextRow` to made index advance by one (you had to
-call `nextRow` before you start to write data):
-
-                final TableRowImpl row = table.nextRow();
-
-And then create a "walker" for this row (there was one walker per row, not per
-table):
-
-                final RowCellWalker walker = row.getWalker();
-                for (int c = 0; c < 9; c++) {
-
-Add the value to each cell as above
-
-                    walker.setStringValue((char) (c + 'A') + String.valueOf(r + 1));
-
-And then push one cell right.
-
-                    walker.next();
-                }
-            }
-
 And save the file.
 
         writer.saveAs(new File("generated_files", "b_accessing_example.ods"));
@@ -375,67 +356,6 @@ Now, we can use `setValue` to take advantage of the type guess:
 
 *Note:* We saw all the cell type available in the OpenDocument specification.
 We'll see that FastODS has another kind of String value in the Text value section.
-
-
-        writer.saveAs(new File("generated_files", "c_cell_value.ods"));
-    }
-}
-/*
- * FastODS - A very fast and lightweight (no dependency) library for creating ODS
- *    (Open Document Spreadsheet, mainly for Calc) files in Java.
- *    It's a Martin Schulz's SimpleODS fork
- *    Copyright (C) 2016-2019 J. Férard <https://github.com/jferard>
- * SimpleODS - A lightweight java library to create simple OpenOffice spreadsheets
- *    Copyright (C) 2008-2013 Martin Schulz <mtschulz at users.sourceforge.net>
- *
- * This file is part of FastODS.
- *
- * FastODS is free software: you can redistribute it and/or modify it under the
- * terms of the GNU General Public License as published by the Free Software
- * Foundation, either version 3 of the License, or (at your option) any later
- * version.
- *
- * FastODS is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR
- * A PARTICULAR PURPOSE. See the GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License along with
- * this program. If not, see <http://www.gnu.org/licenses/>.
- */
-package com.github.jferard.fastods.examples;
-import com.github.jferard.fastods.AnonymousOdsFileWriter;
-import com.github.jferard.fastods.OdsDocument;
-import com.github.jferard.fastods.OdsFactory;
-import com.github.jferard.fastods.Table;
-import com.github.jferard.fastods.TableCellWalker;
-import com.github.jferard.fastods.datastyle.DataStyle;
-import com.github.jferard.fastods.datastyle.DataStyles;
-import com.github.jferard.fastods.datastyle.DataStylesBuilder;
-import com.github.jferard.fastods.datastyle.DateStyleBuilder;
-import com.github.jferard.fastods.datastyle.DateTimeStyleFormat;
-import com.github.jferard.fastods.datastyle.FloatStyleBuilder;
-import com.github.jferard.fastods.datastyle.TimeStyleBuilder;
-import java.io.File;
-import java.io.IOException;
-import java.util.Calendar;
-import java.util.GregorianCalendar;
-import java.util.Locale;
-import java.util.logging.Logger;
-/**
- * Section 4 of the tutorial
- *
- * @author J. Férard
- */
-class D_SettingTheCellDataStyle {
-    /**
-     * @throws IOException if the file can't be written
-     */
-    static void example1() throws IOException {
-        final OdsFactory odsFactory = OdsFactory.create(Logger.getLogger("cells"), Locale.US);
-        final AnonymousOdsFileWriter writer = odsFactory.createWriter();
-        final OdsDocument document = writer.document();
-
->> BEGIN TUTORIAL (directive to extract part of a tutorial from this file)
 # Setting the Cell Data Style
 Data styles are what we call "formats": is your date in plain text or in US format? how
 many digits have your number? are the negative numbers in red?
@@ -518,17 +438,15 @@ in one shot:
 
         final DataStyles ds = dsb.build();
 
-Now, create the factory
+Now, create the factory using a factory builder. Pass the created "data styles"
+to the builder and build the factory :
 
-        final OdsFactory odsFactory = OdsFactory.create(Logger.getLogger("cells2"), Locale.US);
-
-and pass the created "data styles" to the factory:
-
-        odsFactory.dataStyles(ds);
+        final OdsFactory odsFactory = OdsFactory.builder(Logger.getLogger("cells2"), Locale.US)
+                .dataStyles(ds).build();
 
 We can continue as usual:
 
-        final AnonymousOdsFileWriter writer = odsFactory.dataStyles(ds).createWriter();
+        final AnonymousOdsFileWriter writer = odsFactory.createWriter();
         final OdsDocument document = writer.document();
 
 And create the same cells as above:
@@ -671,7 +589,7 @@ contains a formatted text.
 
 We add a header:
 
-        TableCellWalker walker = table.getWalker();
+        final TableCellWalker walker = table.getWalker();
 
 ## Merging Cells
 Cells can be merged easily:
@@ -758,8 +676,7 @@ Second, we set the text:
 
 We can use some styles:
 
-        final TextStyle boldStyle =
-                TextProperties.builder().fontWeightBold().buildHiddenStyle("bold");
+        final TextStyle boldStyle = TextStyle.builder("bold").fontWeightBold().build();
         text = Text.builder().par().span("This is a ").styledSpan("bold", boldStyle)
                 .span(" example").build();
         walker.to(2);
@@ -796,17 +713,19 @@ Tooltips are LO dependent:
 ### Warning
 First, FastODS won't parse formulas, check syntax or semantic, evaluate results or
 anything like that. FastODS will write your formula in the document
-and that's all, even if your formula is "I'm the King of the wold!". That may be
+and that's all, even if your formula is "I'm the King of the world!". That may be
 frustrating, but FastODS is not an OpenDocument consumer, just a producer.
 
 Second, it's important to understand that LibreOffice, as OpenOffice and Excel before,
 have made the choice to *translate* the formula language in various human languages.
+That's a stupid yet perfectly understandable idea: *anyone should be able to create
+Excel formulas, but it's sooo hard to understand and remember a hundred basic
+english words*.
+
 Let's think about that: imagine that Sun decided to translate the Java keywords
 in every language, and then to translate the libraries in every language.
 I'm not talking about internationalization of localization, but about *translation*!
-Programming would be harder, a lot harder... That's a stupid yet perfectly
-understandable idea: anyone can use Excel formulas, but anyone can't understand and
-remember hundred basic english words.
+Programming would be harder, a lot harder...
 
 But, as you may know, no matter what interface language you have selected, formulas are
 always stored in a document in the [Recalculated Formula (OpenFormula)
@@ -937,13 +856,13 @@ Both can be used in one call:
 Text can be styled:
 
             textBuilder.par().styledSpan("date is:",
-                    TextProperties.builder().fontWeightBold().buildHiddenStyle("footer1"));
+                    TextStyle.builder("footer1").fontWeightBold().build());
 
 In one call:
 
             textBuilder.parStyledContent(Text.TEXT_DATE,
-                    TextProperties.builder().fontSize(SimpleLength.pt(25)).fontWeightBold()
-                            .buildHiddenStyle("footer2"));
+                    TextStyle.builder("footer2").fontSize(SimpleLength.pt(25)).fontWeightBold()
+                            .build());
 
 And build the text:
 
@@ -1194,9 +1113,9 @@ open the file.
 
 Let's add a file for the fun:
 
-        document.addExtraDir("FastODS");
+        document.addExtraDir("FastODS/");
         document.addExtraFile("FastODS/fast.txt", "text/plain",
-                "Hello from FastODS!".getBytes(ZipUTF8Writer.UTF_8));
+                "Hello from FastODS!".getBytes(CharsetUtil.UTF_8));
 
 
 You can check that the file was added with your favorite file archive viewer.
@@ -1216,8 +1135,14 @@ We need to create the "Pictures" directory in the archive
 
 And there is a tool to insert the image:
 
-        final InputStream sourceStream = new URL("https://raw.githubusercontent" +
-                ".com/wiki/jferard/fastods/images/j_periodic_table.png").openStream();
+        final InputStream sourceStream;
+        try {
+            sourceStream = new URL("https://raw.githubusercontent" +
+                    ".com/wiki/jferard/fastods/images/j_periodic_table.png").openStream();
+        } catch (final IOException e) {
+            e.printStackTrace(System.err);
+            return;
+        }
         InsertHelper.create()
                 .insertImage(document, table, "Frame 1", sourceStream, "periodic_table.png",
                         SVGRectangle.cm(0, 0, 15, 10));
@@ -1271,8 +1196,14 @@ Again, we need to create the "Pictures" directory in the archive
 
 And there is a tool to create the fill style:
 
-        final InputStream sourceStream = new URL("https://raw.githubusercontent" +
-                ".com/wiki/jferard/fastods/images/j_periodic_table.png").openStream();
+        final InputStream sourceStream;
+        try {
+            sourceStream = new URL("https://raw.githubusercontent" +
+                    ".com/wiki/jferard/fastods/images/j_periodic_table.png").openStream();
+        } catch (final IOException e) {
+            e.printStackTrace(System.err);
+            return;
+        }
         final DrawFillBitmap drawFillImage = InsertHelper.create()
                 .createDrawFillImage(document, sourceStream, "periodic", "Pictures/periodic.png");
 
@@ -1527,9 +1458,43 @@ If you know what you are doing, you can play with LO settings, for instance:
 
 You can discover the configuration attributes in the `ConfigElement` enum.
 
+## A custom attribute
+FastODS can't provide support for every conceivable attribute. But you can add easily a
+custom attribute to a cell.
+
+First, you may need to add a namespace to the `content.xml` file:
+
+        final Map<String, String> namespaceByPrefix = new HashMap<String, String>();
+        namespaceByPrefix.put("xmlns:myns", "http://myns.xyz/my/namespace");
+        final OdsFactory odsFactory = OdsFactory.builder(Logger.getLogger("misc"), Locale.US)
+                .addNamespaceByPrefix(namespaceByPrefix).build();
+
+Now, create the document as usual:
+
+        final AnonymousOdsFileWriter writer = odsFactory.createWriter();
+        final OdsDocument document = writer.document();
+        final Table table = document.addTable("custom");
+
+And add a cell.
+
+        final TableCellWalker walker = table.getWalker();
+        final TextStyle sourceStyle = TextStyle.builder("source").fontName(
+                LOFonts.LIBERATION_MONO).build();
+        walker.setText(Text.builder().par().span("Check custom attributes in the ")
+                .styledSpan("content.xml", sourceStyle).span(" file!").build());
+
+Then you can add a custom attribute to the `table:table`, `table:table-row`,
+`table:table-column` or `table:table-cell` tags.
+
+        table.setAttribute("myns:my-table-attr", "my-table-value");
+        walker.setRowAttribute("myns:my-row-attr", "my-row-value");
+        walker.setColumnAttribute("myns:my-col-attr", "my-col-value");
+        walker.setAttribute("myns:my-cell-attr", "my-cell-value");
+
+
 ## A custom cell (experimented users only)
-You may want to add a custom cell to a table. In this case you should derive
-`AbstractTableCell` and provide the implementation of `appendXMLToTableRow`.
+Writing a custom cell may be interesting. All you have to do is to derive
+`AbstractTableCell` and provide the implementation of `appendXMLToTableRow`:
 
 
         walker.set(new AbstractTableCell() {
@@ -1539,7 +1504,60 @@ You may want to add a custom cell to a table. In this case you should derive
                 appendable.append("<table:table-cell");
                 util.appendAttribute(appendable, "office:value-type", "string");
                 util.appendAttribute(appendable, "office:string-value", "A CUSTOM CELL");
-                util.appendAttribute(appendable, "xmlns:dc", "a value");
+                appendable.append("/>");
+            }
+        });
+
+
+
+The previous example might not be really impressive, because the attributes should be
+part of the declared namespaces (`xmlns:office`, `xmlns:ooo`, ...). If you want to
+use an external namespace, you have to declare it in the `OdsFactory`:
+
+
+        final Map<String, String> namespaceByPrefix = new HashMap<String, String>();
+        namespaceByPrefix.put("xmlns:myns", "http://myns.xyz/my/namespace");
+        final OdsFactory odsFactory = OdsFactory.builder(Logger.getLogger("misc"), Locale.US)
+                .addNamespaceByPrefix(namespaceByPrefix).build();
+
+Now, create the writer, the document, the table and the walker as usual:
+
+        final AnonymousOdsFileWriter writer = odsFactory.createWriter();
+        final OdsDocument document = writer.document();
+        final Table table = document.addTable("rs");
+        final TableCellWalker walker = table.getWalker();
+
+And add the attribute:
+
+        walker.set(new AbstractTableCell() {
+            @Override
+            public void appendXMLToTableRow(final XMLUtil util, final Appendable appendable)
+                    throws IOException {
+                appendable.append("<table:table-cell");
+                util.appendAttribute(appendable, "office:value-type", "string");
+                util.appendAttribute(appendable, "office:string-value", "A custom cell");
+                util.appendAttribute(appendable, "myns:tag", "a tag value");
+                appendable.append("/>");
+            }
+        });
+        walker.nextRow();
+
+The generated XML will be inserted as a child of the current `table:row` tag, hence you
+are not limited to one cell:
+
+        walker.set(new AbstractTableCell() {
+            @Override
+            public void appendXMLToTableRow(final XMLUtil util, final Appendable appendable)
+                    throws IOException {
+                appendable.append("<table:table-cell");
+                util.appendAttribute(appendable, "office:value-type", "string");
+                util.appendAttribute(appendable, "office:string-value", "First custom cell");
+                util.appendAttribute(appendable, "myns:tag", "a tag value");
+                appendable.append("/>");
+                appendable.append("<table:table-cell");
+                util.appendAttribute(appendable, "office:value-type", "string");
+                util.appendAttribute(appendable, "office:string-value", "Second custom cell");
+                util.appendAttribute(appendable, "myns:another-tag", "another tag value");
                 appendable.append("/>");
             }
         });
@@ -1572,10 +1590,11 @@ nice alignment of the operations:
 All columns will have the same format:
 
         final TableColumnStyle tableColumnStyle =
-                TableColumnStyle.builder("co2").defaultCellStyle(tableCellStyle)
+                TableColumnStyle.builder("co2")
                         .columnWidth(SimpleLength.cm(3.5)).build();
         for (int c = 0; c < 6; c++) {
             table.setColumnStyle(c, tableColumnStyle);
+            table.setColumnDefaultCellStyle(c, tableCellStyle);
         }
 
 Now, we need a little maths (this is not surprising for a multiplication table).
@@ -1625,11 +1644,11 @@ For the header, we need a style for the title and another for a discreet dedicat
 (note the use of `buildHiddenStyle`: common styles in footer/header are ignored by LO):
 
         final TextStyle titleStyle =
-                TextProperties.builder().fontWeightBold().fontSize(SimpleLength.pt(24))
-                        .buildHiddenStyle("title");
+                TextStyle.builder("title").fontWeightBold().fontSize(SimpleLength.pt(24))
+                        .build();
         final TextStyle dedicationStyle =
-                TextProperties.builder().fontSize(SimpleLength.pt(8)).fontStyleItalic()
-                        .buildHiddenStyle("dedication");
+                TextStyle.builder("dedication").fontSize(SimpleLength.pt(8))
+                        .fontStyleItalic().build();
 
 Now, we create the text of the header:
 
@@ -1757,24 +1776,23 @@ Cells must be square:
 
                 final SimpleLength CELL_SIZE = SimpleLength.cm(1.5);
                 final TableColumnStyle tableColumnStyle =
-                        TableColumnStyle.builder("co2").columnWidth(CELL_SIZE)
-                                .defaultCellStyle(baseCellStyle).build();
+                        TableColumnStyle.builder("co2").columnWidth(CELL_SIZE).build();
                 for (int c = 0; c < 18; c++) {
                     table.setColumnStyle(c, tableColumnStyle);
+                    table.setColumnDefaultCellStyle(c, baseCellStyle);
                 }
                 final TableRowStyle tableRowStyle =
                         TableRowStyle.builder("ro2").rowHeight(CELL_SIZE).build();
 
 We need some styles:
 
-                final TextStyle elementStyle = TextProperties.builder().fontSize(SimpleLength.pt(6))
-                        .buildHiddenStyle("elementStyle");
+                final TextStyle elementStyle =
+                        TextStyle.builder("elementStyle").fontSize(SimpleLength.pt(6)).build();
                 final TextStyle atomicNumberStyle =
-                        TextProperties.builder().fontSize(SimpleLength.pt(8))
-                                .buildHiddenStyle("atomicNumberStyle");
+                        TextStyle.builder("atomicNumberStyle").fontSize(SimpleLength.pt(8)).build();
                 final TextStyle symbolStyle =
-                        TextProperties.builder().fontSize(SimpleLength.pt(12)).fontWeightBold()
-                                .buildHiddenStyle("symbolStyle");
+                        TextStyle.builder("symbolStyle").fontSize(SimpleLength.pt(12))
+                                .fontWeightBold().build();
 
 ### Cells content
 The row of the element is given by its `period` and the column is the `pt_group`.
@@ -1850,12 +1868,11 @@ The background color depends on the `subcategory`.
 It's almost over. We just need a footer and a header. It's a copycat from
 the previous section:
 
-                    final TextStyle titleStyle =
-                            TextProperties.builder().fontWeightBold().fontSize(SimpleLength.pt(24))
-                                    .buildHiddenStyle("title");
+                    final TextStyle titleStyle = TextStyle.builder("title").fontWeightBold()
+                            .fontSize(SimpleLength.pt(24)).build();
                     final TextStyle dedicationStyle =
-                            TextProperties.builder().fontSize(SimpleLength.pt(8)).fontStyleItalic()
-                                    .buildHiddenStyle("dedication");
+                            TextStyle.builder("dedication").fontSize(SimpleLength.pt(8))
+                                    .fontStyleItalic().build();
                     final Text headerText =
                             Text.builder().parStyledContent("Periodic Table", titleStyle)
                                     .parStyledContent("For Maia", dedicationStyle).build();
@@ -1911,3 +1928,42 @@ And to produce similar cell styles:
 *Note*: The code of this section is badly structured because of the tutorial format. I
 don't want to create a lot a small functions because it would be harder for the reader
 to follow the logic.
+# Encrypt an ODS file
+
+In LibreOffice, you can protect a file with a password. This is the "Save with password"
+option in the *Save As* dialog box. Note that this has nothing to do with the "Tools >
+Protect Spreadsheet/Protect Sheet" options. The "Save with password" option really
+encrypts the data, while the "Protect Spreadsheet/Protect Sheet" options are easy to
+bypass.
+
+The file encryption is regarded as robust: the key derivation function is PBKDF2 using
+HMAC-SHA-1 and 100,000 iterations; the encryption algorithm is AES256 (Cipher block
+chaining mode). To make a long story short: if you use a strong password and loose it,
+
+FastODS provides a `fastods-crypto` module (that has a dependency to Bouncy Castle APIs)
+to encrypt an ODS file. *This module is still in beta version.*
+
+First, we create a simple document, similar to the "Hello, world!" example:
+
+        final OdsFactory odsFactory = OdsFactory.create(Logger.getLogger("hello-world"), Locale.US);
+        final AnonymousOdsFileWriter writer = odsFactory.createWriter();
+        final OdsDocument document = writer.document();
+        final Table table = document.addTable("hello-world-crypto");
+        final TableRowImpl row = table.getRow(0);
+        final TableCell cell = row.getOrCreateCell(0);
+        cell.setStringValue("Hello, world!");
+
+
+Second, we save it with encryption. This is easy: the module provides a class
+`ZipUTF8CryptoWriterBuilder` that implements `ZipUTF8WriterBuilder` and encrypts the
+data:
+
+
+        final char[] password = {'1', '2', '3'};
+        writer.saveAs(new File("generated_files", "m_hello_world_crypto_example.ods"),
+                new ZipUTF8CryptoWriterBuilder(password));
+        Arrays.fill(password, '\0'); // clear sensitive data.
+
+
+(The password in this example is "123", but you'd better choose another password.)
+
