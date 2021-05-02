@@ -56,6 +56,7 @@ https://search.maven.org/artifact/com.github.jferard/fastods/0.7.2/jar
 * [Miscellanous Features](#miscellanous-features)
 	* [A Named Writer](#a-named-writer)
 	* [Writing a ResultSet to the Spreadsheet](#writing-a-resultset-to-the-spreadsheet)
+	* [Writing a Database to the Spreadsheet](#writing-a-database-to-the-spreadsheet)
 	* [LO features](#lo-features)
 		* [Freeze cells](#freeze-cells)
 		* [Other features](#other-features)
@@ -73,6 +74,8 @@ https://search.maven.org/artifact/com.github.jferard/fastods/0.7.2/jar
 * [Encrypt an ODS file](#encrypt-an-ods-file)
 
 # Hello, world!
+*The source code for this section is available [here](https://github.com/jferard/fastods/tree/master/fastods-examples/src/main/java/com/github/jferard/fastods/examples/A_HelloWorld.java).*
+
 
 Let's start with the famous "Hello, World!" example. Here's the full code:
 
@@ -130,6 +133,8 @@ And save the file.
 With a `mvn clean verify` at the root of the project, you can check the result in the
 `fastods-examples/generated-files` directory.
 # Accessing Tables, Rows and Cells
+*The source code for this section is available [here](https://github.com/jferard/fastods/tree/master/fastods-examples/src/main/java/com/github/jferard/fastods/examples/B_AccessingTablesRowsAndCells.java).*
+
 
 Put a text in the A1 cell is interesting but still limited.
 
@@ -242,6 +247,8 @@ And save the file.
 
 *Note:* We will see how to merge cells in the Advanced part of this tutorial.
 # Setting the cell value
+*The source code for this section is available [here](https://github.com/jferard/fastods/tree/master/fastods-examples/src/main/java/com/github/jferard/fastods/examples/C_SettingTheCellValue.java).*
+
 Three elements define the content of a cell:
 
 * the value and its the type (string, float, boolean, ...)
@@ -289,7 +296,7 @@ The fourth row contains a float:
         walker.setFloatValue(3.14159);
         walker.nextRow();
 
-The fifth row contains a percentage:
+The fifth row contains a percentage (you have to divide the value by 100):
 
         walker.setStringValue("Percentage");
         walker.next();
@@ -357,6 +364,8 @@ Now, we can use `setValue` to take advantage of the type guess:
 *Note:* We saw all the cell type available in the OpenDocument specification.
 We'll see that FastODS has another kind of String value in the Text value section.
 # Setting the Cell Data Style
+*The source code for this section is available [here](https://github.com/jferard/fastods/tree/master/fastods-examples/src/main/java/com/github/jferard/fastods/examples/D_SettingTheCellDataStyle.java).*
+
 Data styles are what we call "formats": is your date in plain text or in US format? how
 many digits have your number? are the negative numbers in red?
 
@@ -463,6 +472,8 @@ And save the file.
         writer.saveAs(new File("generated_files", "d_data_style2.ods"));
 
 # Setting the Cell Style
+*The source code for this section is available [here](https://github.com/jferard/fastods/tree/master/fastods-examples/src/main/java/com/github/jferard/fastods/examples/E_SettingTheCellStyle.java).*
+
 Let's try to add some shapes and colors. First, we have to create a style for the header:
 
         final TableCellStyle grayStyle =
@@ -581,6 +592,8 @@ Obviously, you can combine a style and a data style:
         walker.setDataStyle(timeDataStyle);
 
 # More on Cells
+*The source code for this section is available [here](https://github.com/jferard/fastods/tree/master/fastods-examples/src/main/java/com/github/jferard/fastods/examples/F_MoreOnCells.java).*
+
 We know how to access a cell, set a value, a data style (format) and a style.
 But there is more on cells: first, we sometimes need to merge cells; second, some cells
 contains a formatted text.
@@ -782,6 +795,8 @@ Now, something more interesting with a matrix formula:
 The formula sums the cell A2:A9 with an even value.
 
 # Page Format
+*The source code for this section is available [here](https://github.com/jferard/fastods/tree/master/fastods-examples/src/main/java/com/github/jferard/fastods/examples/G_PageFormat.java).*
+
 We know how to access to cells and how to format those cells. We still have to format
 the pages.
 
@@ -878,12 +893,11 @@ As above:
             final TableStyle tableStyle =
                     TableStyle.builder("table-style2").pageStyle(pageStyle).build();
             table.setStyle(tableStyle);
-
->> BEGIN TUTORIAL (directive to extract part of a tutorial from this file)
-
         }
 
 # Auto filters and Data Pilot tables
+*The source code for this section is available [here](https://github.com/jferard/fastods/tree/master/fastods-examples/src/main/java/com/github/jferard/fastods/examples/H_AutofiltersAndDataPilotTables.java).*
+
 Auto filters and Data Pilot tables are defined in the OpenDocument specification.
 However,
 settings a specific filter in an Auto Filter, or defining an Data Pilot table is not
@@ -1088,6 +1102,8 @@ And force the refresh at start (not mandatory):
         new MacroHelper().addRefreshMacro(document);
 
 # Embedding external content
+*The source code for this section is available [here](https://github.com/jferard/fastods/tree/master/fastods-examples/src/main/java/com/github/jferard/fastods/examples/I_Embedding.java).*
+
 Embedding an external content is a two steps operation: 1. embed the content in the ods
 archive; 2. hook the content to the document: to a cell, a table, a tooltip, an
 event...
@@ -1159,11 +1175,10 @@ As usual, we create a document and a table:
         final OdsDocument document = writer.document();
         final Table table = document.addTable("test");
 
-We get the input stream with Guava:
+We get the input stream:
 
         final InputStream inputStream =
-                Resources.asByteSource(Resources.getResource("a_hello_world_example.ods"))
-                        .openStream();
+                I_Embedding.class.getClassLoader().getResourceAsStream("a_hello_world_example.ods");
 
 And use a tool
 
@@ -1246,6 +1261,8 @@ in the outer table:
 
 
 # Miscellanous Features
+*The source code for this section is available [here](https://github.com/jferard/fastods/tree/master/fastods-examples/src/main/java/com/github/jferard/fastods/examples/J_Misc.java).*
+
 ## A Named Writer
 You can create a named writer to write large files. This feature is experimental, because
 LO will never be able to open large files.
@@ -1423,6 +1440,34 @@ Now, skip another row, then write the result:
             conn.close();
         }
 
+## Writing a Database to the Spreadsheet
+We need a ResultSet. Let's use H2:
+
+        final JdbcDataSource dataSource = new JdbcDataSource();
+        dataSource.setUrl("jdbc:h2:mem:test");
+        final Connection conn = dataSource.getConnection();
+        try {
+            final Statement s = conn.createStatement();
+            s.execute("CREATE TABLE document (file_type TEXT, extension TEXT)");
+            s.execute("INSERT INTO document VALUES ('Text', '.odt'), ('Spreadsheet', '.ods'), " +
+                    "('Presentation', '.odp'), ('Drawing', '.odg'), ('Chart', '.odc'), " +
+                    "('Formula', '.odf'), ('Image', '.odi'), ('Master Document', '.odm')" +
+                    ", ('Database', '.odb')");
+            s.execute("CREATE TABLE document_repr (root TEXT, filename TEXT)");
+            s.execute("INSERT INTO document_repr VALUES ('<office:document-content>', " +
+                    "'content.xml'), ('<office:document-styles>', 'styles.xml'), " +
+                    "('<office:document-meta>', 'meta.xml'), ('<office:document-settings>', " +
+                    "'settings.xml')");
+        } finally {
+            conn.close();
+        }
+
+Then just use the raw exporter:
+
+        DatabaseExporter.exportDatabase(dataSource, document);
+
+There is a command line version of `DatabaseExporter`. See this class for more
+information.
 ## LO features
 ### Freeze cells
 Let's create some content:
@@ -1570,6 +1615,8 @@ Two remarks:
 ](https://github.com/jferard/fastods/issues/new) or propose a pull request.
 
 # A multiplication table
+*The source code for this section is available [here](https://github.com/jferard/fastods/tree/master/fastods-examples/src/main/java/com/github/jferard/fastods/examples/K_MultiplicationTable.java).*
+
 Let's create a new document and a new table:
 
         final OdsFactory odsFactory =
@@ -1690,6 +1737,8 @@ As you see, it's possible to create a nice document in roughly 40 lines of code 
 count the imports)
 
 # The periodic table of the elements
+*The source code for this section is available [here](https://github.com/jferard/fastods/tree/master/fastods-examples/src/main/java/com/github/jferard/fastods/examples/L_PeriodicTable.java).*
+
 
 We will store the data in a small database
 
@@ -1908,13 +1957,19 @@ And save the file.
         writer.saveAs(new File("generated_files", "l_periodic_table.ods"));
 
 Finally, the expected functions:
-I use Guava to convert this resources to Strings:
 
     private static String resourceToString(final String resourceName) throws IOException {
-        final Reader reader =
-                Resources.asCharSource(Resources.getResource(resourceName), Charsets.UTF_8)
-                        .openStream();
-        return CharStreams.toString(reader);
+        final InputStream in = L_PeriodicTable.class.getClassLoader().getResourceAsStream(resourceName);
+        assert in != null : "Can't find resource "+resourceName;
+        final Reader reader = new InputStreamReader(in, CharsetUtil.UTF_8);
+        final char[] arr = new char[8 * 1024];
+        final StringBuilder sb = new StringBuilder();
+        int count = reader.read(arr, 0, arr.length);
+        while (count != -1) {
+            sb.append(arr, 0, count);
+            count = reader.read(arr, 0, arr.length);
+        }
+        return sb.toString();
     }
 
 And to produce similar cell styles:
@@ -1929,6 +1984,8 @@ And to produce similar cell styles:
 don't want to create a lot a small functions because it would be harder for the reader
 to follow the logic.
 # Encrypt an ODS file
+*The source code for this section is available [here](https://github.com/jferard/fastods/tree/master/fastods-examples/src/main/java/com/github/jferard/fastods/examples/M_Crypto.java).*
+
 
 In LibreOffice, you can protect a file with a password. This is the "Save with password"
 option in the *Save As* dialog box. Note that this has nothing to do with the "Tools >
@@ -1961,7 +2018,7 @@ data:
 
         final char[] password = {'1', '2', '3'};
         writer.saveAs(new File("generated_files", "m_hello_world_crypto_example.ods"),
-                new ZipUTF8CryptoWriterBuilder(password));
+                ZipUTF8CryptoWriterBuilder.create(password));
         Arrays.fill(password, '\0'); // clear sensitive data.
 
 
