@@ -41,6 +41,7 @@ https://search.maven.org/artifact/com.github.jferard/fastods/0.7.2/jar
 		* [Warning](#warning)
 		* [Some basic examples](#some-basic-examples)
 * [Page Format](#page-format)
+	* [Page size and margins](#page-size-and-margins)
 	* [Header](#header)
 	* [Footer](#footer)
 	* [Styles](#styles)
@@ -806,34 +807,11 @@ Let's start with a new table:
             final TableCellWalker walker = table.getWalker();
             walker.setStringValue("Text");
 
-We will add a footer and a header.
-## Header
-First, we build the three parts of a simple header:
-
-            final Text leftHeaderContent = Text.content("left header");
-            final Text centerHeaderContent =
-                    Text.builder().par().span("center header, page ").span(Text.TEXT_PAGE_NUMBER)
-                            .build();
-            final Text rightHeaderContent = Text.content("right header");
-
-Then we build the header itself:
-
-            final Header header = PageSection.regionBuilder().region(PageSectionContent.Region.LEFT)
-                    .text(leftHeaderContent).region(PageSectionContent.Region.CENTER)
-                    .text(centerHeaderContent).region(PageSectionContent.Region.RIGHT)
-                    .text(rightHeaderContent).allMargins(SimpleLength.cm(2))
-                    .minHeight(SimpleLength.cm(5)).buildHeader();
-
-## Footer
-For the footer, let's use the one part format:
-
-            final Footer footer =
-                    PageSection.simpleBuilder().text(Text.content("footer")).buildFooter();
-
-We now insert the header and the footer in a page style:
+## Page size and margins
+It's easy to set the page size to a standard format:
 
             final PageStyle pageStyle =
-                    PageStyle.builder("page-style").header(header).footer(footer).build();
+                    PageStyle.builder("page-style").paperFormat(PaperFormat.A3).build();
 
 And add the page style into the table style:
 
@@ -844,56 +822,109 @@ And set this table style:
 
             table.setStyle(tableStyle);
 
+You can use a custom format:
+
+            final PageStyle pageStyle =
+                    PageStyle.builder("page-style").pageWidth(SimpleLength.cm(10)).pageHeight(
+                            SimpleLength.cm(50)).build();
+
+Or change the margins:
+
+            final PageStyle pageStyle =
+                    PageStyle.builder("page-style").allMargins(SimpleLength.cm(4)).build();
+
+You can combine margins and page size customization. Please check the
+`PageStyleBuilder` class for other options.
+
+
+Now, something a little bit harder: we will add a footer and a header.
+
+## Header
+First, we build the three parts of a simple header:
+
+        final Text leftHeaderContent = Text.content("left header");
+        final Text centerHeaderContent =
+                Text.builder().par().span("center header, page ").span(Text.TEXT_PAGE_NUMBER)
+                        .build();
+        final Text rightHeaderContent = Text.content("right header");
+
+Then we build the header itself:
+
+        final Header header = PageSection.regionBuilder().region(PageSectionContent.Region.LEFT)
+                .text(leftHeaderContent).region(PageSectionContent.Region.CENTER)
+                .text(centerHeaderContent).region(PageSectionContent.Region.RIGHT)
+                .text(rightHeaderContent).allMargins(SimpleLength.cm(2))
+                .minHeight(SimpleLength.cm(5)).buildHeader();
+
+## Footer
+For the footer, let's use the one part format:
+
+        final Footer footer =
+                PageSection.simpleBuilder().text(Text.content("footer")).buildFooter();
+
+We now insert the header and the footer in a page style:
+
+        final PageStyle pageStyle =
+                PageStyle.builder("page-style").header(header).footer(footer).build();
+
+And add the page style into the table style:
+
+        final TableStyle tableStyle =
+                TableStyle.builder("table-style").pageStyle(pageStyle).build();
+
+And set this table style:
+
+        table.setStyle(tableStyle);
+
 ## Styles
 Create another table:
 
-            final Table table = document.addTable("format-page2");
-            final TableCellWalker walker = table.getWalker();
-            walker.setStringValue("Text");
+        final Table table = document.addTable("format-page2");
+        final TableCellWalker walker = table.getWalker();
+        walker.setStringValue("Text");
 
 We can create a very simple header:
 
-            final Header minimalHeader =
-                    PageSection.simpleBuilder().content("minimal header").buildHeader();
+        final Header minimalHeader =
+                PageSection.simpleBuilder().content("minimal header").buildHeader();
 
 Or a complex footer:
 
-            final TextBuilder textBuilder = Text.builder();
+        final TextBuilder textBuilder = Text.builder();
 
 `par()` means a new paragraph, `span` a new portion of text:
 
-            textBuilder.par().span("complex");
+        textBuilder.par().span("complex");
 
 Both can be used in one call:
 
-            textBuilder.parContent("footer");
+        textBuilder.parContent("footer");
 
 Text can be styled:
 
-            textBuilder.par().styledSpan("date is:",
-                    TextStyle.builder("footer1").fontWeightBold().build());
+        textBuilder.par().styledSpan("date is:",
+                TextStyle.builder("footer1").fontWeightBold().build());
 
 In one call:
 
-            textBuilder.parStyledContent(Text.TEXT_DATE,
-                    TextStyle.builder("footer2").fontSize(SimpleLength.pt(25)).fontWeightBold()
-                            .build());
+        textBuilder.parStyledContent(Text.TEXT_DATE,
+                TextStyle.builder("footer2").fontSize(SimpleLength.pt(25)).fontWeightBold()
+                        .build());
 
 And build the text:
 
-            final Text footerContent = textBuilder.build();
-            final Footer complexFooter =
-                    PageSection.simpleBuilder().text(footerContent).buildFooter();
+        final Text footerContent = textBuilder.build();
+        final Footer complexFooter =
+                PageSection.simpleBuilder().text(footerContent).buildFooter();
 
 As above:
 
-            final PageStyle pageStyle =
-                    PageStyle.builder("page-style2").header(minimalHeader).footer(complexFooter)
-                            .build();
-            final TableStyle tableStyle =
-                    TableStyle.builder("table-style2").pageStyle(pageStyle).build();
-            table.setStyle(tableStyle);
-        }
+        final PageStyle pageStyle =
+                PageStyle.builder("page-style2").header(minimalHeader).footer(complexFooter)
+                        .build();
+        final TableStyle tableStyle =
+                TableStyle.builder("table-style2").pageStyle(pageStyle).build();
+        table.setStyle(tableStyle);
 
 # Auto filters and Data Pilot tables
 *The source code for this section is available [here](https://github.com/jferard/fastods/tree/master/fastods-examples/src/main/java/com/github/jferard/fastods/examples/H_AutofiltersAndDataPilotTables.java).*
