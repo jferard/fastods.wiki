@@ -45,6 +45,7 @@ https://search.maven.org/artifact/com.github.jferard/fastods/0.7.2/jar
 	* [Header](#header)
 	* [Footer](#footer)
 	* [Styles](#styles)
+	* [Printing](#printing)
 * [Auto filters and Data Pilot tables](#auto-filters-and-data-pilot-tables)
 	* [A Simple Auto filter](#a-simple-auto-filter)
 	* [A Data Pilot table](#a-data-pilot-table)
@@ -477,10 +478,6 @@ And create the same cells as above:
         final Calendar cal = new GregorianCalendar(2018, 1, 1, 0, 0, 0);
         walker.next();
         walker.setDateValue(cal);
-
-And save the file.
-
-        writer.saveAs(new File("generated_files", "d_data_style2.ods"));
 
 # Setting the Cell Style
 *The source code for this section is available [here](https://github.com/jferard/fastods/tree/master/fastods-examples/src/main/java/com/github/jferard/fastods/examples/E_SettingTheCellStyle.java).*
@@ -936,6 +933,53 @@ As above:
                 TableStyle.builder("table-style2").pageStyle(pageStyle).build();
         table.setStyle(tableStyle);
 
+## Printing
+This topic is slightly different from page formatting, but usually we format a page
+in order to print it. Let's see how to define print ranges and repeat rows or columns.
+
+First, create a large table and fill it with data:
+
+        final Table table = document.addTable("print me");
+        final TableCellWalker walker = table.getWalker();
+        for (int i=0; i<8; i++) {
+            walker.setStringValue(String.format("Column %s", i));
+            walker.next();
+        }
+        walker.nextRow();
+        for (int j=0; j<1000; j++) {
+            for (int i = 0; i < 8; i++) {
+                walker.setStringValue(String.format("Value %s.%s", j, i));
+                walker.next();
+            }
+            walker.nextRow();
+        }
+
+We set the first row as a header row.
+
+        table.setHeaderRowsCount(1);
+
+Now, we can set the print range. We can leave the 100 last rows out this range, if we
+want (900 is enough !).
+
+        table.addPrintRange(0, 0, 900, 7);
+
+Then we set the number of horizontal pages and show the grid.
+
+        final PageStyle pageStyle = PageStyle.builder("page-style")
+                .scaleToX(1)
+                .printComponents(PrintComponent.OBJECTS, PrintComponent.CHARTS,
+                        PrintComponent.DRAWINGS, PrintComponent.ZERO_VALUES, PrintComponent.GRID)
+                .build();
+
+And add the page style into the table style:
+
+        final TableStyle tableStyle =
+                TableStyle.builder("table-style").pageStyle(pageStyle).build();
+
+And set this table style:
+
+        table.setStyle(tableStyle);
+
 # Auto filters and Data Pilot tables
 *The source code for this section is available [here](https://github.com/jferard/fastods/tree/master/fastods-examples/src/main/java/com/github/jferard/fastods/examples/H_AutofiltersAndDataPilotTables.java).*
 
@@ -1218,8 +1262,12 @@ As usual, we create a document and a table:
 
 We get the input stream:
 
+        final File embeddedFile = new File("generated_files", "a_hello_world_example.ods");
+        if (!embeddedFile.exists()) {
+            return;
+        }
         final InputStream inputStream =
-                I_Embedding.class.getClassLoader().getResourceAsStream("a_hello_world_example.ods");
+                new FileInputStream(embeddedFile);
 
 And use a tool
 
@@ -2040,7 +2088,7 @@ For Maven users:
 <dependency>
 <groupId>com.github.jferard</groupId>
 <artifactId>fastods-crypto</artifactId>
-<version>0.7.4</version>
+<version>0.8.1</version>
 </dependency>
 ``̀`
 
